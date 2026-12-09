@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <rect width="1200" height="820" fill="#F4EFE5"/>
+  <rect x="28" y="28" width="1144" height="764" fill="#FAF8F3" stroke="#242321" stroke-width="1.5"/>
+  <rect x="40" y="40" width="1120" height="740" fill="none" stroke="#CCB78D" stroke-width="1"/>
+  <text x="64" y="88" font-family="Georgia, serif" font-size="28" fill="#242321" letter-spacing="1.5">BHIMBETKA SHELTER III F-23 — STRATIGRAPHIC SEQUENCE</text>
+  <text x="64" y="116" font-family="sans-serif" font-size="14" fill="#57534B">Diagrammatic Archaeological Schema Plate · Vindhya Range, Raisen District · Ref: ASI / Upinder Singh (2008)</text>
+  <line x1="64" y1="136" x2="1136" y2="136" stroke="#242321" stroke-opacity="0.2" stroke-width="1"/>
+
+  <!-- Stratigraphic Layers -->
+  <rect x="80" y="170" width="680" height="90" fill="#EFE7D6" stroke="#242321" stroke-width="1"/>
+  <text x="104" y="205" font-family="Georgia, serif" font-size="19" fill="#242321">Layer 1–2: Historic &amp; Chalcolithic Surface Horizon</text>
+  <text x="104" y="232" font-family="sans-serif" font-size="14" fill="#57534B">Copper tools, pottery fragments, later cavalry &amp; processional paintings</text>
+
+  <rect x="80" y="260" width="680" height="115" fill="#E6D9C2" stroke="#242321" stroke-width="1"/>
+  <text x="104" y="298" font-family="Georgia, serif" font-size="19" fill="#9C583E">Layer 3–4: Mesolithic Microlithic Occupation (c. 10,000 – 2500 BCE)</text>
+  <text x="104" y="325" font-family="sans-serif" font-size="14" fill="#242321">Geometric chalcedony microliths, human burials, hematite ochre grinders</text>
+  <text x="104" y="348" font-family="sans-serif" font-size="13" fill="#57534B">Peak phase of red ochre &amp; manganese hunting/dance rock art</text>
+
+  <rect x="80" y="375" width="680" height="105" fill="#DDD0B8" stroke="#242321" stroke-width="1"/>
+  <text x="104" y="413" font-family="Georgia, serif" font-size="19" fill="#242321">Layer 5: Upper &amp; Middle Paleolithic Flake Industry</text>
+  <text x="104" y="440" font-family="sans-serif" font-size="14" fill="#57534B">Quartzite scrapers, blades, burins, and stone-lined shelter floor</text>
+
+  <rect x="80" y="480" width="680" height="145" fill="#CFC1A6" stroke="#242321" stroke-width="1"/>
+  <text x="104" y="520" font-family="Georgia, serif" font-size="19" fill="#333F34">Layer 6–8: Lower Paleolithic Acheulian Bedrock Sequence</text>
+  <text x="104" y="548" font-family="sans-serif" font-size="14" fill="#242321">Bifacial quartzite hand-axes, cleavers, and pebble choppers</text>
+  <text x="104" y="572" font-family="sans-serif" font-size="13" fill="#57534B">Approximate baseline &gt;100,000 years BP; direct pigment dating limited</text>
+
+  <!-- Pigment & Motif Schematic Panel -->
+  <rect x="800" y="170" width="330" height="455" fill="#F4EFE5" stroke="#CCB78D" stroke-width="1.5"/>
+  <text x="824" y="206" font-family="Georgia, serif" font-size="18" fill="#242321">Mineral Pigment Legend</text>
+  <circle cx="842" cy="246" r="14" fill="#9C583E"/>
+  <text x="870" y="251" font-family="sans-serif" font-size="14" fill="#242321">Hematite (Iron Oxide Ochre)</text>
+  <circle cx="842" cy="292" r="14" fill="#FAF8F3" stroke="#242321"/>
+  <text x="870" y="297" font-family="sans-serif" font-size="14" fill="#242321">Kaolin / Limestone White</text>
+  <circle cx="842" cy="338" r="14" fill="#242321"/>
+  <text x="870" y="343" font-family="sans-serif" font-size="14" fill="#242321">Manganese / Charcoal Black</text>
+  <circle cx="842" cy="384" r="14" fill="#333F34"/>
+  <text x="870" y="389" font-family="sans-serif" font-size="14" fill="#242321">Chalcedony Green (Early)</text>
+
+  <line x1="824" y1="422" x2="1104" y2="422" stroke="#CCB78D" stroke-width="1"/>
+  <text x="824" y="454" font-family="Georgia, serif" font-size="17" fill="#242321">Epistemic Caution</text>
+  <text x="824" y="482" font-family="sans-serif" font-size="13" fill="#57534B">Cupules in Auditorium Cave remain</text>
+  <text x="824" y="502" font-family="sans-serif" font-size="13" fill="#57534B">chronologically debated; mineral</text>
+  <text x="824" y="522" font-family="sans-serif" font-size="13" fill="#57534B">ochre overlays require relative</text>
+  <text x="824" y="542" font-family="sans-serif" font-size="13" fill="#57534B">superimposition sequencing.</text>
+
+  <text x="64" y="742" font-family="sans-serif" font-size="12" fill="#57534B">ITIHASA SCHEMATIC PLATE · NOT A PHOTOGRAPH · LICENSE: CC BY-SA 4.0</text>
+</svg>

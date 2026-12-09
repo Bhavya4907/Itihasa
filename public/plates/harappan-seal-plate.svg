@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#F4EFE5"/>
+  <rect x="28" y="28" width="1144" height="844" fill="#FAF8F3" stroke="#242321" stroke-width="1.5"/>
+  <text x="64" y="86" font-family="Georgia, serif" font-size="27" fill="#242321">TYPOLOGY PLATE: HARAPPAN STEATITE STAMP SEAL</text>
+  <text x="64" y="114" font-family="sans-serif" font-size="14" fill="#57534B">Museum Object Catalog Diagram · ITH-OBJ-0001 · c. 2500–1900 BCE · Intaglio &amp; Reverse Boss Profile</text>
+  <line x1="64" y1="136" x2="1136" y2="136" stroke="#242321" stroke-opacity="0.2"/>
+
+  <!-- Obverse Seal Face -->
+  <rect x="130" y="190" width="440" height="440" fill="#EDE7D8" stroke="#242321" stroke-width="2"/>
+  <rect x="150" y="210" width="400" height="400" fill="#F7F3EA" stroke="#CCB78D" stroke-width="1"/>
+  <!-- Upper Sign Register Schematic -->
+  <g stroke="#242321" stroke-width="3" fill="none">
+    <path d="M210 250 L210 295 M195 272 L225 272"/>
+    <ellipse cx="268" cy="272" rx="14" ry="20"/>
+    <path d="M258 295 L278 295"/>
+    <path d="M320 250 L320 295 M308 258 L332 284 M332 258 L308 284"/>
+    <path d="M380 252 L380 295 M380 252 L404 252 L404 295"/>
+    <path d="M448 250 L438 295 M448 250 L458 295 M436 274 L460 274"/>
+  </g>
+  <!-- Stylized Profile Bovine + Brazier Schematic -->
+  <g stroke="#9C583E" stroke-width="3" fill="#9C583E" fill-opacity="0.12">
+    <path d="M215 385 L245 385 L235 470 L225 470 Z"/>
+    <ellipse cx="230" cy="368" rx="22" ry="11"/>
+    <path d="M295 415 C315 375, 385 370, 445 390 C465 398, 480 422, 475 452 L465 520 L448 520 L448 465 L350 465 L345 520 L328 520 L328 455 L302 435 Z"/>
+    <path d="M300 398 C288 360, 298 332, 326 322" fill="none" stroke-width="3.5"/>
+  </g>
+  <text x="130" y="666" font-family="Georgia, serif" font-size="18" fill="#242321">1. Carved Intaglio Face (c. 3.2 × 3.2 cm)</text>
+  <text x="130" y="692" font-family="sans-serif" font-size="13" fill="#57534B">Left-facing on clay impression; undeciphered short sign register above</text>
+
+  <!-- Reverse & Cross-section -->
+  <rect x="660" y="190" width="420" height="200" fill="#FAF8F3" stroke="#CCB78D" stroke-width="1.5"/>
+  <text x="688" y="230" font-family="Georgia, serif" font-size="18" fill="#242321">2. Cross-Section &amp; Perforated Boss</text>
+  <rect x="700" y="295" width="320" height="28" fill="#E3DAC6" stroke="#242321"/>
+  <path d="M825 295 C825 262, 895 262, 895 295" fill="#E3DAC6" stroke="#242321"/>
+  <circle cx="860" cy="280" r="6" fill="#9C583E"/>
+  <text x="700" y="356" font-family="sans-serif" font-size="13" fill="#57534B">Grooved hemispherical boss perforated for suspension cord</text>
+
+  <rect x="660" y="420" width="420" height="210" fill="#F4EFE5" stroke="#242321" stroke-opacity="0.25"/>
+  <text x="688" y="458" font-family="Georgia, serif" font-size="18" fill="#242321">3. Conservation &amp; Rights Notice</text>
+  <text x="688" y="490" font-family="sans-serif" font-size="13" fill="#57534B">Representative corpus specimen (M-173 series).</text>
+  <text x="688" y="514" font-family="sans-serif" font-size="13" fill="#57534B">Material: Fired steatite with white alkaline glaze.</text>
+  <text x="688" y="538" font-family="sans-serif" font-size="13" fill="#57534B">Function: Clay sealing on cargo bales &amp; storerooms.</text>
+  <text x="688" y="576" font-family="sans-serif" font-size="12" fill="#9C583E">IIIF-ready schematic catalog plate · CC BY-SA 4.0</text>
+</svg>

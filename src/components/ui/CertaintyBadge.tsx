@@ -1,0 +1,64 @@
+import type { EpistemicCertainty, VerificationStage } from "@/types/historical";
+
+const CERTAINTY_STYLES: Record<
+  EpistemicCertainty,
+  { label: string; border: string; text: string; bg: string }
+> = {
+  well_established: {
+    label: "Well-established",
+    border: "border-[#333F34]/40",
+    text: "text-[#333F34] dark:text-[#88a78c]",
+    bg: "bg-[#333F34]/10",
+  },
+  approximate: {
+    label: "Approximate",
+    border: "border-[#9C583E]/40",
+    text: "text-[#9C583E]",
+    bg: "bg-[#9C583E]/10",
+  },
+  reconstructed: {
+    label: "Reconstructed",
+    border: "border-[#CCB78D]",
+    text: "text-[var(--text-ink)]",
+    bg: "bg-[#CCB78D]/25",
+  },
+  disputed: {
+    label: "Disputed",
+    border: "border-[#8B3A2E]/60",
+    text: "text-[#8B3A2E]",
+    bg: "bg-[#8B3A2E]/10",
+  },
+  traditional: {
+    label: "Traditional account",
+    border: "border-[var(--border-strong)]",
+    text: "text-[var(--text-ink-muted)]",
+    bg: "bg-[var(--bg-sandstone-wash)]",
+  },
+};
+
+export function CertaintyBadge({ certainty }: { certainty: EpistemicCertainty }) {
+  const s = CERTAINTY_STYLES[certainty];
+  return (
+    <span
+      className={`inline-flex items-center gap-1.5 border px-2 py-0.5 text-[11px] font-medium uppercase tracking-wider ${s.border} ${s.text} ${s.bg}`}
+    >
+      <span className="h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />
+      {s.label}
+    </span>
+  );
+}
+
+export function VerificationBadge({ status }: { status: VerificationStage }) {
+  const labels: Record<VerificationStage, string> = {
+    draft: "Draft",
+    source_verification: "Source Verification",
+    editorial_review: "Editorial Review",
+    published: "Verified Record",
+    archived: "Archived",
+  };
+  return (
+    <span className="inline-flex items-center border border-[var(--border-hairline)] bg-[var(--bg-sandstone-wash)] px-2 py-0.5 text-[11px] uppercase tracking-wider text-[var(--text-ink-muted)]">
+      {labels[status]}
+    </span>
+  );
+}

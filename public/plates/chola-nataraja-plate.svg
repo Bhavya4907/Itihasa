@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#F4EFE5"/>
+  <rect x="28" y="28" width="1144" height="844" fill="#FAF8F3" stroke="#242321" stroke-width="1.5"/>
+  <text x="64" y="86" font-family="Georgia, serif" font-size="27" fill="#242321">ICONOMETRIC SCHEMA: CHOLA BRONZE NATARAJA</text>
+  <text x="64" y="114" font-family="sans-serif" font-size="14" fill="#57534B">Museum Object Plate · ITH-OBJ-0003 · Solid Lost-Wax Bronze (Madhuchishtavidhana) · c. 11th century CE</text>
+  <line x1="64" y1="136" x2="1136" y2="136" stroke="#242321" stroke-opacity="0.2"/>
+
+  <!-- Prabhamandala & Axis Diagram -->
+  <circle cx="420" cy="465" r="245" fill="none" stroke="#9C583E" stroke-width="5" stroke-dasharray="12 6"/>
+  <circle cx="420" cy="465" r="222" fill="none" stroke="#CCB78D" stroke-width="2"/>
+  <line x1="420" y1="205" x2="420" y2="735" stroke="#242321" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+  <line x1="165" y1="465" x2="675" y2="465" stroke="#242321" stroke-opacity="0.25" stroke-dasharray="4 4"/>
+
+  <!-- Stylized Gesture Geometry -->
+  <circle cx="420" cy="325" r="28" fill="#E8DFCE" stroke="#242321" stroke-width="2"/>
+  <path d="M420 353 L420 500 L355 595 M420 500 L485 520 L465 590" fill="none" stroke="#242321" stroke-width="6"/>
+  <path d="M420 385 L290 360 M420 385 L550 355 M420 400 L310 475 M420 400 L535 450" fill="none" stroke="#333F34" stroke-width="4.5"/>
+  <ellipse cx="420" cy="670" rx="140" ry="30" fill="#CCB78D" fill-opacity="0.35" stroke="#242321" stroke-width="1.5"/>
+
+  <rect x="720" y="210" width="400" height="495" fill="#F4EFE5" stroke="#CCB78D" stroke-width="1.5"/>
+  <text x="748" y="252" font-family="Georgia, serif" font-size="20" fill="#242321">Annotated Elements</text>
+  <text x="748" y="298" font-family="sans-serif" font-size="14" fill="#9C583E">• Prabhamandala: Flaming arch framing cosmic cycle</text>
+  <text x="748" y="340" font-family="sans-serif" font-size="14" fill="#242321">• Upper Right (Damaru): Hourglass drum of creation</text>
+  <text x="748" y="382" font-family="sans-serif" font-size="14" fill="#242321">• Upper Left (Agni): Flame of dissolution &amp; transformation</text>
+  <text x="748" y="424" font-family="sans-serif" font-size="14" fill="#242321">• Lower Right (Abhaya Mudra): Gesture of protection</text>
+  <text x="748" y="466" font-family="sans-serif" font-size="14" fill="#242321">• Lower Left (Gajahasta): Points to raised foot</text>
+  <text x="748" y="508" font-family="sans-serif" font-size="14" fill="#333F34">• Bhadrapitha Pedestal: Fitted with lug rings for</text>
+  <text x="760" y="530" font-family="sans-serif" font-size="14" fill="#333F34">wooden processional festival poles (utsava murti)</text>
+  <line x1="748" y1="566" x2="1088" y2="566" stroke="#CCB78D"/>
+  <text x="748" y="606" font-family="sans-serif" font-size="13" fill="#57534B">Solid lost-wax casting ensures every Chola</text>
+  <text x="748" y="628" font-family="sans-serif" font-size="13" fill="#57534B">bronze possesses a unique mold signature.</text>
+</svg>

@@ -1,0 +1,105 @@
+import Link from "next/link";
+import { siteConfig } from "@/config/site";
+import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { KnowledgeGraphClient } from "@/components/explorers/KnowledgeGraphClient";
+
+export const dynamic = "force-dynamic";
+
+export default async function ResearchPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ focus?: string }>;
+}) {
+  const sp = await searchParams;
+  const entities = await getAllEntities();
+  const catalog = getStaticCatalogData();
+
+  return (
+    <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8 space-y-12">
+      <div>
+        <Breadcrumbs items={[{ label: "Research Infrastructure" }]} />
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
+          Knowledge Graph · Bibliography · Epistemic Standards
+        </p>
+        <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
+          Historical Research Infrastructure
+        </h1>
+        <p className="mt-3 max-w-3xl text-base text-[var(--text-ink-muted)]">
+          Inspect cited entity relationships via Cytoscape.js, consult verified primary and academic publications, export Linked Open Data, and review epistemic guardrails for future retrieval systems.
+        </p>
+      </div>
+
+      {/* Knowledge Graph */}
+      <section id="graph">
+        <KnowledgeGraphClient
+          entities={entities}
+          relationships={catalog.relationships}
+          sources={catalog.sources}
+          focusSlug={sp.focus}
+        />
+      </section>
+
+      {/* AI Historical Research Assistant (Explicitly Gated per Section 4P) */}
+      <section id="assistant" className="archival-surface p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+              Retrieval-Augmented Research Assistant · Feature Flagged
+            </p>
+            <h2 className="font-editorial text-2xl font-semibold">
+              AI Historical Research Assistant (Intentionally Disabled)
+            </h2>
+          </div>
+          <span className="border border-[var(--border-strong)] bg-[var(--bg-parchment)] px-3 py-1 text-xs font-mono">
+            NEXT_PUBLIC_ENABLE_AI_ASSISTANT = {String(siteConfig.enableAiAssistant)}
+          </span>
+        </div>
+
+        <p className="text-sm leading-relaxed text-[var(--text-ink-muted)]">
+          Per ITIHASA&apos;s historical integrity specification, conversational synthesis remains disabled until connected to a deterministic, citation-verified retrieval index over primary sources. The assistant will never fabricate citations, coordinates, dates, or interpretations.
+        </p>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs">
+          {[
+            "Must retrieve exclusively from verified ITIHASA primary & secondary records",
+            "Must display page-level citations and direct links to original archive documents",
+            "Must distinguish corroborated evidence from scholarly hypotheses and uncertainty gaps",
+          ].map((rule) => (
+            <div key={rule} className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] p-3">
+              {rule}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Master Bibliography */}
+      <section className="archival-surface p-6 space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-editorial text-3xl font-semibold">
+            Verified Primary &amp; Secondary Bibliography ({catalog.sources.length})
+          </h2>
+          <Link
+            href="/debates"
+            className="text-xs font-semibold uppercase tracking-wider text-[var(--accent-terracotta)] hover:underline"
+          >
+            Inspect Historiographical Debates →
+          </Link>
+        </div>
+
+        <ol className="space-y-3 border-l-2 border-[var(--accent-sandstone)] pl-4 text-sm">
+          {catalog.sources.map((src) => (
+            <li key={src.id}>
+              <p className="font-medium text-[var(--text-ink)]">{src.citationFormatted}</p>
+              <p className="text-xs uppercase tracking-wider text-[var(--text-ink-muted)]">
+                Kind: {src.sourceKind.replaceAll("_", " ")}
+                {src.repository ? ` · Repository: ${src.repository}` : ""}
+                {src.license ? ` · License: ${src.license}` : ""}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  );
+}

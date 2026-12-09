@@ -1,0 +1,51 @@
+import type { MetadataRoute } from "next";
+import { siteConfig } from "@/config/site";
+import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const base = siteConfig.url;
+  const entities = await getAllEntities();
+  const catalog = getStaticCatalogData();
+
+  const staticRoutes = [
+    "",
+    "/explore",
+    "/atlas",
+    "/timeline",
+    "/encyclopedia",
+    "/civilizations",
+    "/dynasties",
+    "/people",
+    "/places",
+    "/events",
+    "/museum",
+    "/archive",
+    "/culture",
+    "/world",
+    "/stories",
+    "/exhibitions",
+    "/research",
+    "/debates",
+    "/education",
+    "/collections",
+    "/search",
+    "/discussions",
+    "/contribute",
+    "/about",
+  ].map((route) => ({
+    url: `${base}${route}`,
+    lastModified: new Date(),
+  }));
+
+  const entityRoutes = entities.map((e) => ({
+    url: `${base}/encyclopedia/${e.slug}`,
+    lastModified: new Date(e.recentlyUpdatedAt),
+  }));
+
+  const articleRoutes = catalog.articles.map((a) => ({
+    url: `${base}/${a.articleType === "debate" ? "debates" : "stories"}/${a.slug}`,
+    lastModified: new Date(a.publishedAt),
+  }));
+
+  return [...staticRoutes, ...entityRoutes, ...articleRoutes];
+}

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#F4EFE5"/>
+  <rect x="28" y="28" width="1144" height="844" fill="#FAF8F3" stroke="#242321" stroke-width="1.5"/>
+  <text x="64" y="86" font-family="Georgia, serif" font-size="27" fill="#242321">NUMISMATIC TYPOLOGY: MAURYAN SILVER KARSHAPANA</text>
+  <text x="64" y="114" font-family="sans-serif" font-size="14" fill="#57534B">Museum Object Plate · ITH-OBJ-0002 · Series V Imperial Issue (c. 320–185 BCE · ~3.4 g / 32 rattis)</text>
+  <line x1="64" y1="136" x2="1136" y2="136" stroke="#242321" stroke-opacity="0.2"/>
+
+  <!-- Clipped Square Flans -->
+  <polygon points="150,210 530,225 515,595 165,575" fill="#DFDDD6" stroke="#242321" stroke-width="2"/>
+  <text x="150" y="645" font-family="Georgia, serif" font-size="19" fill="#242321">Obverse: Five Imperial Punch Marks</text>
+  <!-- 5 schematic punches -->
+  <circle cx="245" cy="310" r="34" fill="none" stroke="#9C583E" stroke-width="2.5"/>
+  <circle cx="245" cy="310" r="10" fill="#9C583E"/>
+  <circle cx="415" cy="305" r="34" fill="none" stroke="#333F34" stroke-width="2.5"/>
+  <path d="M415 271 L415 339 M385 288 L445 322 M385 322 L445 288" stroke="#333F34" stroke-width="2"/>
+  <path d="M295 450 A22 22 0 0 1 339 450 M317 428 A22 22 0 0 1 361 428 M273 450 A22 22 0 0 1 317 450" fill="none" stroke="#242321" stroke-width="3"/>
+  <path d="M300 392 A18 18 0 0 0 336 392" fill="none" stroke="#9C583E" stroke-width="3"/>
+  <polygon points="435,455 465,455 450,498" fill="none" stroke="#242321" stroke-width="2.5"/>
+  <rect x="208" y="485" width="46" height="32" fill="none" stroke="#333F34" stroke-width="2"/>
+
+  <rect x="640" y="210" width="480" height="400" fill="#F4EFE5" stroke="#CCB78D" stroke-width="1.5"/>
+  <text x="670" y="256" font-family="Georgia, serif" font-size="20" fill="#242321">Punch Mark Identification Key</text>
+  <text x="670" y="302" font-family="sans-serif" font-size="15" fill="#9C583E">1. Solar Symbol (16-ray standard Mauryan punch)</text>
+  <text x="670" y="342" font-family="sans-serif" font-size="15" fill="#333F34">2. Sadarachakra (Six-armed Mauryan wheel)</text>
+  <text x="670" y="382" font-family="sans-serif" font-size="15" fill="#242321">3. Three-Arched Hill with Crescent (Imperial dynasty mark)</text>
+  <text x="670" y="422" font-family="sans-serif" font-size="15" fill="#242321">4. Peacock / Aquatic / Regional Mint Control Mark</text>
+  <text x="670" y="462" font-family="sans-serif" font-size="15" fill="#242321">5. Secondary Official / Shroff Assay Mark</text>
+  <line x1="670" y1="495" x2="1080" y2="495" stroke="#CCB78D"/>
+  <text x="670" y="534" font-family="sans-serif" font-size="13" fill="#57534B">Reverse commonly carries small shroff (moneychanger)</text>
+  <text x="670" y="556" font-family="sans-serif" font-size="13" fill="#57534B">testing punches verifying silver fineness across regions.</text>
+</svg>

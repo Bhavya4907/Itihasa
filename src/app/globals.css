@@ -1,0 +1,155 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="light"] {
+  --bg-parchment: #f4efe5;
+  --bg-ivory: #faf8f3;
+  --bg-sandstone-wash: #ebe3d3;
+  --text-ink: #242321;
+  --text-ink-muted: #565249;
+  --accent-sandstone: #ccb78d;
+  --accent-terracotta: #9c583e;
+  --accent-forest: #333f34;
+  --border-hairline: rgba(36, 35, 33, 0.16);
+  --border-strong: rgba(36, 35, 33, 0.34);
+}
+
+[data-theme="dark"] {
+  --bg-parchment: #171614;
+  --bg-ivory: #211f1c;
+  --bg-sandstone-wash: #2b2824;
+  --text-ink: #efe9dc;
+  --text-ink-muted: #bcb4a5;
+  --accent-sandstone: #9d875c;
+  --accent-terracotta: #d08265;
+  --accent-forest: #88a78c;
+  --border-hairline: rgba(239, 233, 220, 0.16);
+  --border-strong: rgba(239, 233, 220, 0.34);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-parchment);
+    color: var(--text-ink);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--bg-parchment);
+    color: var(--text-ink);
+    font-family: var(--font-sans), "Noto Sans Devanagari", "Noto Sans Tamil", "Noto Sans Bengali", system-ui, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-editorial {
+    font-family: var(--font-serif), "Noto Serif Devanagari", Georgia, serif;
+    letter-spacing: -0.015em;
+  }
+
+  *:focus-visible {
+    outline: 2px solid var(--accent-terracotta);
+    outline-offset: 2px;
+  }
+}
+
+.archival-surface {
+  background-color: var(--bg-ivory);
+  border: 1px solid var(--border-hairline);
+}
+
+.archival-panel {
+  background-color: var(--bg-sandstone-wash);
+  border: 1px solid var(--border-hairline);
+}
+
+.hairline-rule {
+  border-color: var(--border-hairline);
+}
+
+.prose-measure {
+  max-width: 68ch;
+}
+
+.script-rtl {
+  direction: rtl;
+  unicode-bidi: isolate;
+  font-family: var(--font-urdu), serif;
+  line-height: 2.1;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: var(--accent-forest);
+  color: #faf8f3;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+}
+
+  .skip-link:focus {
+    left: 1rem;
+    top: 1rem;
+  }
+
+  .itihasa-map-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .itihasa-map-pin {
+    width: 11px;
+    height: 11px;
+    border-radius: 9999px;
+    background: #9c583e;
+    border: 2px solid #faf8f3;
+    box-shadow: 0 1px 3px rgba(36, 35, 33, 0.35);
+    transition: transform 150ms ease;
+  }
+
+  .itihasa-map-marker:hover .itihasa-map-pin {
+    transform: scale(1.25);
+    background: #333f34;
+  }
+
+  .itihasa-map-label {
+    margin-top: 2px;
+    padding: 1px 5px;
+    background: rgba(250, 248, 243, 0.92);
+    border: 1px solid rgba(36, 35, 33, 0.22);
+    color: #242321;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+
+  .maplibregl-popup-content {
+    background: #faf8f3 !important;
+    color: #242321 !important;
+    border: 1px solid rgba(36, 35, 33, 0.3) !important;
+    border-radius: 2px !important;
+    padding: 8px 10px !important;
+    font-size: 11px !important;
+    box-shadow: 0 2px 8px rgba(36, 35, 33, 0.14) !important;
+  }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <rect width="1200" height="820" fill="#F4EFE5"/>
+  <rect x="28" y="28" width="1144" height="764" fill="#FAF8F3" stroke="#242321" stroke-width="1.5"/>
+  <text x="64" y="88" font-family="Georgia, serif" font-size="27" fill="#242321">PALEOGRAPHIC STUDY: ASHOKA MAJOR ROCK EDICT XIII</text>
+  <text x="64" y="116" font-family="sans-serif" font-size="14" fill="#57534B">Archive Facsimile Specimen · ITH-DOC-0001 · c. 256 BCE · Kalsi Brahmi &amp; Hultzsch Alignment</text>
+  <line x1="64" y1="136" x2="1136" y2="136" stroke="#242321" stroke-opacity="0.2"/>
+
+  <rect x="64" y="170" width="1072" height="190" fill="#E9DFCB" stroke="#9C583E" stroke-width="1.5"/>
+  <text x="90" y="210" font-family="sans-serif" font-size="13" fill="#9C583E" letter-spacing="1.2">ASHOKAN BRAHMI UNICODE SPECIMEN (KALSI RECENSION OPENING)</text>
+  <text x="90" y="274" font-family="serif" font-size="36" fill="#242321">𑀅𑀣𑀯𑀸𑀱𑀸𑀪𑀺𑀲𑀺𑀢𑀲𑀸 𑀤𑁂𑀯𑀸𑀦𑀁𑀧𑀺𑀬𑀲𑀸 𑀧𑀺𑀬𑀤𑀲𑀺𑀦𑁂 𑀮𑀸𑀚𑀺𑀦𑁂 𑀓𑀮𑀺𑀁𑀕𑀸 𑀯𑀺𑀚𑀺𑀢𑀸 𑁇</text>
+  <text x="90" y="328" font-family="sans-serif" font-size="16" fill="#57534B">Aṭha-vaṣābhisitasā Devānampiyasā Piyadasine lājine Kalimgā vijitā.</text>
+
+  <rect x="64" y="395" width="520" height="305" fill="#F4EFE5" stroke="#CCB78D" stroke-width="1.5"/>
+  <text x="90" y="436" font-family="Georgia, serif" font-size="20" fill="#242321">Diplomatic Synchronisms</text>
+  <text x="90" y="478" font-family="sans-serif" font-size="14" fill="#242321">• Antiyoka → Antiochus II Theos (Syria)</text>
+  <text x="90" y="512" font-family="sans-serif" font-size="14" fill="#242321">• Turamaya → Ptolemy II Philadelphus (Egypt)</text>
+  <text x="90" y="546" font-family="sans-serif" font-size="14" fill="#242321">• Antikini → Antigonus II Gonatas (Macedonia)</text>
+  <text x="90" y="580" font-family="sans-serif" font-size="14" fill="#242321">• Maka → Magas (Cyrene)</text>
+  <text x="90" y="614" font-family="sans-serif" font-size="14" fill="#242321">• Alikasudara → Alexander (Epirus / Corinth)</text>
+  <text x="90" y="660" font-family="sans-serif" font-size="13" fill="#333F34">Anchors Mauryan chronology within c. 258–255 BCE.</text>
+
+  <rect x="616" y="395" width="520" height="305" fill="#FAF8F3" stroke="#242321" stroke-opacity="0.25"/>
+  <text x="642" y="436" font-family="Georgia, serif" font-size="20" fill="#242321">Multiscript Recension Geography</text>
+  <text x="642" y="478" font-family="sans-serif" font-size="14" fill="#242321">• Shahbazgarhi &amp; Mansehra: Kharosthi (R-to-L)</text>
+  <text x="642" y="512" font-family="sans-serif" font-size="14" fill="#242321">• Kalsi, Girnar, Erragudi: Brahmi (L-to-R)</text>
+  <text x="642" y="546" font-family="sans-serif" font-size="14" fill="#242321">• Kandahar Fragment: Greek Translation</text>
+  <text x="642" y="580" font-family="sans-serif" font-size="14" fill="#9C583E">• Dhauli &amp; Jaugada (Kalinga): Omitted intentionally;</text>
+  <text x="654" y="604" font-family="sans-serif" font-size="14" fill="#9C583E">replaced by Separate Kalinga Edicts I–II</text>
+</svg>

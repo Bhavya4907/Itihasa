@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="1200" height="820">
+  <rect width="1200" height="820" fill="#F4EFE5"/>
+  <rect x="28" y="28" width="1144" height="764" fill="#FAF8F3" stroke="#242321" stroke-width="1.5"/>
+  <text x="64" y="88" font-family="Georgia, serif" font-size="28" fill="#242321" letter-spacing="1.4">MATURE HARAPPAN URBAN MORPHOLOGY &amp; METROLOGY</text>
+  <text x="64" y="116" font-family="sans-serif" font-size="14" fill="#57534B">Schematic Comparative Plate · c. 2600–1900 BCE · Ref: Possehl (2002) &amp; ASI Excavation Plans</text>
+  <line x1="64" y1="136" x2="1136" y2="136" stroke="#242321" stroke-opacity="0.2"/>
+
+  <!-- Citadel Schematic -->
+  <rect x="80" y="180" width="230" height="360" fill="#E9DFCA" stroke="#9C583E" stroke-width="2"/>
+  <text x="104" y="218" font-family="Georgia, serif" font-size="20" fill="#9C583E">WESTERN CITADEL</text>
+  <text x="104" y="242" font-family="sans-serif" font-size="13" fill="#57534B">Elevated mud-brick platform</text>
+  <rect x="116" y="276" width="156" height="92" fill="#FAF8F3" stroke="#333F34" stroke-width="1.5"/>
+  <text x="132" y="316" font-family="sans-serif" font-size="14" fill="#333F34">Bitumen-sealed</text>
+  <text x="132" y="336" font-family="sans-serif" font-size="14" fill="#333F34">Water Tank / Bath</text>
+  <rect x="116" y="394" width="156" height="106" fill="#F4EFE5" stroke="#242321" stroke-width="1"/>
+  <text x="132" y="434" font-family="sans-serif" font-size="14" fill="#242321">Pillared Assembly</text>
+  <text x="132" y="454" font-family="sans-serif" font-size="14" fill="#242321">&amp; Granary Bays</text>
+
+  <!-- Lower Town Grid -->
+  <rect x="355" y="180" width="440" height="360" fill="#F4EFE5" stroke="#242321" stroke-width="1.5"/>
+  <text x="380" y="216" font-family="Georgia, serif" font-size="20" fill="#242321">LOWER TOWN ORTHOGONAL GRID</text>
+  <line x1="485" y1="238" x2="485" y2="520" stroke="#9C583E" stroke-width="6" stroke-opacity="0.35"/>
+  <line x1="640" y1="238" x2="640" y2="520" stroke="#9C583E" stroke-width="6" stroke-opacity="0.35"/>
+  <line x1="375" y1="330" x2="775" y2="330" stroke="#9C583E" stroke-width="5" stroke-opacity="0.35"/>
+  <line x1="375" y1="435" x2="775" y2="435" stroke="#9C583E" stroke-width="5" stroke-opacity="0.35"/>
+  <rect x="382" y="246" width="90" height="72" fill="#FAF8F3" stroke="#242321" stroke-width="1"/>
+  <rect x="498" y="246" width="128" height="72" fill="#FAF8F3" stroke="#242321" stroke-width="1"/>
+  <rect x="652" y="246" width="118" height="72" fill="#FAF8F3" stroke="#242321" stroke-width="1"/>
+  <rect x="382" y="344" width="90" height="78" fill="#FAF8F3" stroke="#242321" stroke-width="1"/>
+  <rect x="498" y="344" width="128" height="78" fill="#FAF8F3" stroke="#242321" stroke-width="1"/>
+  <rect x="652" y="344" width="118" height="78" fill="#FAF8F3" stroke="#242321" stroke-width="1"/>
+  <text x="382" y="502" font-family="sans-serif" font-size="13" fill="#57534B">Covered fired-brick street drains &amp; domestic soak-pits</text>
+
+  <!-- Metrology Panel -->
+  <rect x="830" y="180" width="306" height="360" fill="#FAF8F3" stroke="#CCB78D" stroke-width="1.5"/>
+  <text x="854" y="218" font-family="Georgia, serif" font-size="19" fill="#242321">Standardized Weights &amp; Bricks</text>
+  <text x="854" y="256" font-family="sans-serif" font-size="14" fill="#57534B">Chert Cubical Weight Progression:</text>
+  <text x="854" y="284" font-family="monospace" font-size="14" fill="#242321">1 : 2 : 4 : 8 : 16 : 32 : 64 (Binary)</text>
+  <text x="854" y="310" font-family="monospace" font-size="14" fill="#242321">160 : 200 : 320 : 640 (Decimal)</text>
+  <line x1="854" y1="336" x2="1110" y2="336" stroke="#CCB78D"/>
+  <text x="854" y="370" font-family="sans-serif" font-size="14" fill="#57534B">Standard Fired Brick Ratio:</text>
+  <text x="854" y="398" font-family="Georgia, serif" font-size="24" fill="#9C583E">1 : 2 : 4</text>
+  <text x="854" y="424" font-family="sans-serif" font-size="13" fill="#57534B">(Height : Width : Length, e.g. 7×14×28 cm)</text>
+
+  <text x="64" y="742" font-family="sans-serif" font-size="12" fill="#57534B">ITIHASA SCHEMATIC PLATE · ARCHITECTURAL ANALYSIS · LICENSE: CC BY-SA 4.0</text>
+</svg>

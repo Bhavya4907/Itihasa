@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900">
+  <rect width="1200" height="900" fill="#F4EFE5"/>
+  <rect x="28" y="28" width="1144" height="844" fill="#FAF8F3" stroke="#242321" stroke-width="1.5"/>
+  <text x="64" y="86" font-family="Georgia, serif" font-size="27" fill="#242321">COROMANDEL KALAMKARI &amp; MORDANT CHEMISTRY PLATE</text>
+  <text x="64" y="114" font-family="sans-serif" font-size="14" fill="#57534B">Museum Object Plate · ITH-OBJ-0004 · Machilipatnam / Pulicat Maritime Textile Series (c. 1680–1780 CE)</text>
+  <line x1="64" y1="136" x2="1136" y2="136" stroke="#242321" stroke-opacity="0.2"/>
+
+  <rect x="74" y="185" width="480" height="540" fill="#F3ECE0" stroke="#9C583E" stroke-width="2"/>
+  <rect x="98" y="209" width="432" height="492" fill="none" stroke="#333F34" stroke-width="1.5" stroke-dasharray="8 4"/>
+  <!-- Tree of life botanical schema -->
+  <path d="M314 660 C314 550, 290 480, 314 390 C330 330, 314 275, 314 245" fill="none" stroke="#9C583E" stroke-width="5"/>
+  <path d="M314 480 C245 450, 210 410, 175 370" fill="none" stroke="#333F34" stroke-width="3"/>
+  <path d="M314 450 C385 420, 425 385, 455 340" fill="none" stroke="#333F34" stroke-width="3"/>
+  <circle cx="175" cy="365" r="22" fill="#9C583E" fill-opacity="0.6"/>
+  <circle cx="455" cy="335" r="22" fill="#333F34" fill-opacity="0.6"/>
+  <circle cx="314" cy="245" r="28" fill="#9C583E" fill-opacity="0.7"/>
+
+  <rect x="610" y="185" width="510" height="540" fill="#FAF8F3" stroke="#CCB78D" stroke-width="1.5"/>
+  <text x="642" y="232" font-family="Georgia, serif" font-size="21" fill="#242321">Multi-Stage Dyeing Chemistry</text>
+  <text x="642" y="282" font-family="sans-serif" font-size="15" fill="#242321">1. Myrobalan (Kadukkai) &amp; Milk Pretreatment</text>
+  <text x="642" y="308" font-family="sans-serif" font-size="13" fill="#57534B">Tannins bind mordants cleanly to cellulose cotton fibers.</text>
+  <text x="642" y="358" font-family="sans-serif" font-size="15" fill="#9C583E">2. Alum &amp; Iron Kalam Drawing + Chay-Root Bath</text>
+  <text x="642" y="384" font-family="sans-serif" font-size="13" fill="#57534B">Produces wash-fast crimson, maroon, and black outlines.</text>
+  <text x="642" y="434" font-family="sans-serif" font-size="15" fill="#333F34">3. Beeswax Resist &amp; Indigo Vat Immersion</text>
+  <text x="642" y="460" font-family="sans-serif" font-size="13" fill="#57534B">Protects painted regions while yielding deep indigo blues.</text>
+  <text x="642" y="510" font-family="sans-serif" font-size="15" fill="#242321">4. Turmeric / Pomegranate Over-Dyeing for Greens</text>
+  <text x="642" y="536" font-family="sans-serif" font-size="13" fill="#57534B">Layered yellow over indigo creates botanical foliage hues.</text>
+</svg>

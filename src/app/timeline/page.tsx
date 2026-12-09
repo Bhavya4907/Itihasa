@@ -1,0 +1,29 @@
+import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { MasterTimelineClient } from "@/components/explorers/MasterTimelineClient";
+
+export const dynamic = "force-dynamic";
+
+export default async function TimelinePage() {
+  const entities = await getAllEntities();
+  const catalog = getStaticCatalogData();
+
+  return (
+    <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8 space-y-8">
+      <div>
+        <Breadcrumbs items={[{ label: "Master Timeline" }]} />
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
+          Parallel Chronology · D3.js
+        </p>
+        <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
+          Master Historical Timeline
+        </h1>
+        <p className="mt-3 max-w-3xl text-base text-[var(--text-ink-muted)]">
+          Compare political, social, philosophical, scientific, architectural, literary, economic, artistic, linguistic, technological, environmental, and global historical currents across parallel tracks.
+        </p>
+      </div>
+
+      <MasterTimelineClient entities={entities} globalEvents={catalog.globalEvents} />
+    </div>
+  );
+}
