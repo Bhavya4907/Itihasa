@@ -1,14 +1,37 @@
+import { RecordCitation } from "@/components/ui/RecordCitation";
+import { localEditorialEnabled } from "@/config/release";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDiscussionThreads, getEntityBySlug, getSourcesMap } from "@/lib/data/repository";
 import { BookmarkButton } from "@/components/ui/BookmarkButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { CertaintyBadge } from "@/components/ui/CertaintyBadge";
+import { CertaintyBadge, VerificationBadge } from "@/components/ui/CertaintyBadge";
 import { SourceCitationList } from "@/components/ui/SourceCitationList";
 import { DeepZoomPlateViewer } from "@/components/explorers/DeepZoomPlateViewer";
 import { EntityDiscussionPanel } from "@/components/discussions/EntityDiscussionPanel";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const doc = await getEntityBySlug(slug);
+  if (!doc?.documentDetails) return { title: "Document Not Found" };
+  return {
+    title: doc.canonicalName,
+    description: doc.summary,
+    alternates: { canonical: `/archive/${slug}` },
+    openGraph: {
+      type: "article",
+      title: doc.canonicalName,
+      description: doc.summary,
+    },
+  };
+}
 
 export default async function ArchiveDocumentDetailPage({
   params,
@@ -20,7 +43,7 @@ export default async function ArchiveDocumentDetailPage({
   if (!doc || !doc.documentDetails) notFound();
 
   const sourcesMap = await getSourcesMap();
-  const discussionThreads = await getDiscussionThreads({ targetSlug: doc.slug });
+  const discussionThreads = localEditorialEnabled ? await getDiscussionThreads({ targetSlug: doc.slug }) : [];
   const details = doc.documentDetails;
   const plate = doc.media[0];
 
@@ -40,6 +63,11 @@ export default async function ArchiveDocumentDetailPage({
               {details.documentType.replaceAll("_", " ")} · {details.scriptName}
             </span>
             <span className="font-mono text-[var(--text-ink-muted)]">{doc.permanentId}</span>
+            <VerificationBadge
+              status={doc.verificationStatus}
+              hasSourceCheck={Boolean(doc.sourceCheck)}
+              hasIndependentReview={Boolean(doc.independentReview)}
+            />
             <CertaintyBadge certainty={doc.date.certainty} />
           </div>
           <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
@@ -57,13 +85,25 @@ export default async function ArchiveDocumentDetailPage({
           >
             Download TEI-XML
           </a>
-          <BookmarkButton
-            targetSlug={doc.slug}
-            targetTitle={doc.canonicalName}
-            targetType={doc.entityType}
-          />
+          {localEditorialEnabled && (
+            <BookmarkButton
+              targetSlug={doc.slug}
+              targetTitle={doc.canonicalName}
+              targetType={doc.entityType}
+            />
+          )}
         </div>
       </header>
+
+      {doc.slug === "ashoka-major-rock-edict-xiii" && (
+        <nav aria-label="Investigate the edict" className="flex flex-wrap gap-5 text-sm underline">
+          <a href="#translation">Read the translated passage</a>
+          <a href="#commentary">Compare the editorial interpretation</a>
+          <Link href="/atlas?year=-256">Explore the atlas in 256 BCE</Link>
+          <Link href="/timeline">Compare the chronology</Link>
+          <a href="#references">Cite the evidence</a>
+        </nav>
+      )}
 
       {/* Facsimile Plate if available */}
       {plate ? (
@@ -101,7 +141,7 @@ export default async function ArchiveDocumentDetailPage({
         </div>
 
         <div className="archival-surface p-6 space-y-3">
-          <h2 className="border-b border-[var(--border-hairline)] pb-2 text-xs font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
+          <h2 id="translation" className="scroll-mt-40 border-b border-[var(--border-hairline)] pb-2 text-xs font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
             English Translation
           </h2>
           <p className="whitespace-pre-line text-sm leading-relaxed">
@@ -112,7 +152,7 @@ export default async function ArchiveDocumentDetailPage({
 
       {/* Historical Commentary & Sources */}
       <div className="grid gap-8 lg:grid-cols-12">
-        <section className="archival-panel p-6 space-y-3 lg:col-span-7">
+        <section id="commentary" className="scroll-mt-40 archival-panel p-6 space-y-3 lg:col-span-7">
           <h2 className="font-editorial text-2xl font-semibold">
             Editorial &amp; Historical Commentary
           </h2>
@@ -127,20 +167,23 @@ export default async function ArchiveDocumentDetailPage({
           </div>
         </section>
 
-        <section className="archival-surface p-6 space-y-3 lg:col-span-5">
+        <section id="references" className="scroll-mt-40 archival-surface p-6 space-y-3 lg:col-span-5">
           <h2 className="font-editorial text-2xl font-semibold">
             Provenance &amp; Scholarly References
           </h2>
+          <RecordCitation title={doc.canonicalName} permanentId={doc.permanentId} />
           <SourceCitationList citations={doc.citations} sourcesMap={sourcesMap} />
         </section>
       </div>
 
-      <EntityDiscussionPanel
-        targetType="entity"
-        targetSlug={doc.slug}
-        targetTitle={doc.canonicalName}
-        initialThreads={discussionThreads}
-      />
+      {localEditorialEnabled && (
+        <EntityDiscussionPanel
+          targetType="entity"
+          targetSlug={doc.slug}
+          targetTitle={doc.canonicalName}
+          initialThreads={discussionThreads}
+        />
+      )}
     </div>
   );
 }

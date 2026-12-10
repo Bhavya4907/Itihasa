@@ -48,17 +48,40 @@ export function CertaintyBadge({ certainty }: { certainty: EpistemicCertainty })
   );
 }
 
-export function VerificationBadge({ status }: { status: VerificationStage }) {
-  const labels: Record<VerificationStage, string> = {
-    draft: "Draft",
-    source_verification: "Source Verification",
-    editorial_review: "Editorial Review",
-    published: "Verified Record",
-    archived: "Archived",
-  };
+export function VerificationBadge({
+  status,
+  hasSourceCheck = false,
+  hasIndependentReview = false,
+}: {
+  status: VerificationStage;
+  hasSourceCheck?: boolean;
+  hasIndependentReview?: boolean;
+}) {
+  let label = "Draft record";
+  let tone = "border-[var(--border-hairline)] bg-[var(--bg-sandstone-wash)] text-[var(--text-ink-muted)]";
+
+  if (status === "draft" || status === "source_verification") {
+    label = status === "draft" ? "Draft · unverified" : "Draft · awaiting source check";
+  } else if (status === "editorial_review") {
+    label = "Source-checked · in review";
+    tone = "border-[#9C583E]/40 bg-[#9C583E]/10 text-[#9C583E]";
+  } else if (status === "published") {
+    if (hasIndependentReview) {
+      label = "Independently reviewed";
+      tone = "border-[#333F34]/50 bg-[#333F34]/15 text-[#333F34] dark:text-[#88a78c]";
+    } else if (hasSourceCheck) {
+      label = "Source-checked · awaiting peer review";
+      tone = "border-[#333F34]/35 bg-[#333F34]/10 text-[#333F34] dark:text-[#88a78c]";
+    } else {
+      label = "Published · editorial synthesis";
+    }
+  } else if (status === "archived") {
+    label = "Archived record";
+  }
+
   return (
-    <span className="inline-flex items-center border border-[var(--border-hairline)] bg-[var(--bg-sandstone-wash)] px-2 py-0.5 text-[11px] uppercase tracking-wider text-[var(--text-ink-muted)]">
-      {labels[status]}
+    <span className={`inline-flex items-center border px-2 py-0.5 text-[11px] uppercase tracking-wider ${tone}`}>
+      {label}
     </span>
   );
 }

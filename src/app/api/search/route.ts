@@ -1,6 +1,7 @@
+import { localEditorialEnabled } from "@/config/release";
 import { NextRequest, NextResponse } from "next/server";
 import { getAllEntities, saveSearchQuery } from "@/lib/data/repository";
-import { groupSearchHits, searchEntities } from "@/lib/search";
+import { summarizeSearch, searchEntities } from "@/lib/search";
 import type { EntityKind, SubcontinentRegion } from "@/types/historical";
 
 export async function GET(request: NextRequest) {
@@ -34,29 +35,9 @@ export async function GET(request: NextRequest) {
     year,
   });
 
-  if (q.trim() && searchParams.get("save") === "true") {
+  if (localEditorialEnabled && q.trim() && searchParams.get("save") === "true") {
     await saveSearchQuery(q.trim());
   }
 
-  const grouped = groupSearchHits(hits);
-
-  return NextResponse.json({
-    query: q,
-    total: hits.length,
-    hits: hits.map((h) => ({
-      slug: h.entity.slug,
-      permanentId: h.entity.permanentId,
-      canonicalName: h.entity.canonicalName,
-      nativeName: h.entity.nativeName,
-      entityType: h.entity.entityType,
-      displayDate: h.entity.date.displayLabel,
-      certainty: h.entity.date.certainty,
-      summary: h.entity.summary,
-      score: h.score,
-      matchedFields: h.matchedFields,
-    })),
-    groupedCounts: Object.fromEntries(
-      Object.entries(grouped).map(([k, list]) => [k, list.length])
-    ),
-  });
+  return NextResponse.json(summarizeSearch(hits, q));
 }

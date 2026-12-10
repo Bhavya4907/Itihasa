@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { getActiveDataMode } from "@/lib/data/repository";
@@ -35,19 +36,45 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <section className="archival-surface p-6 space-y-3">
+      <section className="archival-surface p-6 space-y-4">
         <h2 className="font-editorial text-2xl font-semibold">
-          Active Runtime &amp; Storage Architecture
+          Editorial Verification &amp; Review Tiers
         </h2>
         <p className="text-sm leading-relaxed">
-          Current runtime mode:{" "}
+          Edition ·{" "}
           <strong className="text-[var(--accent-forest)]">
-            {dataMode === "supabase"
-              ? "Connected Supabase PostgreSQL + PostGIS Mode"
-              : "Documented Local Development Mode (verified seed corpus + .local-data/ file-backed mutations)"}
+            {dataMode === "curated"
+              ? "Curated public collection"
+              : "Documented local editorial mode"}
           </strong>
-          . Branding tokens are centralized in <code>src/config/site.ts</code> and environment variables so the platform can be renamed cleanly without architectural rewrites.
+          . Every entry distinguishes between draft work, editorial source checks, and independent specialist review.
         </p>
+        <div className="grid gap-4 md:grid-cols-3 text-xs">
+          <div className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] p-4 space-y-1.5">
+            <span className="font-semibold uppercase tracking-wider text-[var(--text-ink-muted)]">
+              Tier 1 · Draft &amp; Verification Queue
+            </span>
+            <p className="leading-relaxed text-[var(--text-ink-muted)]">
+              Working notes and community proposals held outside public curated reading rooms until dates, geographical names, and bibliographic citations are formatted.
+            </p>
+          </div>
+          <div className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] p-4 space-y-1.5">
+            <span className="font-semibold uppercase tracking-wider text-[var(--accent-terracotta)]">
+              Tier 2 · Source-Checked Record
+            </span>
+            <p className="leading-relaxed text-[var(--text-ink-muted)]">
+              Claims, catalogue accessions, dates, or coordinates checked by an editor against named primary editions, museum collections, or academic monographs with an explicit check scope and date.
+            </p>
+          </div>
+          <div className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] p-4 space-y-1.5">
+            <span className="font-semibold uppercase tracking-wider text-[var(--accent-forest)]">
+              Tier 3 · Independently Reviewed
+            </span>
+            <p className="leading-relaxed text-[var(--text-ink-muted)]">
+              Reserved exclusively for records audited separately by a subject-matter historian whose named review report is linked directly to the record. Never inferred or backfilled automatically.
+            </p>
+          </div>
+        </div>
       </section>
 
       <section className="space-y-4">
@@ -110,9 +137,11 @@ export default function AboutPage() {
           ))}
         </ul>
         <div className="pt-3 flex flex-wrap gap-3 text-xs">
-          <Link href="/admin" className="bg-[var(--accent-forest)] px-4 py-2 font-semibold uppercase tracking-wider text-[#FAF8F3]">
-            Open Ingestion &amp; Editorial Desk →
-          </Link>
+          {localEditorialEnabled && (
+            <Link href="/admin" className="bg-[var(--accent-forest)] px-4 py-2 font-semibold uppercase tracking-wider text-[#FAF8F3]">
+              Open Ingestion &amp; Editorial Desk →
+            </Link>
+          )}
           <Link href="/api/export?format=json" className="border border-[var(--border-strong)] px-4 py-2 uppercase tracking-wider">
             Download Full JSON Export
           </Link>

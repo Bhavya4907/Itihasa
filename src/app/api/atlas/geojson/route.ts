@@ -43,6 +43,7 @@ export async function GET(request: NextRequest) {
       },
       properties: {
         kind: "place",
+        coordinateSource: e.placeDetails!.coordinateSource ?? null,
         slug: e.slug,
         permanentId: e.permanentId,
         name: e.canonicalName,
@@ -61,6 +62,8 @@ export async function GET(request: NextRequest) {
     },
     properties: {
       kind: "territory",
+      sourceId: t.sourceId,
+      geometryBasis: "Editorial reconstruction",
       id: t.id,
       politySlug: t.politySlug,
       name: t.name,
@@ -81,6 +84,7 @@ export async function GET(request: NextRequest) {
     },
     properties: {
       kind: "route",
+      geometryBasis: "Schematic course",
       id: r.id,
       name: r.name,
       featureType: r.featureType,

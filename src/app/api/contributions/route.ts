@@ -1,8 +1,10 @@
+import { localEditorialEnabled } from "@/config/release";
 import { NextRequest, NextResponse } from "next/server";
 import { getWorkspaceState, submitContribution } from "@/lib/data/repository";
 import { contributionInputSchema } from "@/lib/validation/schemas";
 
 export async function GET() {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   const workspace = await getWorkspaceState();
   return NextResponse.json({
     mode: workspace.mode,
@@ -11,6 +13,7 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   try {
     const body = await request.json();
     const parsed = contributionInputSchema.safeParse(body);

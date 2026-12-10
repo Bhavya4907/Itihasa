@@ -1,3 +1,5 @@
+import { localEditorialEnabled } from "@/config/release";
+import { notFound } from "next/navigation";
 import { getAllEntities, getDiscussionThreads } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { DiscussionsHubClient } from "@/components/discussions/DiscussionsHubClient";
@@ -5,6 +7,7 @@ import { DiscussionsHubClient } from "@/components/discussions/DiscussionsHubCli
 export const dynamic = "force-dynamic";
 
 export default async function DiscussionsPage() {
+  if (!localEditorialEnabled) notFound();
   const threads = await getDiscussionThreads();
   const entities = await getAllEntities();
 

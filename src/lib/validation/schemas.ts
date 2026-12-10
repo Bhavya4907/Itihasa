@@ -98,9 +98,9 @@ export const entityIngestRecordSchema = z.object({
   certainty: z
     .enum(["well_established", "approximate", "reconstructed", "disputed", "traditional"])
     .default("approximate"),
-  regions: z.array(z.string()).default(["gangetic_plain"]),
+  regions: z.array(z.string()).default([]),
   sourceCitation: z.string().trim().min(4).max(600),
-  license: z.string().trim().min(2).max(120).default("CC BY-SA 4.0"),
+  license: z.string().trim().min(2).max(120).default("Rights unspecified"),
 });
 
 export const createEntitySchema = z

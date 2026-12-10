@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
@@ -5,6 +6,13 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { KnowledgeGraphClient } from "@/components/explorers/KnowledgeGraphClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Research Infrastructure & Bibliography",
+  description:
+    "Inspect cited entity relationships, primary bibliographies, archival standards, and epistemic guidelines across South Asian historical records.",
+  alternates: { canonical: "/research" },
+};
 
 export default async function ResearchPage({
   searchParams,
@@ -26,7 +34,7 @@ export default async function ResearchPage({
           Historical Research Infrastructure
         </h1>
         <p className="mt-3 max-w-3xl text-base text-[var(--text-ink-muted)]">
-          Inspect cited entity relationships via Cytoscape.js, consult verified primary and academic publications, export Linked Open Data, and review epistemic guardrails for future retrieval systems.
+          Inspect cited relationships across rulers, places, inscriptions, and objects, consult verified primary and academic publications, export archival records, and review epistemic standards for future research tools.
         </p>
       </div>
 
@@ -40,19 +48,19 @@ export default async function ResearchPage({
         />
       </section>
 
-      {/* AI Historical Research Assistant (Explicitly Gated per Section 4P) */}
+      {/* AI Historical Research Assistant (Explicitly Held Offline Until Citation-Verified RAG Exists) */}
       <section id="assistant" className="archival-surface p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-              Retrieval-Augmented Research Assistant · Feature Flagged
+              Planned Research Capability · Integrity Guardrail
             </p>
             <h2 className="font-editorial text-2xl font-semibold">
               AI Historical Research Assistant (Intentionally Disabled)
             </h2>
           </div>
-          <span className="border border-[var(--border-strong)] bg-[var(--bg-parchment)] px-3 py-1 text-xs font-mono">
-            NEXT_PUBLIC_ENABLE_AI_ASSISTANT = {String(siteConfig.enableAiAssistant)}
+          <span className="border border-[var(--border-strong)] bg-[var(--bg-parchment)] px-3 py-1 text-xs uppercase tracking-wider text-[var(--text-ink-muted)]">
+            {siteConfig.enableAiAssistant ? "Active in sandbox" : "Status: Held Offline by Policy"}
           </span>
         </div>
 

@@ -1,9 +1,31 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { exhibitions } = getStaticCatalogData();
+  const exh = exhibitions.find((e) => e.slug === slug);
+  if (!exh) return { title: "Exhibition Not Found" };
+  return {
+    title: exh.title,
+    description: exh.subtitle,
+    alternates: { canonical: `/exhibitions/${slug}` },
+    openGraph: {
+      type: "article",
+      title: exh.title,
+      description: exh.subtitle,
+    },
+  };
+}
 
 export default async function ExhibitionDetailPage({
   params,

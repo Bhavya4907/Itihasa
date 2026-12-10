@@ -1,6 +1,12 @@
+import { CMA_SOURCES } from "./cma-collection";
+import { HERITAGE_SOURCES } from "./heritage-places";
+import { MET_SOURCES } from "./met-collection";
 import type { SourceRecord } from "@/types/historical";
 
 export const VERIFIED_SOURCES: SourceRecord[] = [
+  ...MET_SOURCES,
+  ...CMA_SOURCES,
+  ...HERITAGE_SOURCES,
   {
     id: "src-singh-2008",
     sourceKind: "secondary",

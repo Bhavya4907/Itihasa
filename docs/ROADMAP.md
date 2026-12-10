@@ -6,9 +6,9 @@
 
 ## Current Status Summary
 
-- **Platform Status:** Phases 0–8 Core Architecture & Functional Modules Implemented and Verified
+- Public builds serve the curated reading collection. The following inventory also includes features of the opt-in single-user prototype.
 - **Workspace Root:** `z:\itihasa`
-- **Persistence Modes:** Dual (`Supabase PostgreSQL + PostGIS` when env credentials are provided; `Local Verified Corpus + .local-data/` in default local development mode)
+- Public builds read versioned published records. Local editorial experiments persist in .local-data/. Hosted editorial persistence and authentication are pending.
 - **AI Research Assistant Flag:** `NEXT_PUBLIC_ENABLE_AI_ASSISTANT=false` (intentionally disabled until connected to a deterministic citation-verified RAG index)
 
 ---
@@ -31,7 +31,7 @@
 - [x] Primary & Secondary navigation, mobile drawer, breadcrumbs, footer, skip links
 - [x] Historical chronology engine (`src/lib/chronology.ts`) enforcing signed BCE/CE integers with Year Zero prohibition (`year <> 0`) + Zod schemas (`src/lib/validation/schemas.ts`)
 - [x] Normalized PostgreSQL + PostGIS migrations & RLS (`supabase/migrations/0001_initial_schema.sql`, `0002_rls_and_indexes.sql`) + SQL export script (`scripts/export-seed-sql.ts`)
-- [x] Dual-mode repository (`src/lib/data/repository.ts`) + `.env.example`
+- [x] Versioned public corpus and opt-in local editorial store
 
 ### Phase 2 — Core Discovery
 - [x] Verified historical corpus spanning prehistoric to contemporary eras across subcontinental regions (`src/data/seed/`)
@@ -67,15 +67,20 @@
 - [x] Educational Platform (`/education`) with interactive quizzes, primary-source analysis exercises, flashcards, glossaries, and downloadable study guides
 - [x] 16-language / multi-script typography and RTL support initialized (`siteConfig.supportedLocales`)
 - [x] Epistemic AI Assistant gated behind `NEXT_PUBLIC_ENABLE_AI_ASSISTANT=false`
-- [x] Dynamic `/sitemap.xml` and `/robots.txt`
-- [x] Vitest unit & integration test suites (`tests/unit/*.test.ts`) + Playwright end-to-end suite (`tests/e2e/itihasa.spec.ts`)
+- [x] Dynamic `/sitemap.xml`, `/robots.txt`, and route-level canonical + Open Graph / Twitter social metadata across core indexes and dynamic entities
+- [x] Repeatable institutional CC0 ingestion pipeline (`scripts/import-met.mjs` + `scripts/import-cleveland.mjs`) and corpus integrity verifier (`scripts/verify-corpus.ts`) with 16 open-access Met & Cleveland Museum of Art holdings
+- [x] Verified historical geography authorities (`coordinateSource` links to Pleiades Historical Gazetteer, UNESCO World Heritage Centre, and Wikidata) across Atlas sites + `?place=<slug>` deep-linking
+- [x] Expanded regional & chronological coverage (Mahajanapadas, Indo-Greeks, Pallavas, Badami Chalukyas, Rashtrakutas, Palas, Pandyas, Bahmani/Deccan Sultanates, Mewar Rajputs, Muziris port, Birsa Munda Ulgulan, 1951–56 democratic transition)
+- [x] Public `/changelog` & `/roadmap` pages and distinct review-tier indicators (`Draft` vs `Source-checked` vs `Independently reviewed`)
+- [x] Vitest unit & integration test suites (`tests/unit/*.test.ts`) + Playwright end-to-end suites (`tests/e2e/itihasa.spec.ts`, `tests/e2e/public-release.spec.ts`)
 
 ---
 
 ## Remaining / Future Expansion Items
 
-- [ ] Provision live hosted Supabase PostgreSQL + PostGIS instance and run `0001_initial_schema.sql` / `0002_rls_and_indexes.sql` when deploying publicly
+- [ ] Implement the authenticated hosted repository and complete corpus import, apply migrations 0001–0003 in staging, and verify a backup restore before enabling editorial access.
 - [ ] Configure institutional API ingestion sync jobs (DHARMA epigraphic corpus, ASI open monuments, Wikimedia Commons CC0/CC-BY plates)
+- [ ] Engage external subject-matter peer reviewers to populate verified `independentReview` reports
 - [ ] Populate full localized article translations (`entity_translations`) beyond English primary prose and native script excerpts
 - [ ] Enable `NEXT_PUBLIC_ENABLE_AI_ASSISTANT=true` once connected to a deterministic citation-grounded RAG vector store
 - [ ] Upload glTF 2.0 3D artifact scans into `objects.model_3d_url` slots

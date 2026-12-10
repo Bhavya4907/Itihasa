@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { addIngestedEntities } from "@/lib/data/repository";
@@ -16,6 +17,7 @@ const ingestRequestSchema = z.object({
 });
 
 export async function POST(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   try {
     const body = await request.json();
     const parsedReq = ingestRequestSchema.safeParse(body);
@@ -57,7 +59,7 @@ export async function POST(request: NextRequest) {
           certainty: draft.certainty,
           displayLabel: draft.displayDate,
         },
-        eraKey: "maurya-post-maurya",
+        eraKey: "unassigned",
         regions: draft.regions as SubcontinentRegion[],
         topics: ["Imported Dataset"],
         alternateNames: [],

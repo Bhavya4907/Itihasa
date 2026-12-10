@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import Link from "next/link";
 import { getStaticCatalogData, getWorkspaceState } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -7,20 +8,20 @@ export const dynamic = "force-dynamic";
 
 export default async function CollectionsPage() {
   const { collections } = getStaticCatalogData();
-  const workspace = await getWorkspaceState();
+  const workspace = localEditorialEnabled ? await getWorkspaceState() : null;
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8 space-y-12">
       <div>
-        <Breadcrumbs items={[{ label: "Collections & Workspace" }]} />
+        <Breadcrumbs items={[{ label: "Collections" }]} />
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
-          Curated Holdings &amp; Personal Study
+          Curated holdings
         </p>
         <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
-          Curated Collections &amp; Personal Research Shelf
+          Curated Collections
         </h1>
         <p className="mt-3 max-w-3xl text-base text-[var(--text-ink-muted)]">
-          Browse thematic collections assembled by ITIHASA curators alongside your persistent personal bookmarks, research notes, reading history, and saved searches.
+          Browse thematic collections assembled by ITIHASA curators.
         </p>
       </div>
 
@@ -53,11 +54,13 @@ export default async function CollectionsPage() {
         ))}
       </section>
 
-      <WorkspaceClient
-        initialBookmarks={workspace.bookmarks}
-        readingHistory={workspace.readingHistory}
-        savedSearches={workspace.savedSearches}
-      />
+      {workspace && (
+        <WorkspaceClient
+          initialBookmarks={workspace.bookmarks}
+          readingHistory={workspace.readingHistory}
+          savedSearches={workspace.savedSearches}
+        />
+      )}
     </div>
   );
 }

@@ -12,7 +12,6 @@ interface AdminDashboardClientProps {
   initialContributions: ContributionSubmission[];
   duplicates: DuplicateCandidate[];
   completenessAudit: CompletenessAuditItem[];
-  dataMode: string;
 }
 
 interface ExternalCandidate {
@@ -99,7 +98,6 @@ export function AdminDashboardClient({
   initialContributions,
   duplicates,
   completenessAudit,
-  dataMode,
 }: AdminDashboardClientProps) {
   const [entities, setEntities] = useState(initialEntities);
   const [contributions, setContributions] = useState(initialContributions);
@@ -343,10 +341,7 @@ export function AdminDashboardClient({
       <section className="archival-surface flex flex-wrap items-center justify-between gap-4 p-5">
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-            Active Backend:{" "}
-            {dataMode === "supabase"
-              ? "Supabase PostgreSQL + PostGIS"
-              : "Dynamic Local Persistent Store (.local-data/itihasa-store.json)"}
+            Single-user development store
           </p>
           <p className="text-sm text-[var(--text-ink-muted)]">
             Create new historical records dynamically, import live records from Wikidata/Wikipedia, review community submissions, ingest JSON/CSV/GeoJSON/TEI-XML, and export open datasets.

@@ -1,0 +1,920 @@
+import type { HistoricalEntity } from "@/types/historical";
+
+export const EXPANDED_COVERAGE_ENTITIES: HistoricalEntity[] = [
+  {
+    permanentId: "ITH-POL-0003",
+    entityType: "kingdom",
+    slug: "magadha-mahajanapada",
+    canonicalName: "Magadha Mahajanapada",
+    nativeName: "मगध",
+    nativeScript: "Devanagari",
+    summary:
+      "First-millennium BCE state centered in southern Bihar whose alluvial plains, iron ores, elephants, and fortified capitals (Rajagriha and Pataliputra) paved the way for subcontinental empires.",
+    overview: [
+      "Among the sixteen mahajanapadas listed in early Buddhist and Jaina canonical texts (Anguttara Nikaya, Bhagavati Sutra), Magadha grew from the Magadha-Anga riverine corridor under the Haryanka, Shishunaga, and Nanda dynasties into the hegemonic power of the central Gangetic valley.",
+      "Its earliest capital Rajagriha (modern Rajgir) was shielded by five enclosing hills reinforced with cyclopean stone fortifications before strategic governance shifted to the Gangetic-Son confluence at Pataligrama / Pataliputra.",
+    ],
+    historicalBackground: [
+      "Historians associate Magadha's ascent with fertile paddy surplus, proximity to Chotanagpur iron-bearing tracts and riverine timber/copper routes, standing salaried armies under the Nandas, and monetization through punch-marked silver karshapanas.",
+    ],
+    date: {
+      startYear: -600,
+      endYear: -321,
+      precision: "century",
+      certainty: "approximate",
+      displayLabel: "c. 6th century BCE – 321 BCE",
+      uncertaintyNote:
+        "Synchronisms between Bimbisara, Ajatashatru, and Siddhartha Gautama depend on Buddhist and Puranic king-lists whose absolute dates remain debated within a few decades.",
+    },
+    eraKey: "vedic-mahajanapada",
+    regions: ["gangetic_plain"],
+    timelineTrack: "political",
+    topics: ["Urbanization", "Law and governance", "Economics and trade"],
+    alternateNames: [{ name: "Kingdom of Magadha", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      Capitals: "Rajagriha (Girivraja), Pataliputra",
+      Dynasties: "Haryanka, Shishunaga, Nanda",
+      Resources: "Gangetic paddy fields, forest elephants, Chotanagpur metallurgy orbit",
+    },
+    claims: [
+      {
+        id: "clm-mag-1",
+        claimText:
+          "Primary textual tradition records that the Nanda rulers of Magadha centralized taxation and fielded a formidable standing army on the Eve of Alexander's northwest campaign.",
+        category: "chronology",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Archaeological correlations between Painted Grey Ware, Northern Black Polished Ware strata at Rajgir, and named Haryanka kings are stratigraphic rather than epigraphically signed.",
+    ],
+    citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Dynastic succession and Rajagriha-to-Pataliputra transition cross-checked against standard ancient Indian syntheses.",
+      sourceId: "src-singh-2008",
+    },
+    completenessScore: 84,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Early Historic Corpus Desk",
+        summary: "Added Magadha mahajanapada record to close pre-Mauryan institutional coverage.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-POL-0004",
+    entityType: "polity",
+    slug: "vajji-sangha-vaishali",
+    canonicalName: "Vajji Gana-Sangha & Vaishali",
+    nativeName: "वज्जि संघ · वैशाली",
+    nativeScript: "Devanagari",
+    summary:
+      "Oligarchic confederacy (gana-sangha) north of the Ganga led by the Licchavis of Vaishali, practicing deliberative assembly politics distinct from hereditary kingship.",
+    overview: [
+      "Pali texts preserve vivid accounts of the Vajji (Vrijji) confederacy centered at Vaishali in northern Bihar—a coalition including the Licchavis, Videhas, and Jnatrikas governed by an assembly of aristocratic rajas rather than a single monarch.",
+      "Operating through structured voting procedures, quorum rules, and public debates in assembly halls (santhagaras), the gana-sangha tradition shaped institutional rules later adapted by early Buddhist monastic orders (sangha).",
+    ],
+    historicalBackground: [
+      "Longstanding rivalry between the Vajji confederacy and expansionist monarchy in Magadha culminated in Ajatashatru's campaigns, vividly narrated in the Mahaparinibbana Sutta alongside fortified watchtowers along the Ganga.",
+    ],
+    date: {
+      startYear: -600,
+      endYear: -460,
+      precision: "century",
+      certainty: "approximate",
+      displayLabel: "c. 6th – 5th century BCE",
+      uncertaintyNote:
+        "Assembly mechanics are reconstructed primarily through later Pali canonical narratives and Kautiliyan political theory.",
+    },
+    eraKey: "vedic-mahajanapada",
+    regions: ["gangetic_plain"],
+    timelineTrack: "social",
+    topics: ["Law and governance", "Social institutions", "Philosophy"],
+    alternateNames: [{ name: "Licchavi Republic of Vaishali", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      PolityType: "Oligarchic Confederation (Gana-Sangha)",
+      Capital: "Vaishali (Basarh, Bihar)",
+      DecisionForum: "Santhagara assembly of clan heads",
+    },
+    claims: [
+      {
+        id: "clm-vaj-1",
+        claimText:
+          "Modern historians emphasize that ancient North Indian gana-sanghas were aristocratic oligarchies excluding women, enslaved laborers, and non-clan groups rather than universal electoral democracies.",
+        category: "interpretation",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-thapar-2002" }, { sourceId: "src-singh-2008" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Internal office titles beyond clan assembly elders remain sparsely attested outside literary tradition.",
+    ],
+    citations: [{ sourceId: "src-thapar-2002" }, { sourceId: "src-singh-2008" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Oligarchic gana-sangha classification checked against early Indian historiography.",
+      sourceId: "src-thapar-2002",
+    },
+    completenessScore: 82,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Early Historic Corpus Desk",
+        summary: "Documented non-monarchical gana-sangha polities with balanced historiographical scope.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-DYN-0006",
+    entityType: "kingdom",
+    slug: "indo-greek-kingdoms-menander",
+    canonicalName: "Indo-Greek Kingdoms (Menander I / Milinda)",
+    nativeName: "यवन राज्य · Ἰνδοελληνικό Βασίλειο",
+    nativeScript: "Devanagari / Greek",
+    summary:
+      "Hellenistic rulers across Gandhara and Punjab (c. 180 BCE – 10 CE) issuing bilingual Greek–Prakrit coinage and patronizing cross-cultural Buddhist and Bhagavata dialogue.",
+    overview: [
+      "Descending from Greco-Bactrian expeditions across the Hindu Kush after the Mauryan contraction, Indo-Greek dynasties (Euthydemid and Eucratid lines) established autonomous realms from Kabul and Taxila to Sagala (modern Sialkot) in Punjab.",
+      "Under Menander I (reigned c. 155–130 BCE), memorialized in the Pali philosophical text Milindapanha ('Questions of King Milinda'), royal silver drachms carried dual Greek and Kharosthi Prakrit legends, bridging Attic numismatic portraiture with Indian weight standards.",
+    ],
+    historicalBackground: [
+      "Contemporary evidence of Indo-Greek integration in northern India appears in the Besnagar (Vidisha) Garuda Pillar inscription set up around c. 113 BCE by Heliodorus, ambassador of Indo-Greek king Antialcidas.",
+    ],
+    date: {
+      startYear: -180,
+      endYear: 10,
+      precision: "decade",
+      certainty: "approximate",
+      displayLabel: "c. 180 BCE – 10 CE",
+      uncertaintyNote:
+        "Over thirty Indo-Greek kings are known almost exclusively from coin hoards; exact reign overlaps between regional mints remain continually refined.",
+    },
+    eraKey: "maurya-post-maurya",
+    regions: ["indus_northwest", "transregional_afghan_central_asia"],
+    timelineTrack: "economics_trade",
+    topics: ["India and the world", "Languages and scripts", "Art and sculpture", "Trade and commerce"],
+    alternateNames: [
+      { name: "Yavana Polities", script: "Latin", languageCode: "sa", nameType: "exonym" },
+      { name: "Milinda", script: "Latin", languageCode: "pi", nameType: "variant" },
+    ],
+    infobox: {
+      NumismaticEvidence: "Bilingual silver/copper series (Greek obverse, Kharosthi/Brahmi reverse)",
+      Centers: "Taxila (Sirkap), Pushkalavati, Sagala, Alexandria in the Caucasus",
+      PrimaryText: "Milindapanha; Besnagar Heliodorus Pillar Inscription",
+    },
+    claims: [
+      {
+        id: "clm-igk-1",
+        claimText:
+          "Die-stamped silver portraiture bearing ruler names and bilingual Prakrit epithets popularized portrait coinage traditions across northwestern South Asia.",
+        category: "provenance",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-singh-2008" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Numismatic overstrikes determine relative dynastic sequences more securely than calendar-year absolute dates.",
+    ],
+    citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Numismatic framework and Heliodorus Pillar context checked against Upinder Singh (2008).",
+      sourceId: "src-singh-2008",
+    },
+    completenessScore: 84,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Northwestern Borderlands Desk",
+        summary: "Added Indo-Greek / Yavana regional coverage.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-DYN-0003",
+    entityType: "dynasty",
+    slug: "pallava-dynasty-mamallapuram",
+    canonicalName: "Pallava Dynasty & Mamallapuram",
+    nativeName: "பல்லவர் · மாமல்லபுரம்",
+    nativeScript: "Tamil",
+    summary:
+      "South Indian royal house centered at Kanchipuram (c. 3rd–9th centuries CE) renowned for early stone-cut cave temples, monolithic rathas at Mamallapuram, and Sanskrit–Tamil inscriptions.",
+    overview: [
+      "Transitioning from early Prakrit copper-plate charters in Andhra-Tamil borderlands to Sanskrit and Tamil imperial grants at Kanchipuram, Pallava kings Mahendravarman I and Narasimhavarman I ('Mamalla') pioneered permanent rock-cut architecture in Tamilakam.",
+      "Their maritime port of Mamallapuram preserves monolithic stone rathas, open-air bas-reliefs, excavated mandapas, and the coastal structural Shore Temple looking toward Bay of Bengal trading corridors.",
+    ],
+    historicalBackground: [
+      "Through sustained interaction and rivalry with the Badami Chalukyas and the spread of Bhakti saint poetry (Alvars and Nayanars), Pallava patronage nurtured early Dravida temple forms, Grantha paleography, and Southeast Asian cultural exchanges.",
+    ],
+    date: {
+      startYear: 275,
+      endYear: 897,
+      precision: "century",
+      certainty: "approximate",
+      displayLabel: "c. 275 – 897 CE",
+      uncertaintyNote:
+        "Early Prakrit-charter Pallava chronology precedes later imperial Mahendravarman–Nandivarman III sequences known precisely from synchronous Chalukya and Chola records.",
+    },
+    eraKey: "classical-early-medieval",
+    regions: ["southern_peninsula", "deccan"],
+    timelineTrack: "architecture",
+    topics: ["Architecture", "Languages and scripts", "Art and sculpture", "Maritime history"],
+    alternateNames: [{ name: "Tondaimandalam Pallavas", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      Capital: "Kanchipuram",
+      PortCity: "Mamallapuram (Mahabalipuram)",
+      Languages: "Prakrit (early charters), Sanskrit (Grantha), Tamil",
+    },
+    claims: [
+      {
+        id: "clm-pal-1",
+        claimText:
+          "Mahendravarman I's Mandagapattu inscription explicitly celebrates constructing a triple shrine without brick, timber, metal, or mortar—marking the shift from perishable mediums to excavated granite.",
+        category: "provenance",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-sastri-1955" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Dual iconographic reading of the great Mamallapuram cliff relief (Arjuna's Penance vs Descent of the Ganga) remains actively discussed among art historians.",
+    ],
+    citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Kanchipuram chronology and Mandagapattu rock-cut shift checked against secondary syntheses.",
+      sourceId: "src-singh-2008",
+    },
+    completenessScore: 86,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Southern Peninsula Desk",
+        summary: "Added Pallava polity and Mamallapuram architectural context.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-DYN-0004",
+    entityType: "dynasty",
+    slug: "chalukyas-of-badami",
+    canonicalName: "Chalukyas of Badami (Vatapi)",
+    nativeName: "ಬಾದಾಮಿ ಚಾಲುಕ್ಯರು",
+    nativeScript: "Kannada",
+    summary:
+      "Early medieval Deccan dynasty based at Vatapi (Badami, Karnataka, 543–757 CE) whose artisans synthesized Nagara and Dravida stone temple architecture across Aihole and Pattadakal.",
+    overview: [
+      "Founded by Pulakeshin I at fortified Vatapi in northern Karnataka and raised to pan-Deccan stature by Pulakeshin II (who checked Harshavardhana along the Narmada as recorded in Ravikirti's 634 CE Aihole Prashasti), the Badami Chalukyas commanded trans-peninsular routes from Konkan ports to Vengi.",
+      "Within the Malaprabha basin towns of Badami, Aihole, and Pattadakal, master guilds inscribed their names on structural sandstone temples combining curvilinear northern shikharas alongside tiered southern vimanas.",
+    ],
+    historicalBackground: [
+      "Succeeded in the mid-eighth century by the Rashtrakutas, Badami structural lineages inspired subsequent Kalyani Chalukya and Hoysala architectural workshops.",
+    ],
+    date: {
+      startYear: 543,
+      endYear: 757,
+      precision: "exact",
+      certainty: "well_established",
+      displayLabel: "543 – 757 CE",
+    },
+    eraKey: "classical-early-medieval",
+    regions: ["deccan", "southern_peninsula"],
+    timelineTrack: "architecture",
+    topics: ["Architecture", "Law and governance", "Literature and poetry"],
+    alternateNames: [{ name: "Early Western Chalukyas", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      Capital: "Vatapi (Badami, Bagalkot District, Karnataka)",
+      CoreSiteCluster: "Badami, Aihole, Pattadakal, Mahakuta",
+      KeyInscriptions: "Badami Cliff Inscription (543 CE), Aihole Prashasti (634 CE)",
+    },
+    claims: [
+      {
+        id: "clm-cha-1",
+        claimText:
+          "The 543 CE Badami cliff inscription of Pulakeshin I and the 634 CE Aihole Meguti temple inscription of Ravikirti anchor Chalukya chronology with rare Saka-era precision.",
+        category: "chronology",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Modern scholars caution against treating Aihole strictly as an isolated 'cradle' of Indian temple evolution when contemporary sandstone and brick idioms developed simultaneously across India.",
+    ],
+    citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Saka-dated epigraphy and Deccan polity summary checked against Singh (2008).",
+      sourceId: "src-singh-2008",
+    },
+    completenessScore: 86,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Deccan Epigraphy Desk",
+        summary: "Created Badami Chalukya dynastic record.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-DYN-0005",
+    entityType: "dynasty",
+    slug: "rashtrakuta-dynasty-ellora",
+    canonicalName: "Rashtrakutas & Kailasa at Ellora",
+    nativeName: "राष्ट्रकूट · वेरूळ कैलास",
+    nativeScript: "Devanagari",
+    summary:
+      "Imperial Deccan power (c. 753–982 CE) based in Karnataka-Maharashtra famed for excavating the monolithic Kailasa temple at Ellora, Kannada literary patronage, and the Kannauj tripartite rivalry.",
+    overview: [
+      "Replacing the Badami Chalukyas under Dantidurga and consolidated under Krishna I, Dhruva, Govinda III, and Amoghavarsha I, the Rashtrakuta court at Manyakheta (Malkhed) linked western Konkan coastal trade directly with northern Gangetic expeditions.",
+      "Under Krishna I (r. c. 756–773 CE), sculptors cut the massive Cave 16 Kailasanatha temple downward from solid Deccan basalt cliff at Ellora, preserving multi-story pavilions, colossal elephant bases, and epigraphic signatures alongside Buddhist and Jain caves on the same escarpment.",
+    ],
+    historicalBackground: [
+      "Arab travelers including Sulayman al-Tajir praised the Balhara (Vallabharaja) Rashtrakuta sovereigns as major continental monarchs maintaining receptive coastal ports in Chaul and Sanjan for Indian Ocean traders.",
+    ],
+    date: {
+      startYear: 753,
+      endYear: 982,
+      precision: "exact",
+      certainty: "well_established",
+      displayLabel: "753 – 982 CE",
+    },
+    eraKey: "classical-early-medieval",
+    regions: ["deccan", "central_india"],
+    timelineTrack: "architecture",
+    topics: ["Architecture", "Literature and poetry", "India and the world"],
+    alternateNames: [{ name: "Manyakheta Rashtrakutas", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      Capital: "Manyakheta (Malkhed, Kalaburagi District, Karnataka)",
+      SignatureMonument: "Kailasa Temple (Cave 16), Ellora",
+      VernacularPatronage: "Kavirajamarga (earliest extant Kannada work on poetics)",
+    },
+    claims: [
+      {
+        id: "clm-ras-1",
+        claimText:
+          "The Baroda copper-plate grant compares the awe inspired by Krishna I's monolithic Kailasa temple at Ellora even among celestial onlookers, confirming its patronage attribution.",
+        category: "provenance",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-eaton-2019" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Direct attribution of individual verses in Kavirajamarga between Amoghavarsha I and court poet Srivijaya continues to be analyzed by Kannada philologists.",
+    ],
+    citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Manyakheta dates and Ellora Cave 16 patronage verified against academic syntheses.",
+      sourceId: "src-singh-2008",
+    },
+    completenessScore: 86,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Deccan Epigraphy Desk",
+        summary: "Added Rashtrakuta dynasty record covering Ellora Cave 16 and Kannada literary origins.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-EMP-0008",
+    entityType: "empire",
+    slug: "pala-empire-bengal-bihar",
+    canonicalName: "Pala Empire of Bengal & Bihar",
+    nativeName: "পাল সাম্রাজ্য",
+    nativeScript: "Bengali",
+    summary:
+      "Eastern Indian dynasty (c. 750–1161 CE) uniting Varendra, Gauda, and Magadha, celebrated for major monastic mahaviharas (Vikramashila, Somapura) and bronze metallurgy.",
+    overview: [
+      "Following political fragmentation in eighth-century Bengal, local elites elected or acclaimed Gopala c. 750 CE, inaugurating nearly four centuries of Pala rule across Bihar and Bengal.",
+      "Dharmapala and Devapala elevated eastern India into a pan-Asian center of Mahayana-Vajrayana learning and art—founding Vikramashila and Somapura Mahavihara (Paharpur), backing Nalanda, exchanging missions with Srivijaya and Tibet, and shaping Kurkihar and Nalanda metal casting.",
+    ],
+    historicalBackground: [
+      "Sandhyakaranandin's Sanskrit biographical poem Ramacharita chronicles later Pala political turbulence around the Varendra Kaivarta rebellion under Ramapala before the rise of the Sena dynasty.",
+    ],
+    date: {
+      startYear: 750,
+      endYear: 1161,
+      precision: "decade",
+      certainty: "approximate",
+      displayLabel: "c. 750 – 1161 CE",
+    },
+    eraKey: "classical-early-medieval",
+    regions: ["eastern_bengal_odisha", "gangetic_plain"],
+    timelineTrack: "art_culture",
+    topics: ["Art and sculpture", "Education", "Religion and spirituality", "India and the world"],
+    alternateNames: [{ name: "Pala Dynasty of Gauda and Vanga", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      MajorRulers: "Gopala, Dharmapala, Devapala, Mahipala I, Ramapala",
+      KeyInstitutions: "Vikramashila, Somapura (Paharpur), Nalanda, Odantapuri",
+      MuseumLinks: "Kurkihar bronzes & Vikramashila palm-leaf manuscript corpus",
+    },
+    claims: [
+      {
+        id: "clm-pala-1",
+        claimText:
+          "Copper-plate land charters from Khalimpur, Munger, and Nalanda document royal endowments supporting multi-regional monastic foundations alongside Brahmanical shrines.",
+        category: "provenance",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Gopala's exact ascent ('elected by the prakritis') is variously read by historians as a selection by regional chiefs or retrospect legimation in Khalimpur epigraphy.",
+    ],
+    citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Pala dynastic chronology and monastic patronage checked against standard early medieval sources.",
+      sourceId: "src-singh-2008",
+    },
+    completenessScore: 87,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Bengal & Eastern Basin Desk",
+        summary: "Added Pala Empire bridging Paharpur site and CMA Kurkihar/Vikramashila holdings.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-KNG-0001",
+    entityType: "kingdom",
+    slug: "pandya-kingdom-madurai",
+    canonicalName: "Pandya Polities of Madurai & Korkai",
+    nativeName: "பாண்டியர் · மதுரை",
+    nativeScript: "Tamil",
+    summary:
+      "Enduring southern Tamil polity from Sangam-era pearl fisheries at Korkai to early historic and thirteenth-century temple cities centered on Madurai.",
+    overview: [
+      "Mentioned in Ashokan Rock Edicts II and XIII alongside Cholas and Keralaputras, early Pandya chiefs ruled the Vaigai and Tamraparni basins from inland capital Madurai and coastal pearl port Korkai.",
+      "Later medieval Pandyas resurged during the 13th century under Maravarman Sundara Pandya and Jatavarman Sundara Pandya I, commanding long-distance overland and Indian Ocean horse, spice, and pearl commerce documented by Marco Polo and Wassaf.",
+    ],
+    historicalBackground: [
+      "The Velvikudi copper-plate inscription famously records sixth-century Pandya revival after the obscure 'Kalabhra interregnum', illustrating how long regional memory operated through copper charters.",
+    ],
+    date: {
+      startYear: -300,
+      endYear: 1345,
+      precision: "century",
+      certainty: "approximate",
+      displayLabel: "c. 300 BCE – 1345 CE (multi-phase)",
+      uncertaintyNote:
+        "Continuous genealogical links between early Sangam-era Pandyas and sixth-century Velvikudi kings remain unverified.",
+    },
+    eraKey: "classical-early-medieval",
+    regions: ["southern_peninsula"],
+    timelineTrack: "economics_trade",
+    topics: ["Maritime history", "Literature and poetry", "Architecture"],
+    alternateNames: [{ name: "Madurai Pandyas", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      Capitals: "Madurai, Korkai (early port), Tenkasi (later)",
+      KeySources: "Ashokan Edicts, Sangam Corpus, Velvikudi Plates",
+      Emblem: "Twin Carp (Meenam)",
+    },
+    claims: [
+      {
+        id: "clm-pan-1",
+        claimText:
+          "Early Tamil-Brahmi inscriptions around Mangulam near Madurai corroborate historic Sangam-period Pandya ruler Nedunjeliyan centuries prior to later medieval puranic compilations.",
+        category: "provenance",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-sastri-1955" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Internal chronological transitions during the post-Sangam centuries before Kadungon rely on sparse epigraphic remains.",
+    ],
+    citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-sastri-1955" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Early historic and medieval Pandya sequence cross-checked against Nilakanta Sastri and Singh.",
+      sourceId: "src-singh-2008",
+    },
+    completenessScore: 84,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Southern Peninsula Desk",
+        summary: "Added Pandya kingdom connecting Sangam Tamilakam to 13th-century Indian Ocean commerce.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-EMP-0007",
+    entityType: "polity",
+    slug: "bahmani-deccan-sultanates",
+    canonicalName: "Bahmani & Deccan Sultanates",
+    nativeName: "بہمنی سلطنت · دکن سلاطین",
+    nativeScript: "Perso-Arabic / Urdu",
+    summary:
+      "Persianate and Dakhni-speaking regional polities across Gulbarga, Bidar, Bijapur, Ahmadnagar, Golconda, and Berar (1347–1687 CE) bridging Deccan Marathi-Telugu society with Timurid-Iranian and African networks.",
+    overview: [
+      "Splitting off from Delhi Tughluq authority in 1347 CE under Ala-ud-din Bahman Shah, the Bahmani state and its five successor Deccan Sultanates (Adil Shahi of Bijapur, Nizam Shahi of Ahmadnagar, Qutb Shahi of Golconda, Barid Shahi of Bidar, Imad Shahi of Berar) fostered multilingual administration using Persian alongside Marathi, Kannada, Telugu, and Dakhni Urdu.",
+      "Minister Mahmud Gawan's madrasa at Bidar, Malik Ambar's Ahmadnagar hydraulic systems, Ibrahim Adil Shah II's Kitab-i Nauras, and Golconda's diamond–textile trade at Masulipatnam illustrate deep regional cultural synthesis.",
+    ],
+    historicalBackground: [
+      "Internal tension between native Deccani nobles (including Abyssinian/Habshi military leaders) and newer Western/Iranian émigrés (Afaqis) shaped palace politics until Mughal conquest annexed Bijapur (1686) and Golconda (1687).",
+    ],
+    date: {
+      startYear: 1347,
+      endYear: 1687,
+      precision: "exact",
+      certainty: "well_established",
+      displayLabel: "1347 – 1687 CE",
+    },
+    eraKey: "sultanate-regional-empires",
+    regions: ["deccan", "southern_peninsula"],
+    timelineTrack: "art_culture",
+    topics: ["Architecture", "Languages and scripts", "Trade and commerce", "Law and governance"],
+    alternateNames: [{ name: "Five Deccan Sultanates", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      Capitals: "Gulbarga, Bidar, Bijapur, Ahmadnagar, Golconda/Hyderabad",
+      Languages: "Persian, Dakhni Urdu, Marathi, Telugu, Kannada",
+      HydraulicMonuments: "Karez waterworks (Bidar, Burhanpur, Khadki)",
+    },
+    claims: [
+      {
+        id: "clm-bah-1",
+        claimText:
+          "Historians document that Deccan Sultanates routinely employed Marathi and Telugu revenue clerks alongside Persian chancellery scribes, creating hybrid bilingual farmans.",
+        category: "interpretation",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-eaton-2019" }, { sourceId: "src-subrahmanyam-1990" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Population numbers and guild migration scales in 17th-century diamond centers like Golconda rest largely on European and Persian traveler estimates.",
+    ],
+    citations: [{ sourceId: "src-eaton-2019" }, { sourceId: "src-subrahmanyam-1990" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Deccan Sultanate chronology and bilingual administration checked against Eaton (2019).",
+      sourceId: "src-eaton-2019",
+    },
+    completenessScore: 86,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Deccan & Persianate Desk",
+        summary: "Added Bahmani and Deccan Sultanates regional record.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-KNG-0002",
+    entityType: "kingdom",
+    slug: "mewar-rajput-polities",
+    canonicalName: "Mewar & Rajput Kingdoms (Chittorgarh)",
+    nativeName: "मेवाड़ · चित्तौड़गढ़",
+    nativeScript: "Devanagari",
+    summary:
+      "Sisodia-led polity centered around hill fortresses Chittorgarh, Kumbhalgarh, and Udaipur shaping Rajasthani court literature, water harvesting, and miniature painting.",
+    overview: [
+      "Emerging across medieval southern Rajasthan from early Guhila and Sisodia lineages, Mewar grew during the fifteenth century under Rana Kumbha into a center of Sanskrit-vernacular letters, monumental hill fortification (Kumbhalgarh), and the Victory Tower (Kirti Stambha) at Chittorgarh.",
+      "Across the sixteenth and seventeenth centuries—marked by conflicts against Malwa, Gujarat, and Akbar's 1567–68 siege of Chittorgarh, followed by treaty negotiation under Amar Singh I (1615 CE)—Mewar courts nurtured distinctive Udaipur miniature painting workshops and stepwell architecture.",
+    ],
+    historicalBackground: [
+      "Modern social history examines how Rajput lineages crystallized between the eleventh and sixteenth centuries out of mobile pastoral-warrior groups through genealogical bards (Charans), marriage alliances, and hill fort service.",
+    ],
+    date: {
+      startYear: 1326,
+      endYear: 1818,
+      precision: "year",
+      certainty: "approximate",
+      displayLabel: "c. 1326 – 1818 CE (Sisodia Sovereignty Phase)",
+    },
+    eraKey: "sultanate-regional-empires",
+    regions: ["western_gujarat_rajasthan"],
+    timelineTrack: "architecture",
+    topics: ["Architecture", "Art and sculpture", "Literature and poetry", "Social institutions"],
+    alternateNames: [{ name: "Medapata", script: "Latin", languageCode: "sa", nameType: "ancient" }],
+    infobox: {
+      Strongholds: "Chittorgarh, Kumbhalgarh, Gogunda, Udaipur",
+      KeyTexts: "Prithviraj Raso (later tradition), Rajprashasti, Sangitaraja",
+      MaterialLegacy: "Chittor Kirti Stambha, Kumbhalgarh ramparts, Udaipur painting ateliers",
+    },
+    claims: [
+      {
+        id: "clm-mew-1",
+        claimText:
+          "Modern scholarship treats the later 16th-century poetic traditions around Padmini as literary romance rather than contemporaneous fourteenth-century documentary evidence.",
+        category: "debate",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-eaton-2019" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Early medieval Guhila inscriptions predate Sisodia consolidation, making continuous fourteenth-century administrative boundaries provisional.",
+    ],
+    citations: [{ sourceId: "src-eaton-2019" }, { sourceId: "src-gordon-1993" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Rajput lineage formation and Chittorgarh/Mewar historiography checked against Eaton (2019).",
+      sourceId: "src-eaton-2019",
+    },
+    completenessScore: 84,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Western Frontier Desk",
+        summary: "Added Mewar / Rajput hill-fort polity with explicit distinction between romance literature and epigraphy.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-PLC-0011",
+    entityType: "archaeological_site",
+    slug: "muziris-pattanam-maritime",
+    canonicalName: "Muziris / Pattanam Maritime Port",
+    nativeName: "മുചിരി · முசிறி",
+    nativeScript: "Malayalam / Tamil",
+    summary:
+      "Periyar delta harbor in Kerala celebrated in Sangam Tamil verse and Greco-Roman sailing guides as the premier pepper, ivory, and Indian Ocean entrepôt.",
+    overview: [
+      "Known as Muciri in Purananuru and Akananuru Tamil poems and as Muziris in the first-century CE Greek Periplus of the Erythraean Sea and Peutinger Table, this Malabar coast port shipped black pepper, pearls, beryl, and malabathrum westward in exchange for Roman gold, wine amphorae, and Mediterranean glass.",
+      "Since 2007, excavations at Pattanam near North Paravur in Ernakulam district have uncovered Roman amphora sherds, Sassanian turquoise-glazed pottery, glass beads, a timber canoe, and wharf stakes supporting an Indian Ocean multi-cultural port horizon.",
+    ],
+    historicalBackground: [
+      "Papyri such as the Vienna Muziris Papyrus document single Red Sea-to-Malabar maritime spice cargoes valued at millions of Roman sestertii, demonstrating capital-intensive credit contracts linking Alexandria and the Periyar coast.",
+    ],
+    date: {
+      startYear: -100,
+      endYear: 400,
+      precision: "century",
+      certainty: "approximate",
+      displayLabel: "c. 1st century BCE – 4th century CE",
+      uncertaintyNote:
+        "While Pattanam exhibits overwhelming Early Historic Indo-Mediterranean port assemblages, archaeologists treat strict 1-to-1 identification with textual Muziris cautiously as an integrated estuarine port cluster.",
+    },
+    eraKey: "maurya-post-maurya",
+    regions: ["southern_peninsula", "maritime_islands"],
+    timelineTrack: "economics_trade",
+    topics: ["Maritime history", "Trade and commerce", "India and the world"],
+    alternateNames: [
+      { name: "Muciri", script: "Latin", languageCode: "ta", nameType: "ancient" },
+      { name: "Pattanam Archaeological Site", script: "Latin", languageCode: "ml", nameType: "variant" },
+    ],
+    infobox: {
+      "Modern Location": "Pattanam, Ernakulam District, Kerala, India",
+      "Ancient Watershed": "Lower Periyar River Delta",
+      "Written Evidence": "Periplus of the Erythraean Sea, Akananuru 149, Muziris Papyrus",
+    },
+    claims: [
+      {
+        id: "clm-muz-1",
+        claimText:
+          "Classical Sangam verse explicitly contrasts gold arriving by ship with cargoes of pepper exported outward through Muciri.",
+        category: "provenance",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-ramanujan-sangam" }, { sourceId: "src-singh-2008" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Avulsion of the Periyar River channels—especially major floods around 1341 CE—reshaped estuarine coastlines around Kodungallur and Kochi.",
+    ],
+    citations: [{ sourceId: "src-singh-2008" }, { sourceId: "src-thapar-2002" }],
+    media: [],
+    placeDetails: {
+      placeType: "port",
+      historicalNames: ["Muciri", "Muziris", "Pattanam"],
+      modernCountry: "India",
+      modernAdminArea: "Ernakulam District, Kerala",
+      latitude: 10.154,
+      longitude: 76.2131,
+      coordinateSource: {
+        title: "Pleiades Historical Gazetteer, place 50146",
+        url: "https://pleiades.stoa.org/places/50146",
+      },
+      archaeologicalFindings: "Roman amphorae, Mediterranean glass, chiseled brick wharf features, native black-and-red wares.",
+      conservationStatus: "KCHR Protected Archaeological Site.",
+    },
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Sangam and Periplus maritime references checked against Singh (2008).",
+      sourceId: "src-singh-2008",
+    },
+    completenessScore: 86,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Indian Ocean Desk",
+        summary: "Added Muziris / Pattanam port record linking Sangam and Mediterranean trade.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-EVT-0004",
+    entityType: "event",
+    slug: "birsa-munda-ulgulan",
+    canonicalName: "Birsa Munda & the Ulgulan (1895–1900)",
+    nativeName: "बिरसा मुण्डा · उलगुलान",
+    nativeScript: "Devanagari",
+    summary:
+      "Munda agrarian and religious mobilization across Chotanagpur against colonial forest restrictions and zamindari dispossession, forcing legal recognition of khuntkatti tribal tenures.",
+    overview: [
+      "Led by Birsa Munda (1875–1900) around Ranchi and Khunti in the Chotanagpur plateau, the Ulgulan ('Great Tumult') combined millenarian moral reform with organized peasant defense of ancestral communal forest land (khuntkatti rights) eroded by diku landlords, money-lenders, and colonial beth-begari forced labor.",
+      "Though suppressed militarily in early 1900—ending with Birsa Munda's death in Ranchi jail in June 1900—the movement compelled colonial surveys and passage of the Chotanagpur Tenancy Act (1908), legally barring transfer of tribal lands to non-tribals.",
+    ],
+    historicalBackground: [
+      "The Ulgulan highlights how indigenous rural movements crafted autonomous critiques of both colonial legal codification and predatory rural debt well before urban constitutional mass nationalism.",
+    ],
+    date: {
+      startYear: 1895,
+      endYear: 1900,
+      precision: "year",
+      certainty: "well_established",
+      displayLabel: "1895 – 1900 CE",
+    },
+    eraKey: "colonial-independence-contemporary",
+    regions: ["central_india", "eastern_bengal_odisha"],
+    timelineTrack: "social",
+    topics: ["Tribal and indigenous history", "Agriculture", "Law and governance"],
+    alternateNames: [{ name: "Ulgulan Movement", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      Region: "Chotanagpur Plateau (present-day Jharkhand)",
+      PrincipalFigure: "Birsa Munda (1875–1900)",
+      LegislativeOutcome: "Chotanagpur Tenancy Act of 1908",
+    },
+    claims: [
+      {
+        id: "clm-bir-1",
+        claimText:
+          "Modern Indian historiography demonstrates that the Ulgulan directly motivated colonial cadastral surveys and Chotanagpur Tenancy protections against non-tribal land alienation.",
+        category: "interpretation",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-sarkar-1983" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Exact casualty counts during skirmishes at Sail Rakab and Dombari hills vary across official police reports and Munda oral folksongs.",
+    ],
+    citations: [{ sourceId: "src-sarkar-1983" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Ulgulan chronology and 1908 Chotanagpur Tenancy outcome verified against Sumit Sarkar (1983).",
+      sourceId: "src-sarkar-1983",
+    },
+    completenessScore: 85,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Modern Social History Desk",
+        summary: "Added indigenous Chotanagpur history entry.",
+        stage: "published",
+      },
+    ],
+  },
+  {
+    permanentId: "ITH-EVT-0005",
+    entityType: "event",
+    slug: "first-general-election-1951",
+    canonicalName: "First General Election & Universal Suffrage (1951–52)",
+    nativeName: "प्रथम आम चुनाव (1951–52)",
+    nativeScript: "Devanagari",
+    summary:
+      "Unprecedented constitutional democracy exercise registering 173 million adult voters across diverse literacy, gender, and regional lines, followed by the 1956 linguistic states reorganization.",
+    overview: [
+      "Overseen between October 1951 and February 1952 by India's inaugural Chief Election Commissioner Sukumar Sen, the first general election implemented Article 326 universal adult franchise without property, educational, or gender restrictions.",
+      "Designing pictorial party symbols, indelible silver-nitrate ink, and nearly two million steel ballot boxes across varied terrains from Himalayan passes to southern deltas, administrators overcame widespread skepticism about democratic participation in a predominantly non-literate society.",
+    ],
+    historicalBackground: [
+      "Shortly thereafter, popular campaigns for linguistic self-governance prompted creation of Andhra State (1953) and the States Reorganisation Act (1956), restructuring colonial provinces largely along regional language boundaries.",
+    ],
+    date: {
+      startYear: 1951,
+      endYear: 1956,
+      precision: "exact",
+      certainty: "well_established",
+      displayLabel: "1951 – 1956 CE",
+    },
+    eraKey: "colonial-independence-contemporary",
+    regions: ["gangetic_plain", "southern_peninsula", "deccan", "eastern_bengal_odisha", "western_gujarat_rajasthan"],
+    timelineTrack: "political",
+    topics: ["Law and governance", "Social institutions", "Languages and scripts"],
+    alternateNames: [{ name: "1951–52 Lok Sabha Election", script: "Latin", languageCode: "en", nameType: "variant" }],
+    infobox: {
+      RegisteredElectorate: "~173.2 million citizens",
+      ChiefElectionCommissioner: "Sukumar Sen",
+      FollowedBy: "States Reorganisation Act (1956)",
+    },
+    claims: [
+      {
+        id: "clm-elec-1",
+        claimText:
+          "Constitutional historians note that universal adult franchise was instituted simultaneously with national independence in India, whereas many European democracies expanded suffrage in phased class and gender stages.",
+        category: "interpretation",
+        certainty: "well_established",
+        consensusLevel: "consensus",
+        citations: [{ sourceId: "src-guha-2007" }],
+      },
+    ],
+    uncertaintyNotes: [
+      "Initial voter registration required special remediation for millions of rural women registered originally as 'wife of' rather than by individual name.",
+    ],
+    citations: [{ sourceId: "src-guha-2007" }, { sourceId: "src-cad-1949" }],
+    media: [],
+    verificationStatus: "published",
+    sourceCheck: {
+      date: "2026-12-11",
+      scope: "Electorate statistics and administrative design checked against Guha (2007).",
+      sourceId: "src-guha-2007",
+    },
+    completenessScore: 86,
+    featured: false,
+    recentlyUpdatedAt: "2026-12-11",
+    revisions: [
+      {
+        revisionNumber: 1,
+        date: "2026-12-11",
+        author: "Contemporary Republic Desk",
+        summary: "Added post-independence democratic transition and linguistic reorganization entry.",
+        stage: "published",
+      },
+    ],
+  },
+];

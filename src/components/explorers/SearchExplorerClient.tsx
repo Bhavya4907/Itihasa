@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { localEditorialEnabled } from "@/config/release";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { Search, BookmarkPlus } from "lucide-react";
 import { REGION_LABELS } from "@/data/seed";
@@ -21,82 +22,137 @@ interface SearchHitPayload {
 }
 
 export function SearchExplorerClient({
+  initialResults,
   initialQuery = "",
   initialType = "all",
   initialEra = "all",
   initialRegion = "all",
+  initialYear = "",
+  initialTopic = "",
+  initialLanguage = "",
 }: {
+  initialResults: { hits: SearchHitPayload[]; groupedCounts: Record<string, number> };
   initialQuery?: string;
   initialType?: string;
   initialEra?: string;
   initialRegion?: string;
+  initialYear?: string;
+  initialTopic?: string;
+  initialLanguage?: string;
 }) {
   const [query, setQuery] = useState(initialQuery);
   const [entityType, setEntityType] = useState(initialType);
   const [eraKey, setEraKey] = useState(initialEra);
   const [region, setRegion] = useState(initialRegion);
-  const [yearInput, setYearInput] = useState("");
-  const [topicInput, setTopicInput] = useState("");
-  const [languageInput, setLanguageInput] = useState("");
-  const [hits, setHits] = useState<SearchHitPayload[]>([]);
-  const [groupedCounts, setGroupedCounts] = useState<Record<string, number>>({});
+  const [yearInput, setYearInput] = useState(initialYear);
+  const [topicInput, setTopicInput] = useState(initialTopic);
+  const [languageInput, setLanguageInput] = useState(initialLanguage);
+  const [hits, setHits] = useState<SearchHitPayload[]>(initialResults.hits);
+  const [groupedCounts, setGroupedCounts] = useState<Record<string, number>>(initialResults.groupedCounts);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [savedFeedback, setSavedFeedback] = useState<string | null>(null);
 
-  const runSearch = async (saveQuery = false) => {
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => () => pending.current?.abort(), []);
+
+  function resolveHitHref(hit: SearchHitPayload) {
+    if (hit.entityType === "object") return `/museum/${hit.slug}`;
+    if (
+      hit.entityType === "inscription" ||
+      hit.entityType === "manuscript" ||
+      hit.entityType === "document"
+    ) {
+      return `/archive/${hit.slug}`;
+    }
+    return `/encyclopedia/${hit.slug}`;
+  }
+
+  const runSearch = async (
+    saveQuery = false,
+    overrides?: Partial<{
+      q: string;
+      entityType: string;
+      eraKey: string;
+      region: string;
+      topic: string;
+      language: string;
+      year: string;
+    }>
+  ) => {
+    const effectiveQ = (overrides?.q ?? query).trim();
+    const effectiveType = overrides?.entityType ?? entityType;
+    const effectiveEra = overrides?.eraKey ?? eraKey;
+    const effectiveRegion = overrides?.region ?? region;
+    const effectiveTopic = (overrides?.topic ?? topicInput).trim();
+    const effectiveLanguage = (overrides?.language ?? languageInput).trim();
+    const effectiveYear = (overrides?.year ?? yearInput).trim();
+
+    pending.current?.abort();
+    const controller = new AbortController();
+    pending.current = controller;
     setLoading(true);
     setErrorMsg(null);
     setSavedFeedback(null);
 
     try {
-      const params = new URLSearchParams();
-      if (query.trim()) params.set("q", query.trim());
-      if (entityType !== "all") params.set("type", entityType);
-      if (eraKey !== "all") params.set("era", eraKey);
-      if (region !== "all") params.set("region", region);
-      if (topicInput.trim()) params.set("topic", topicInput.trim());
-      if (languageInput.trim()) params.set("language", languageInput.trim());
-      if (yearInput.trim()) params.set("year", yearInput.trim());
-      if (saveQuery) params.set("save", "true");
+      const urlParams = new URLSearchParams();
+      if (effectiveQ) urlParams.set("q", effectiveQ);
+      if (effectiveType !== "all") urlParams.set("type", effectiveType);
+      if (effectiveEra !== "all") urlParams.set("era", effectiveEra);
+      if (effectiveRegion !== "all") urlParams.set("region", effectiveRegion);
+      if (effectiveTopic) urlParams.set("topic", effectiveTopic);
+      if (effectiveLanguage) urlParams.set("language", effectiveLanguage);
+      if (effectiveYear) urlParams.set("year", effectiveYear);
 
-      const res = await fetch(`/api/search?${params.toString()}`);
+      const apiParams = new URLSearchParams(urlParams);
+      if (saveQuery) apiParams.set("save", "true");
+
+      if (typeof window !== "undefined") {
+        const nextUrl = urlParams.toString() ? `/search?${urlParams.toString()}` : "/search";
+        window.history.replaceState(null, "", nextUrl);
+      }
+
+      const res = await fetch(`/api/search?${apiParams.toString()}`, { signal: controller.signal });
       const data = await res.json();
+      if (controller.signal.aborted) return;
       if (!res.ok) {
         setErrorMsg(data.error || "Search error");
         setHits([]);
       } else {
         setHits(data.hits ?? []);
         setGroupedCounts(data.groupedCounts ?? {});
-        if (saveQuery && query.trim()) {
-          setSavedFeedback(`Saved search "${query.trim()}" to Workspace`);
+        if (saveQuery && effectiveQ) {
+          setSavedFeedback(`Saved query "${effectiveQ}" to local workspace`);
         }
       }
     } catch {
+      if (controller.signal.aborted) return;
       setErrorMsg("Unable to execute search request.");
     } finally {
-      setLoading(false);
+      if (!controller.signal.aborted) setLoading(false);
     }
   };
 
-  useEffect(() => {
-    const controller = new AbortController();
-    const params = new URLSearchParams();
-    if (initialQuery.trim()) params.set("q", initialQuery.trim());
-    if (entityType !== "all") params.set("type", entityType);
-    if (eraKey !== "all") params.set("era", eraKey);
-    if (region !== "all") params.set("region", region);
+  const resetAllFilters = () => {
+    setQuery("");
+    setEntityType("all");
+    setEraKey("all");
+    setRegion("all");
+    setYearInput("");
+    setTopicInput("");
+    setLanguageInput("");
+    runSearch(false, {
+      q: "",
+      entityType: "all",
+      eraKey: "all",
+      region: "all",
+      year: "",
+      topic: "",
+      language: "",
+    });
+  };
 
-    fetch(`/api/search?${params.toString()}`, { signal: controller.signal })
-      .then((res) => res.json())
-      .then((data) => {
-        setHits(data.hits ?? []);
-        setGroupedCounts(data.groupedCounts ?? {});
-      })
-      .catch(() => {});
-
-    return () => controller.abort();
-  }, [initialQuery, entityType, eraKey, region]);
 
   return (
     <div className="space-y-6">
@@ -125,27 +181,29 @@ export function SearchExplorerClient({
           >
             {loading ? "Searching..." : "Search Archive"}
           </button>
-          <button
-            type="button"
-            onClick={() => runSearch(true)}
-            className="inline-flex items-center justify-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-parchment)] px-4 py-2.5 text-xs font-medium uppercase tracking-wider hover:border-[var(--accent-terracotta)]"
-          >
-            <BookmarkPlus className="h-3.5 w-3.5" />
-            Save Search
-          </button>
+          {localEditorialEnabled && (
+            <button
+              type="button"
+              onClick={() => runSearch(true)}
+              className="inline-flex items-center justify-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-parchment)] px-4 py-2.5 text-xs font-medium uppercase tracking-wider hover:border-[var(--accent-terracotta)]"
+            >
+              <BookmarkPlus className="h-3.5 w-3.5" />
+              Save Search
+            </button>
+          )}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
           <label className="text-xs">
             <span className="mb-1 block uppercase tracking-wider text-[var(--text-ink-muted)]">
-              Entity Type
+              Record Category
             </span>
             <select
               value={entityType}
-              onChange={(e) => setEntityType(e.target.value)}
+              onChange={(e) => { setEntityType(e.target.value); runSearch(false, { entityType: e.target.value }); }}
               className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-2"
             >
-              <option value="all">All Entity Types</option>
+              <option value="all">All Record Categories</option>
               <option value="civilization">Civilizations</option>
               <option value="empire">Empires</option>
               <option value="kingdom">Kingdoms</option>
@@ -169,7 +227,7 @@ export function SearchExplorerClient({
             </span>
             <select
               value={eraKey}
-              onChange={(e) => setEraKey(e.target.value)}
+              onChange={(e) => { setEraKey(e.target.value); runSearch(false, { eraKey: e.target.value }); }}
               className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-2"
             >
               <option value="all">All Eras</option>
@@ -187,7 +245,7 @@ export function SearchExplorerClient({
             </span>
             <select
               value={region}
-              onChange={(e) => setRegion(e.target.value)}
+              onChange={(e) => { setRegion(e.target.value); runSearch(false, { region: e.target.value }); }}
               className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-2"
             >
               <option value="all">All Regions</option>
@@ -214,23 +272,48 @@ export function SearchExplorerClient({
 
           <label className="text-xs">
             <span className="mb-1 block uppercase tracking-wider text-[var(--text-ink-muted)]">
-              Topic or Language
+              Topic
             </span>
             <input
               type="text"
-              value={topicInput || languageInput}
-              onChange={(e) => {
-                setTopicInput(e.target.value);
-                setLanguageInput("");
-              }}
-              placeholder="e.g. Astronomy, Tamil..."
+              value={topicInput}
+              onChange={(e) => setTopicInput(e.target.value)}
+              placeholder="e.g. Astronomy"
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-2"
+            />
+          </label>
+
+          <label className="text-xs">
+            <span className="mb-1 block uppercase tracking-wider text-[var(--text-ink-muted)]">
+              Language / Script
+            </span>
+            <input
+              type="text"
+              value={languageInput}
+              onChange={(e) => setLanguageInput(e.target.value)}
+              placeholder="e.g. Tamil or Pali"
               className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-2"
             />
           </label>
         </div>
 
+        {(query || entityType !== "all" || eraKey !== "all" || region !== "all" || yearInput || topicInput || languageInput) ? (
+          <div className="flex items-center justify-between pt-1 text-xs">
+            <span className="text-[var(--text-ink-muted)]">
+              Showing {hits.length} matching record{hits.length === 1 ? "" : "s"}
+            </span>
+            <button
+              type="button"
+              onClick={resetAllFilters}
+              className="underline text-[var(--accent-terracotta)] hover:opacity-80"
+            >
+              Clear all filters
+            </button>
+          </div>
+        ) : null}
+
         {errorMsg ? (
-          <p className="border border-[#8B3A2E]/40 bg-[#8B3A2E]/10 px-3 py-2 text-xs text-[#8B3A2E]">
+          <p role="alert" className="border border-[#8B3A2E]/40 bg-[#8B3A2E]/10 px-3 py-2 text-xs text-[#8B3A2E]">
             {errorMsg}
           </p>
         ) : null}
@@ -249,7 +332,7 @@ export function SearchExplorerClient({
             <button
               key={typeKey}
               type="button"
-              onClick={() => setEntityType(typeKey)}
+              onClick={() => { setEntityType(typeKey); runSearch(false, { entityType: typeKey, eraKey, region }); }}
               className="border border-[var(--border-hairline)] bg-[var(--bg-ivory)] px-2.5 py-1 capitalize hover:border-[var(--accent-terracotta)]"
             >
               {typeKey.replaceAll("_", " ")} ({count})
@@ -280,15 +363,7 @@ export function SearchExplorerClient({
                 </div>
                 <h2 className="mt-2 font-editorial text-2xl font-semibold">
                   <Link
-                    href={
-                      hit.entityType === "object"
-                        ? `/museum/${hit.slug}`
-                        : hit.entityType === "inscription" ||
-                          hit.entityType === "manuscript" ||
-                          hit.entityType === "document"
-                        ? `/archive/${hit.slug}`
-                        : `/encyclopedia/${hit.slug}`
-                    }
+                    href={resolveHitHref(hit)}
                     className="hover:text-[var(--accent-terracotta)]"
                   >
                     {hit.canonicalName}
@@ -307,7 +382,7 @@ export function SearchExplorerClient({
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-hairline)] pt-2 text-[11px] text-[var(--text-ink-muted)]">
                 <span>Matched: {hit.matchedFields.join(", ")}</span>
                 <Link
-                  href={`/encyclopedia/${hit.slug}`}
+                  href={resolveHitHref(hit)}
                   className="font-semibold uppercase tracking-wider text-[var(--accent-forest)] hover:underline"
                 >
                   Open Record →

@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import { NextRequest, NextResponse } from "next/server";
 import {
   addBookmark,
@@ -8,11 +9,13 @@ import {
 import { bookmarkInputSchema } from "@/lib/validation/schemas";
 
 export async function GET() {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   const workspace = await getWorkspaceState();
   return NextResponse.json(workspace);
 }
 
 export async function POST(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   try {
     const body = await request.json();
 
@@ -47,6 +50,7 @@ export async function POST(request: NextRequest) {
 }
 
 export async function DELETE(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   const id = request.nextUrl.searchParams.get("id");
   if (!id) {
     return NextResponse.json({ error: "Missing bookmark id" }, { status: 400 });

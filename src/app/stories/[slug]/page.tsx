@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllEntities, getSourcesMap, getStaticCatalogData } from "@/lib/data/repository";
@@ -6,6 +7,27 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SourceCitationList } from "@/components/ui/SourceCitationList";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { articles } = getStaticCatalogData();
+  const article = articles.find((a) => a.slug === slug);
+  if (!article) return { title: "Story Not Found" };
+  return {
+    title: article.title,
+    description: article.standfirst,
+    alternates: { canonical: `/stories/${slug}` },
+    openGraph: {
+      type: "article",
+      title: article.title,
+      description: article.standfirst,
+    },
+  };
+}
 
 export default async function StoryDetailPage({
   params,

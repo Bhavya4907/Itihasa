@@ -1,9 +1,11 @@
+import { localEditorialEnabled } from "@/config/release";
 import { NextRequest, NextResponse } from "next/server";
 import { createDiscussionThread, getDiscussionThreads } from "@/lib/data/repository";
 import { createDiscussionThreadSchema } from "@/lib/validation/schemas";
 import type { DiscussionCategory, DiscussionStatus } from "@/types/historical";
 
 export async function GET(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   const { searchParams } = request.nextUrl;
   const targetSlug = searchParams.get("targetSlug") ?? undefined;
   const category = (searchParams.get("category") ?? "all") as DiscussionCategory | "all";
@@ -24,6 +26,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   try {
     const body = await request.json();
     const parsed = createDiscussionThreadSchema.safeParse(body);

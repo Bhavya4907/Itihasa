@@ -1,0 +1,23 @@
+{
+  "artworkID": 117657,
+  "accession": "1938.301",
+  "title": "Manuscript of the Perfection of Wisdom in Eight Thousand Lines (Ashtasahasrika Prajnaparamita-sutra)",
+  "date": "Sunday, September 14, 1119 (year 239 of the Newar Samvat in the month of Ashvina)",
+  "begin": 1119,
+  "end": 1119,
+  "culture": "Eastern India, Bihar, Vikramashila Monastery. Paintings: Nepal, Kathmandu",
+  "artworkType": "Painting",
+  "material": "Covers: Gum tempera, colors, and paper on wood; pages: gum tempera and ink on palm leaves",
+  "dimensions": "Covers overall: 6.5 x 57 x 1.5 cm (2 9/16 x 22 7/16 x 9/16 in.)",
+  "credit": "Purchase from the J. H. Wade Fund",
+  "provenance": "?–1938: (Heeramaneck Galleries, New York, NY, sold to the Cleveland Museum of Art) -> 1938–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1938.301",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/117657",
+  "sourceUpdated": "2026-05-29 06:05:43.170000",
+  "image": "https://openaccess-cdn.clevelandart.org/1938.301/1938.301_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 900,
+  "height": 360
+}

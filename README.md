@@ -21,7 +21,7 @@ npm install
 npm run dev
 ```
 
-Runs out of the box in documented Local Development Mode (`.local-data/` persistence + verified seed corpus), or connects to **Supabase / PostgreSQL + PostGIS** via migrations in `supabase/migrations/`.
+Production serves published records from the versioned corpus. The editorial desk, shared workspace and discussions are available only in the single-user development prototype.
 
 ## Documentation
 

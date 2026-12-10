@@ -42,12 +42,7 @@ export function FilteredDirectoryPage({
             Browse the full{" "}
             <Link href="/encyclopedia" className="text-[var(--accent-terracotta)] underline">
               Encyclopedia Index
-            </Link>{" "}
-            or propose a cited record in{" "}
-            <Link href="/contribute" className="text-[var(--accent-terracotta)] underline">
-              Contribute
-            </Link>
-            .
+            </Link>.
           </p>
         </div>
       ) : (

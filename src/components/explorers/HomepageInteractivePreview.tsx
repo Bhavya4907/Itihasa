@@ -24,7 +24,7 @@ export function HomepageTimelineRibbon({ entities }: { entities: HistoricalEntit
           href="/timeline"
           className="border border-[var(--border-strong)] px-3 py-1.5 text-xs uppercase tracking-wider hover:border-[var(--accent-terracotta)]"
         >
-          Open 12-Track D3 Timeline →
+          Explore Full Chronology →
         </Link>
       </div>
 

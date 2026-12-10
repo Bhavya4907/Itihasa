@@ -1,8 +1,21 @@
+import type { Metadata } from "next";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { MasterTimelineClient } from "@/components/explorers/MasterTimelineClient";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Master Historical Timeline",
+  description:
+    "Compare political, social, religious, scientific, architectural, economic, and global events across parallel historical tracks from prehistory to present.",
+  alternates: { canonical: "/timeline" },
+  openGraph: {
+    title: "Master Historical Timeline | ITIHASA",
+    description:
+      "Twelve parallel historical tracks synchronizing South Asian and global events across millennia.",
+  },
+};
 
 export default async function TimelinePage() {
   const entities = await getAllEntities();
@@ -13,7 +26,7 @@ export default async function TimelinePage() {
       <div>
         <Breadcrumbs items={[{ label: "Master Timeline" }]} />
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
-          Parallel Chronology · D3.js
+          India and the wider world
         </p>
         <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
           Master Historical Timeline

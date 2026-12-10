@@ -1,14 +1,23 @@
+import { localEditorialEnabled } from "@/config/release";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDiscussionThreads, getEntityBySlug, getSourcesMap } from "@/lib/data/repository";
 import { BookmarkButton } from "@/components/ui/BookmarkButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { CertaintyBadge } from "@/components/ui/CertaintyBadge";
+import { CertaintyBadge, VerificationBadge } from "@/components/ui/CertaintyBadge";
+import { RecordCitation } from "@/components/ui/RecordCitation";
 import { SourceCitationList } from "@/components/ui/SourceCitationList";
 import { DeepZoomPlateViewer } from "@/components/explorers/DeepZoomPlateViewer";
 import { EntityDiscussionPanel } from "@/components/discussions/EntityDiscussionPanel";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const obj = await getEntityBySlug(slug);
+  if (!obj?.objectDetails) return {};
+  return { title: obj.canonicalName, description: obj.summary, alternates: { canonical: "/museum/" + slug }, openGraph: { title: obj.canonicalName, description: obj.summary, images: obj.media.map(m => ({ url: m.assetUrl, alt: m.altText })) } };
+}
 
 export default async function MuseumObjectDetailPage({
   params,
@@ -20,7 +29,7 @@ export default async function MuseumObjectDetailPage({
   if (!obj || !obj.objectDetails) notFound();
 
   const sourcesMap = await getSourcesMap();
-  const discussionThreads = await getDiscussionThreads({ targetSlug: obj.slug });
+  const discussionThreads = localEditorialEnabled ? await getDiscussionThreads({ targetSlug: obj.slug }) : [];
   const details = obj.objectDetails;
   const primaryMedia = obj.media[0];
 
@@ -40,6 +49,11 @@ export default async function MuseumObjectDetailPage({
               Museum Object · {details.objectType.replaceAll("_", " ")}
             </span>
             <span className="font-mono text-[var(--text-ink-muted)]">{obj.permanentId}</span>
+            <VerificationBadge
+              status={obj.verificationStatus}
+              hasSourceCheck={Boolean(obj.sourceCheck)}
+              hasIndependentReview={Boolean(obj.independentReview)}
+            />
             <CertaintyBadge certainty={obj.date.certainty} />
           </div>
           <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
@@ -51,13 +65,16 @@ export default async function MuseumObjectDetailPage({
           <p className="mt-2 text-sm font-medium text-[var(--accent-terracotta)]">
             {obj.date.displayLabel}
           </p>
+          {obj.sourceCheck && <p className="mt-3 text-sm">{obj.sourceCheck.scope} <a className="underline" href={sourcesMap.get(obj.sourceCheck.sourceId)?.uri}>Collection record</a> · {obj.sourceCheck.date}</p>}
         </div>
 
-        <BookmarkButton
-          targetSlug={obj.slug}
-          targetTitle={obj.canonicalName}
-          targetType="object"
-        />
+        {localEditorialEnabled && (
+          <BookmarkButton
+            targetSlug={obj.slug}
+            targetTitle={obj.canonicalName}
+            targetType="object"
+          />
+        )}
       </header>
 
       <div className="grid gap-10 lg:grid-cols-12">
@@ -86,6 +103,7 @@ export default async function MuseumObjectDetailPage({
           <section className="space-y-3">
             <h2 className="font-editorial text-2xl font-semibold">Sources &amp; Provenance</h2>
             <p className="text-sm text-[var(--text-ink-muted)]">{details.provenanceNotes}</p>
+            <RecordCitation title={obj.canonicalName} permanentId={obj.permanentId} />
             <SourceCitationList citations={obj.citations} sourcesMap={sourcesMap} />
           </section>
         </div>
@@ -130,48 +148,50 @@ export default async function MuseumObjectDetailPage({
                 </div>
               ) : null}
               <div className="py-2.5">
-                <dt className="font-semibold uppercase tracking-wider text-[var(--text-ink-muted)]">3D &amp; Virtual Exhibition Status</dt>
+                <dt className="font-semibold uppercase tracking-wider text-[var(--text-ink-muted)]">Archival Presentation</dt>
                 <dd className="mt-0.5 text-xs text-[var(--text-ink-muted)]">
                   {details.model3dReady
-                    ? "Mesh schema slot prepared for future photogrammetry / glTF 2.0 upload; linked to digital exhibitions."
-                    : "2D deep-zoom IIIF plate active; 3D photogrammetry slot optional."}
+                    ? "High-resolution inspection active; curated exhibitions and three-dimensional documentation supported."
+                    : "High-resolution archival photograph with verified catalogue provenance."}
                 </dd>
               </div>
             </dl>
           </div>
 
           <div className="archival-surface p-6 space-y-3 text-xs">
-            <h3 className="font-editorial text-xl font-semibold">Interoperability &amp; Exhibitions</h3>
+            <h3 className="font-editorial text-xl font-semibold">Context &amp; Archival Formats</h3>
             <div className="flex flex-wrap gap-2">
               <a
                 href={`/api/iiif/${obj.slug}/manifest.json`}
                 className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
               >
-                IIIF v3 Manifest
+                IIIF Image Manifest
               </a>
               <Link
                 href={`/encyclopedia/${obj.slug}`}
                 className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
               >
-                Full Encyclopedia Record
+                Historical Context &amp; Citations
               </Link>
               <Link
                 href="/exhibitions"
                 className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
               >
-                View Virtual Exhibitions
+                Curated Exhibitions
               </Link>
             </div>
           </div>
         </aside>
       </div>
 
-      <EntityDiscussionPanel
-        targetType="entity"
-        targetSlug={obj.slug}
-        targetTitle={obj.canonicalName}
-        initialThreads={discussionThreads}
-      />
+      {localEditorialEnabled && (
+        <EntityDiscussionPanel
+          targetType="entity"
+          targetSlug={obj.slug}
+          targetTitle={obj.canonicalName}
+          initialThreads={discussionThreads}
+        />
+      )}
     </div>
   );
 }

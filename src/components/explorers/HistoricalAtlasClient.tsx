@@ -19,6 +19,7 @@ interface HistoricalAtlasClientProps {
   routes: GeographicRouteFeature[];
   landmassGeoJson: unknown;
   initialYear?: number;
+  initialPlaceSlug?: string;
 }
 
 const YEAR_PRESETS = [
@@ -47,6 +48,7 @@ export function HistoricalAtlasClient({
   routes,
   landmassGeoJson,
   initialYear = -256,
+  initialPlaceSlug,
 }: HistoricalAtlasClientProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const atlasWrapperRef = useRef<HTMLDivElement | null>(null);
@@ -84,7 +86,26 @@ export function HistoricalAtlasClient({
     slug?: string;
     permanentId?: string;
     note?: string;
-  } | null>(null);
+    coordinateSource?: { title: string; url: string };
+  } | null>(() => {
+    if (!initialPlaceSlug) return null;
+    const match = places.find((p) => p.slug === initialPlaceSlug && p.placeDetails);
+    if (!match || !match.placeDetails) return null;
+    return {
+      kind: "place",
+      title: match.canonicalName,
+      subtitle: `${match.placeDetails.placeType.replaceAll("_", " ")} · ${match.date.displayLabel}`,
+      description: match.summary,
+      certainty: match.date.certainty,
+      slug: match.slug,
+      permanentId: match.permanentId,
+      note:
+        match.placeDetails.historicalNames.length > 0
+          ? `Historical names: ${match.placeDetails.historicalNames.join(", ")}`
+          : undefined,
+      coordinateSource: match.placeDetails.coordinateSource,
+    };
+  });
 
   const activeTerritories = useMemo(
     () => territories.filter((t) => doesYearFallInRange(selectedYear, t.startYear, t.endYear)),
@@ -226,10 +247,15 @@ export function HistoricalAtlasClient({
         if (!isMounted || !mapContainerRef.current) return;
         maplibreModuleRef.current = maplibregl;
 
+        const initialFocusPlace = initialPlaceSlug
+          ? places.find((p) => p.slug === initialPlaceSlug && p.placeDetails)
+          : undefined;
         const map = new maplibregl.Map({
           container: mapContainerRef.current,
-          center: [79.0, 21.5],
-          zoom: 4.0,
+          center: initialFocusPlace?.placeDetails
+            ? [initialFocusPlace.placeDetails.longitude, initialFocusPlace.placeDetails.latitude]
+            : [79.0, 21.5],
+          zoom: initialFocusPlace ? 6.2 : 4.0,
           minZoom: 2.5,
           maxZoom: 11,
           attributionControl: false,
@@ -508,7 +534,11 @@ export function HistoricalAtlasClient({
             certainty: p.date.certainty,
             slug: p.slug,
             permanentId: p.permanentId,
-            note: `Historical names: ${p.placeDetails!.historicalNames.join(", ")}`,
+            note:
+              p.placeDetails!.historicalNames.length > 0
+                ? `Historical names: ${p.placeDetails!.historicalNames.join(", ")}`
+                : undefined,
+            coordinateSource: p.placeDetails!.coordinateSource,
           });
         });
 
@@ -833,6 +863,17 @@ export function HistoricalAtlasClient({
                     {selectedFeature.note}
                   </p>
                 ) : null}
+                {selectedFeature.coordinateSource ? (
+                  <p className="text-xs text-[var(--text-ink-muted)]">
+                    Coordinate basis:{" "}
+                    <a
+                      href={selectedFeature.coordinateSource.url}
+                      className="underline hover:text-[var(--accent-terracotta)]"
+                    >
+                      {selectedFeature.coordinateSource.title}
+                    </a>
+                  </p>
+                ) : null}
                 {selectedFeature.slug ? (
                   <Link
                     href={`/encyclopedia/${selectedFeature.slug}`}
@@ -904,7 +945,11 @@ export function HistoricalAtlasClient({
                         certainty: p.date.certainty,
                         slug: p.slug,
                         permanentId: p.permanentId,
-                        note: `Historical names: ${p.placeDetails!.historicalNames.join(", ")}`,
+                        note:
+                          p.placeDetails!.historicalNames.length > 0
+                            ? `Historical names: ${p.placeDetails!.historicalNames.join(", ")}`
+                            : undefined,
+                        coordinateSource: p.placeDetails!.coordinateSource,
                       });
                       mapRef.current?.flyTo({
                         center: [p.placeDetails!.longitude, p.placeDetails!.latitude],
@@ -963,6 +1008,7 @@ export function HistoricalAtlasClient({
                   </td>
                   <td className="py-2.5 pr-4 font-mono">
                     {p.placeDetails!.latitude.toFixed(2)}° N, {p.placeDetails!.longitude.toFixed(2)}° E
+                    {p.placeDetails!.coordinateSource && <a className="block text-xs underline" href={p.placeDetails!.coordinateSource.url}>{p.placeDetails!.coordinateSource.title}</a>}
                   </td>
                   <td className="py-2.5 pr-4">{p.date.displayLabel}</td>
                   <td className="py-2.5">

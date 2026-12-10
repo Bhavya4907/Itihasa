@@ -1,6 +1,6 @@
+import { localEditorialEnabled } from "@/config/release";
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { createClient } from "@supabase/supabase-js";
 import {
   COLLECTIONS,
   CULTURE_TOPICS_CATALOG,
@@ -34,7 +34,7 @@ import type {
   VerificationStage,
 } from "@/types/historical";
 
-export type DataBackendMode = "local" | "supabase";
+export type DataBackendMode = "curated" | "local";
 export { REGION_LABELS };
 
 export interface LocalMutableStore {
@@ -58,7 +58,7 @@ export interface LocalMutableStore {
   discussions: DiscussionThread[];
 }
 
-const LOCAL_DATA_DIR = path.join(process.cwd(), ".local-data");
+const LOCAL_DATA_DIR = process.env.ITIHASA_LOCAL_DATA_DIR || path.join(process.cwd(), ".local-data");
 const LOCAL_STORE_FILE = path.join(LOCAL_DATA_DIR, "itihasa-store.json");
 
 const DEFAULT_STORE: LocalMutableStore = {
@@ -85,28 +85,7 @@ const DEFAULT_STORE: LocalMutableStore = {
 };
 
 export function getActiveDataMode(): DataBackendMode {
-  const forced = process.env.ITIHASA_DATA_MODE?.trim().toLowerCase();
-  const hasSupabase =
-    Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL?.trim()) &&
-    Boolean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim());
-
-  if (forced === "supabase" && hasSupabase) {
-    return "supabase";
-  }
-  if (hasSupabase && forced !== "local") {
-    return "supabase";
-  }
-  return "local";
-}
-
-function getSupabaseServerClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim();
-  const key =
-    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-
-  if (!url || !key) return null;
-  return createClient(url, key, { auth: { persistSession: false } });
+  return localEditorialEnabled ? "local" : "curated";
 }
 
 async function readLocalStore(): Promise<LocalMutableStore> {
@@ -123,14 +102,32 @@ async function readLocalStore(): Promise<LocalMutableStore> {
       contributions: parsed.contributions ?? SEED_CONTRIBUTIONS,
       discussions: parsed.discussions ?? SEED_DISCUSSIONS,
     };
-  } catch {
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     return structuredClone(DEFAULT_STORE);
   }
 }
 
+// Next can load the repository in multiple route bundles in one development process.
+const localProcess = globalThis as typeof globalThis & { itihasaWriteQueue?: Promise<void> };
+function serializeLocalWrite<Args extends unknown[], Result>(operation: (...args: Args) => Promise<Result>) {
+  return (...args: Args): Promise<Result> => {
+    const pending = (localProcess.itihasaWriteQueue ?? Promise.resolve()).then(() => operation(...args));
+    localProcess.itihasaWriteQueue = pending.then(() => undefined, () => undefined);
+    return pending;
+  };
+}
+
 async function writeLocalStore(store: LocalMutableStore): Promise<void> {
+  if (!localEditorialEnabled) throw new Error("The curated collection is read-only");
   await fs.mkdir(LOCAL_DATA_DIR, { recursive: true });
-  await fs.writeFile(LOCAL_STORE_FILE, JSON.stringify(store, null, 2), "utf8");
+  const temporaryFile = LOCAL_STORE_FILE + "." + crypto.randomUUID() + ".tmp";
+  try {
+    await fs.writeFile(temporaryFile, JSON.stringify(store, null, 2), "utf8");
+    await fs.rename(temporaryFile, LOCAL_STORE_FILE);
+  } finally {
+    await fs.rm(temporaryFile, { force: true });
+  }
 }
 
 function mergeEntitiesWithOverrides(
@@ -162,19 +159,8 @@ function mergeEntitiesWithOverrides(
 export async function getAllEntities(options?: {
   includeDrafts?: boolean;
 }): Promise<HistoricalEntity[]> {
-  const mode = getActiveDataMode();
-  if (mode === "supabase") {
-    const client = getSupabaseServerClient();
-    if (client) {
-      const { data } = await client
-        .from("entities")
-        .select("*")
-        .order("start_year", { ascending: true });
-      if (data && data.length > 0) {
-        const store = await readLocalStore();
-        return mergeEntitiesWithOverrides(SEED_ENTITIES, store, options?.includeDrafts);
-      }
-    }
+  if (!localEditorialEnabled) {
+    return SEED_ENTITIES.filter((entity) => entity.verificationStatus === "published");
   }
   const store = await readLocalStore();
   return mergeEntitiesWithOverrides(SEED_ENTITIES, store, options?.includeDrafts);
@@ -227,7 +213,7 @@ export async function getWorkspaceState() {
   };
 }
 
-export async function addBookmark(input: Omit<BookmarkRecord, "id" | "createdAt">) {
+export const addBookmark = serializeLocalWrite(async function addBookmark(input: Omit<BookmarkRecord, "id" | "createdAt">) {
   const store = await readLocalStore();
   const existing = store.bookmarks.find((b) => b.targetSlug === input.targetSlug);
   if (existing) {
@@ -242,16 +228,16 @@ export async function addBookmark(input: Omit<BookmarkRecord, "id" | "createdAt"
   }
   await writeLocalStore(store);
   return store.bookmarks;
-}
+});
 
-export async function removeBookmark(id: string) {
+export const removeBookmark = serializeLocalWrite(async function removeBookmark(id: string) {
   const store = await readLocalStore();
   store.bookmarks = store.bookmarks.filter((b) => b.id !== id);
   await writeLocalStore(store);
   return store.bookmarks;
-}
+});
 
-export async function recordReadingView(slug: string, title: string) {
+export const recordReadingView = serializeLocalWrite(async function recordReadingView(slug: string, title: string) {
   const store = await readLocalStore();
   store.readingHistory = [
     { slug, title, viewedAt: new Date().toISOString() },
@@ -259,9 +245,9 @@ export async function recordReadingView(slug: string, title: string) {
   ].slice(0, 25);
   await writeLocalStore(store);
   return store.readingHistory;
-}
+});
 
-export async function saveSearchQuery(query: string) {
+export const saveSearchQuery = serializeLocalWrite(async function saveSearchQuery(query: string) {
   const store = await readLocalStore();
   const cleaned = query.trim();
   if (!cleaned) return store.savedSearches;
@@ -275,9 +261,9 @@ export async function saveSearchQuery(query: string) {
     await writeLocalStore(store);
   }
   return store.savedSearches;
-}
+});
 
-export async function submitContribution(
+export const submitContribution = serializeLocalWrite(async function submitContribution(
   input: Omit<ContributionSubmission, "id" | "status" | "createdAt" | "updatedAt" | "reviews">
 ): Promise<ContributionSubmission> {
   const store = await readLocalStore();
@@ -292,7 +278,7 @@ export async function submitContribution(
   store.contributions.unshift(created);
   await writeLocalStore(store);
   return created;
-}
+});
 
 export async function reviewContribution(input: {
   contributionId: string;
@@ -416,7 +402,7 @@ export async function createEntityByAdmin(input: {
   return newEntity;
 }
 
-export async function deleteEntityByAdmin(slug: string): Promise<boolean> {
+export const deleteEntityByAdmin = serializeLocalWrite(async function deleteEntityByAdmin(slug: string): Promise<boolean> {
   const store = await readLocalStore();
   const inIngested = store.ingestedEntities.some((e) => e.slug === slug);
   const inSeed = SEED_ENTITIES.some((e) => e.slug === slug);
@@ -428,7 +414,7 @@ export async function deleteEntityByAdmin(slug: string): Promise<boolean> {
   }
   await writeLocalStore(store);
   return true;
-}
+});
 
 export async function updateEntityByAdmin(input: {
   slug: string;
@@ -470,14 +456,14 @@ export async function updateEntityByAdmin(input: {
   return getEntityBySlug(input.slug, true);
 }
 
-export async function addIngestedEntities(entities: HistoricalEntity[]) {
+export const addIngestedEntities = serializeLocalWrite(async function addIngestedEntities(entities: HistoricalEntity[]) {
   const store = await readLocalStore();
   const existingSlugs = new Set([...SEED_ENTITIES, ...store.ingestedEntities].map((e) => e.slug));
   const fresh = entities.filter((e) => !existingSlugs.has(e.slug));
   store.ingestedEntities.push(...fresh);
   await writeLocalStore(store);
   return fresh.length;
-}
+});
 
 // =============================================================================
 // Scholarly Discussions & Community Threads Repository

@@ -1,9 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllEntities } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CertaintyBadge } from "@/components/ui/CertaintyBadge";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Primary Source Archive",
+  description:
+    "Stone inscriptions, copper plates, manuscripts, treaties, and historical records presenting native scripts alongside transliteration, English translation, and commentary.",
+  alternates: { canonical: "/archive" },
+  openGraph: {
+    title: "Primary Source Archive | ITIHASA",
+    description:
+      "Read primary South Asian inscriptions and treatises in original script, transliteration, and translation.",
+  },
+};
 
 const ARCHIVE_TYPES = [
   "stone_inscription",
@@ -88,11 +101,7 @@ export default async function PrimarySourceArchivePage({
             Archive Shelf Awaiting Licensed Texts
           </h2>
           <p className="mt-2 text-sm text-[var(--text-ink-muted)]">
-            No documents of type <strong className="capitalize">{activeKind.replaceAll("_", " ")}</strong> have been imported yet. Curators may import TEI-XML documents in{" "}
-            <Link href="/admin" className="text-[var(--accent-terracotta)] underline">
-              /admin
-            </Link>
-            .
+            No documents of type <strong className="capitalize">{activeKind.replaceAll("_", " ")}</strong> have been imported yet.
           </p>
         </div>
       ) : (

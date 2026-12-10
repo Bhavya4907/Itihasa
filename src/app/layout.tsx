@@ -62,10 +62,12 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   metadataBase: new URL(siteConfig.url),
+  twitter: { card: "summary_large_image" },
   openGraph: {
     title: `${siteConfig.name} — ${siteConfig.tagline}`,
     description: siteConfig.description,
     type: "website",
+    images: [{ url: "/collection/met-39328.webp", alt: "Shiva as Lord of Dance, The Metropolitan Museum of Art" }],
   },
 };
 

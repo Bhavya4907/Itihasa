@@ -69,16 +69,15 @@ export function toDublinCoreMetadata(entity: HistoricalEntity, sources: SourceRe
     "dc:date": entity.date.displayLabel,
     "dc:description": entity.summary,
     "dc:source": matchedSources,
-    "dc:rights": entity.media[0]?.license ?? "CC BY-SA 4.0 (Metadata)",
+    "dc:rights": entity.media[0]?.license ?? "Rights unspecified",
   };
 }
 
 export function toIiifPresentationManifest(entity: HistoricalEntity, baseUrl: string) {
   const primaryMedia = entity.media[0];
   const canvasId = `${baseUrl}/api/iiif/${entity.slug}/canvas/p1`;
-  const imageUrl = primaryMedia
-    ? `${baseUrl}${primaryMedia.assetUrl}`
-    : `${baseUrl}/plates/placeholder-plate.svg`;
+  if (!primaryMedia) throw new Error("No image is catalogued for this record");
+  const imageUrl = new URL(primaryMedia.assetUrl, baseUrl).href;
 
   return {
     "@context": "http://iiif.io/api/presentation/3/context.json",
@@ -96,7 +95,7 @@ export function toIiifPresentationManifest(entity: HistoricalEntity, baseUrl: st
         ],
       },
     },
-    rights: "https://creativecommons.org/licenses/by-sa/4.0/",
+    rights: primaryMedia.license.startsWith("CC0") ? "https://creativecommons.org/publicdomain/zero/1.0/" : primaryMedia.license.startsWith("CC BY-SA 4.0") ? "https://creativecommons.org/licenses/by-sa/4.0/" : undefined,
     metadata: [
       { label: { en: ["Permanent ID"] }, value: { en: [entity.permanentId] } },
       { label: { en: ["Chronology"] }, value: { en: [entity.date.displayLabel] } },
@@ -132,7 +131,7 @@ export function toIiifPresentationManifest(entity: HistoricalEntity, baseUrl: st
                 body: {
                   id: imageUrl,
                   type: "Image",
-                  format: imageUrl.endsWith(".svg") ? "image/svg+xml" : "image/jpeg",
+                  format: imageUrl.endsWith(".svg") ? "image/svg+xml" : imageUrl.endsWith(".webp") ? "image/webp" : "image/jpeg",
                   width: primaryMedia?.width ?? 1400,
                   height: primaryMedia?.height ?? 1000,
                 },

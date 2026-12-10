@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
@@ -5,6 +6,27 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { EntityCard } from "@/components/ui/EntityCard";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { cultureTopics } = getStaticCatalogData();
+  const topic = cultureTopics.find((t) => t.slug === slug);
+  if (!topic) return { title: "Cultural Topic Not Found" };
+  return {
+    title: topic.title,
+    description: topic.summary,
+    alternates: { canonical: `/culture/${slug}` },
+    openGraph: {
+      type: "article",
+      title: topic.title,
+      description: topic.summary,
+    },
+  };
+}
 
 export default async function CultureTopicDetailPage({
   params,
@@ -54,12 +76,7 @@ export default async function CultureTopicDetailPage({
             No direct tagged records yet under this exact topic filter. Explore the{" "}
             <Link href="/search" className="text-[var(--accent-terracotta)] underline">
               Universal Search
-            </Link>{" "}
-            or propose entries via{" "}
-            <Link href="/contribute" className="text-[var(--accent-terracotta)] underline">
-              Contribute
-            </Link>
-            .
+            </Link>.
           </div>
         ) : (
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">

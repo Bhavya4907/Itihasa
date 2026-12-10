@@ -1,14 +1,16 @@
+import { localEditorialEnabled } from "@/config/release";
+import { notFound } from "next/navigation";
 import { auditRecordCompleteness, detectDuplicateEntities } from "@/lib/admin/duplicates";
-import { getActiveDataMode, getAllEntities, getWorkspaceState } from "@/lib/data/repository";
+import { getAllEntities, getWorkspaceState } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { AdminDashboardClient } from "@/components/explorers/AdminDashboardClient";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
+  if (!localEditorialEnabled) notFound();
   const entities = await getAllEntities({ includeDrafts: true });
   const workspace = await getWorkspaceState();
-  const dataMode = getActiveDataMode();
   const duplicates = detectDuplicateEntities(entities);
   const completenessAudit = auditRecordCompleteness(entities);
 
@@ -32,7 +34,6 @@ export default async function AdminPage() {
         initialContributions={workspace.contributions}
         duplicates={duplicates}
         completenessAudit={completenessAudit}
-        dataMode={dataMode}
       />
     </div>
   );

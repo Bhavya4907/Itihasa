@@ -1,3 +1,7 @@
+import { CMA_OBJECTS } from "./cma-collection";
+import { EXPANDED_COVERAGE_ENTITIES } from "./entities-expanded";
+import { HERITAGE_PLACES } from "./heritage-places";
+import { MET_OBJECTS } from "./met-collection";
 import { ADDITIONAL_PLACES_AND_TOPICS } from "@/data/seed/places-and-topics";
 import { CLASSICAL_MEDIEVAL_ENTITIES } from "@/data/seed/entities-classical-medieval";
 import { EARLY_ENTITIES } from "@/data/seed/entities-early";
@@ -27,6 +31,10 @@ export const SEED_ENTITIES: HistoricalEntity[] = [
   ...EARLY_MODERN_CONTEMPORARY_ENTITIES,
   ...MUSEUM_AND_ARCHIVE_ENTITIES,
   ...ADDITIONAL_PLACES_AND_TOPICS,
+  ...EXPANDED_COVERAGE_ENTITIES,
+  ...MET_OBJECTS,
+  ...CMA_OBJECTS,
+  ...HERITAGE_PLACES,
 ];
 
 export const REGION_LABELS: Record<SubcontinentRegion, string> = {

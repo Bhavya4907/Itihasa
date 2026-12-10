@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
@@ -5,6 +6,27 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { EntityCard } from "@/components/ui/EntityCard";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { worldRegions } = getStaticCatalogData();
+  const entry = worldRegions.find((r) => r.slug === slug);
+  if (!entry) return { title: "Region Not Found" };
+  return {
+    title: `Indian Subcontinent & ${entry.region}`,
+    description: entry.summary,
+    alternates: { canonical: `/world/${slug}` },
+    openGraph: {
+      type: "article",
+      title: `Indian Subcontinent & ${entry.region}`,
+      description: entry.summary,
+    },
+  };
+}
 
 export default async function WorldRegionDetailPage({
   params,

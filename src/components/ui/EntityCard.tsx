@@ -53,6 +53,11 @@ export function EntityCard({ entity }: { entity: HistoricalEntity }) {
             .slice(0, 2)
             .map((r) => REGION_LABELS[r] ?? r)
             .join(" · ")}
+          {entity.independentReview
+            ? " · Reviewed"
+            : entity.sourceCheck
+            ? " · Source-checked"
+            : ""}
         </span>
         <Link
           href={href}

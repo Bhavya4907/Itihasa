@@ -188,6 +188,7 @@ export interface PlaceDetails {
     | "mountain_pass"
     | "island";
   historicalNames: string[];
+  coordinateSource?: { title: string; url: string };
   modernCountry: string;
   modernAdminArea: string;
   latitude: number;
@@ -301,6 +302,8 @@ export interface HistoricalEntity {
   citations: CitationRef[];
   media: MediaAsset[];
   verificationStatus: VerificationStage;
+  sourceCheck?: { date: string; scope: string; sourceId: string };
+  independentReview?: { reviewer: string; date: string; reportUrl: string };
   completenessScore: number;
   featured?: boolean;
   recentlyDiscovered?: boolean;

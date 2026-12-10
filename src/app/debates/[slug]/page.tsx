@@ -1,3 +1,5 @@
+import { localEditorialEnabled } from "@/config/release";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDiscussionThreads, getSourcesMap, getStaticCatalogData } from "@/lib/data/repository";
@@ -6,6 +8,27 @@ import { SourceCitationList } from "@/components/ui/SourceCitationList";
 import { EntityDiscussionPanel } from "@/components/discussions/EntityDiscussionPanel";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const { articles } = getStaticCatalogData();
+  const debate = articles.find((a) => a.slug === slug && a.articleType === "debate");
+  if (!debate) return { title: "Debate Not Found" };
+  return {
+    title: debate.title,
+    description: debate.standfirst,
+    alternates: { canonical: `/debates/${slug}` },
+    openGraph: {
+      type: "article",
+      title: debate.title,
+      description: debate.standfirst,
+    },
+  };
+}
 
 export default async function DebateDetailPage({
   params,
@@ -20,7 +43,7 @@ export default async function DebateDetailPage({
   if (!debate) notFound();
 
   const sourcesMap = await getSourcesMap();
-  const discussionThreads = await getDiscussionThreads({ targetSlug: debate.slug });
+  const discussionThreads = localEditorialEnabled ? await getDiscussionThreads({ targetSlug: debate.slug }) : [];
 
   return (
     <div className="mx-auto max-w-[1160px] px-4 py-10 sm:px-6 lg:px-8 space-y-10">
@@ -114,12 +137,14 @@ export default async function DebateDetailPage({
         </div>
       </section>
 
-      <EntityDiscussionPanel
-        targetType="debate"
-        targetSlug={debate.slug}
-        targetTitle={debate.title}
-        initialThreads={discussionThreads}
-      />
+      {localEditorialEnabled && (
+        <EntityDiscussionPanel
+          targetType="debate"
+          targetSlug={debate.slug}
+          targetTitle={debate.title}
+          initialThreads={discussionThreads}
+        />
+      )}
     </div>
   );
 }

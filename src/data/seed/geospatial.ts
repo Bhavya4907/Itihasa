@@ -466,6 +466,81 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
       "Boundaries bounded along the Sutlej by the 1809 Treaty of Amritsar and extended into Kashmir, Multan, and Peshawar.",
     sourceId: "src-sarkar-1983",
   },
+  {
+    id: "terr-pala",
+    politySlug: "pala-empire-bengal-bihar",
+    name: "Pala Realm (Magadha, Gauda & Varendra)",
+    startYear: 750,
+    endYear: 1161,
+    certainty: "reconstructed",
+    fillColor: "#4B684E",
+    strokeColor: "#2E4330",
+    coordinates: [
+      [
+        [83.8, 25.8],
+        [87.2, 26.5],
+        [90.4, 25.4],
+        [91.4, 23.2],
+        [88.6, 21.8],
+        [85.2, 22.4],
+        [83.8, 25.8],
+      ],
+    ],
+    note:
+      "Copper-plate land charters from Nalanda, Munger, and Khalimpur document shifting Pala hegemony across Bihar and Bengal.",
+    sourceId: "src-singh-2008",
+  },
+  {
+    id: "terr-delhi-sultanate",
+    politySlug: "delhi-sultanate",
+    name: "Delhi Sultanate (Peak 14th-Century Reach & Regional Zones)",
+    startYear: 1206,
+    endYear: 1526,
+    certainty: "approximate",
+    fillColor: "#6E4A5E",
+    strokeColor: "#472C3B",
+    coordinates: [
+      [
+        [69.5, 31.8],
+        [74.2, 33.4],
+        [78.8, 29.8],
+        [85.4, 26.8],
+        [89.5, 24.4],
+        [85.2, 20.4],
+        [77.8, 17.6],
+        [73.2, 20.6],
+        [69.8, 23.8],
+        [69.5, 31.8],
+      ],
+    ],
+    note:
+      "Schematic envelope reflecting variable iqta military governance from Ilbari to Tughluq zenith and 15th-century regionalization.",
+    sourceId: "src-eaton-2019",
+  },
+  {
+    id: "terr-bahmani-deccan",
+    politySlug: "bahmani-deccan-sultanates",
+    name: "Bahmani & Five Deccan Sultanates",
+    startYear: 1347,
+    endYear: 1687,
+    certainty: "approximate",
+    fillColor: "#7F6A45",
+    strokeColor: "#54452B",
+    coordinates: [
+      [
+        [72.9, 19.6],
+        [76.8, 20.4],
+        [80.8, 18.6],
+        [81.2, 16.0],
+        [77.2, 15.4],
+        [73.6, 15.8],
+        [72.9, 19.6],
+      ],
+    ],
+    note:
+      "Deccan plateau polities centered around Gulbarga, Bidar, Bijapur, Ahmadnagar, and Golconda north of Vijayanagara.",
+    sourceId: "src-eaton-2019",
+  },
 ];
 
 export const GEOGRAPHIC_ROUTES: GeographicRouteFeature[] = [

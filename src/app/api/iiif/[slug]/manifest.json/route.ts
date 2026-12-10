@@ -9,7 +9,7 @@ export async function GET(
 ) {
   const { slug } = await context.params;
   const entity = await getEntityBySlug(slug);
-  if (!entity) {
+  if (!entity?.media.length) {
     return NextResponse.json({ error: "Record not found" }, { status: 404 });
   }
 

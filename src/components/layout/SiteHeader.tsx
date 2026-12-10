@@ -1,5 +1,6 @@
 "use client";
 
+import { localEditorialEnabled } from "@/config/release";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -74,16 +75,16 @@ export function SiteHeader() {
         <div className="flex items-center gap-2">
           <label className="hidden items-center gap-1.5 border border-[var(--border-hairline)] bg-[var(--bg-ivory)] px-2 py-1 text-xs sm:inline-flex">
             <Globe className="h-3.5 w-3.5 text-[var(--text-ink-muted)]" aria-hidden="true" />
-            <span className="sr-only">Reading language and script</span>
+            <span className="sr-only">Preferred reading language</span>
             <select
-              aria-label="Select reading language"
+              aria-label="Preferred reading language"
               value={locale}
               onChange={(e) => setLocale(e.target.value)}
               className="bg-transparent text-xs text-[var(--text-ink)] focus:outline-none"
             >
               {siteConfig.supportedLocales.map((loc) => (
                 <option key={loc.code} value={loc.code} className="bg-[var(--bg-ivory)] text-[var(--text-ink)]">
-                  {loc.label} ({loc.nativeLabel})
+                  {loc.label} ({loc.nativeLabel}){loc.status === "prepared" ? " · translations planned" : ""}
                 </option>
               ))}
             </select>
@@ -99,22 +100,26 @@ export function SiteHeader() {
             <span className="hidden sm:inline">{theme === "light" ? "Dark Mode" : "Archival Light"}</span>
           </button>
 
-          <Link
-            href="/collections#workspace"
-            aria-label="Personal research workspace and bookmarks"
-            className="hidden items-center gap-1.5 border border-[var(--border-hairline)] bg-[var(--bg-ivory)] px-2.5 py-1.5 text-xs text-[var(--text-ink)] hover:border-[var(--accent-terracotta)] sm:inline-flex"
-          >
-            <User className="h-3.5 w-3.5" />
-            <span>Workspace</span>
-          </Link>
+          {localEditorialEnabled && (
+            <Link
+              href="/collections#workspace"
+              aria-label="Personal research workspace and bookmarks"
+              className="hidden items-center gap-1.5 border border-[var(--border-hairline)] bg-[var(--bg-ivory)] px-2.5 py-1.5 text-xs text-[var(--text-ink)] hover:border-[var(--accent-terracotta)] sm:inline-flex"
+            >
+              <User className="h-3.5 w-3.5" />
+              <span>Workspace</span>
+            </Link>
+          )}
 
-          <Link
-            href="/admin"
-            className="hidden items-center gap-1.5 border border-[var(--border-hairline)] bg-[var(--accent-forest)] px-2.5 py-1.5 text-xs font-medium text-[#FAF8F3] hover:opacity-90 lg:inline-flex"
-          >
-            <BookOpen className="h-3.5 w-3.5" />
-            <span>Editorial</span>
-          </Link>
+          {localEditorialEnabled && (
+            <Link
+              href="/admin"
+              className="hidden items-center gap-1.5 border border-[var(--border-hairline)] bg-[var(--accent-forest)] px-2.5 py-1.5 text-xs font-medium text-[#FAF8F3] hover:opacity-90 lg:inline-flex"
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>Editorial</span>
+            </Link>
+          )}
 
           <button
             type="button"
@@ -214,7 +219,7 @@ export function SiteHeader() {
                 <Link
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-3 py-2 text-xs font-medium uppercase tracking-wider"
+                  className="flex min-h-[44px] items-center border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-3 py-2 text-xs font-medium uppercase tracking-wider"
                 >
                   {item.label}
                 </Link>
@@ -238,13 +243,15 @@ export function SiteHeader() {
               </li>
             ))}
             <li>
-              <Link
-                href="/admin"
-                onClick={() => setMobileOpen(false)}
-                className="block py-1 font-medium text-[var(--accent-forest)]"
-              >
-                Editorial Dashboard
-              </Link>
+              {localEditorialEnabled && (
+                <Link
+                  href="/admin"
+                  onClick={() => setMobileOpen(false)}
+                  className="block py-1 font-medium text-[var(--accent-forest)]"
+                >
+                  Editorial Dashboard
+                </Link>
+              )}
             </li>
           </ul>
         </div>

@@ -12,6 +12,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "audit:platform": "node scripts/audit-platform.mjs",
+    "audit:public": "node scripts/audit-public.mjs",
+    "import:met": "node scripts/import-met.mjs",
+    "import:cma": "node scripts/import-cleveland.mjs",
+    "verify:corpus": "tsx scripts/verify-corpus.ts",
     "seed:export-sql": "tsx scripts/export-seed-sql.ts"
   },
   "dependencies": {
@@ -42,6 +47,7 @@
     "eslint-config-next": "^16.5.1",
     "jsdom": "^26.1.0",
     "tailwindcss": "^4.2.1",
+    "sharp": "0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^5.8.0",
     "vitest": "^3.1.0"

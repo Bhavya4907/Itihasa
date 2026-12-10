@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
@@ -29,9 +30,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/education",
     "/collections",
     "/search",
-    "/discussions",
-    "/contribute",
+    ...(localEditorialEnabled ? ["/discussions", "/contribute"] : []),
     "/about",
+    "/roadmap",
+    "/changelog",
   ].map((route) => ({
     url: `${base}${route}`,
     lastModified: new Date(),
@@ -47,5 +49,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(a.publishedAt),
   }));
 
-  return [...staticRoutes, ...entityRoutes, ...articleRoutes];
+  const objectRoutes = entities.filter(e => e.objectDetails || e.documentDetails).map(e => ({ url: base + (e.objectDetails ? "/museum/" : "/archive/") + e.slug, lastModified: new Date(e.recentlyUpdatedAt) }));
+  return [...staticRoutes, ...entityRoutes, ...articleRoutes, ...objectRoutes];
 }

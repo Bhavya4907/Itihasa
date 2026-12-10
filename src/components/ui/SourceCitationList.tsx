@@ -25,7 +25,7 @@ export function SourceCitationList({ citations, sourcesMap }: SourceCitationList
                 [{idx + 1}]
               </span>
               <span className="font-medium text-[var(--text-ink)]">
-                {source?.citationFormatted ?? cit.sourceId}
+                {(cit.url || source?.uri)?.startsWith("https://") ? <a className="underline underline-offset-2" href={cit.url || source?.uri}>{source?.citationFormatted ?? cit.sourceId}</a> : source?.citationFormatted ?? cit.sourceId}
               </span>
               {cit.pageReference ? (
                 <span className="text-xs text-[var(--text-ink-muted)]">

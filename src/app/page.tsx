@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Compass, Layers, Map, Search } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -6,8 +7,6 @@ import { getAllEntities, getStaticCatalogData, REGION_LABELS } from "@/lib/data/
 import { HomepageTimelineRibbon } from "@/components/explorers/HomepageInteractivePreview";
 import { CertaintyBadge } from "@/components/ui/CertaintyBadge";
 import { EntityCard, resolveEntityHref } from "@/components/ui/EntityCard";
-
-export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const entities = await getAllEntities();
@@ -33,20 +32,49 @@ export default async function HomePage() {
     objects.find((o) => o.objectDetails?.isObjectOfTheDay) ?? objects[0];
   const eventOfTheDay = events[0];
 
+  const curatedGallerySlugs = [
+    "met-standing-buddha",
+    "cma-kushan-gold-coin",
+    "cma-bharhut-railing-crossbar",
+    "cma-kashmir-padmapani-lokeshvara",
+    "cma-vikramashila-prajnaparamita-manuscript",
+    "met-shah-jahan-album",
+    "cma-kashmir-shawl-border",
+    "cma-trichinopoly-rock-photograph-1878",
+  ];
+  const galleryObjects = curatedGallerySlugs
+    .map((slug) => objects.find((o) => o.slug === slug))
+    .filter((o): o is NonNullable<typeof o> => Boolean(o && o.media[0]));
+
+  // Project true GeoJSON coastline & trade routes into mini SVG viewport (60E..98E, 5N..37N)
+  const projectMini = ([lng, lat]: [number, number]): [number, number] => [
+    ((lng - 58) / (98 - 58)) * 340 + 10,
+    ((37 - lat) / (37 - 4)) * 220 + 10,
+  ];
+  const miniLandFeatures = (
+    catalog.landmassGeoJson as {
+      features: Array<{ geometry: { coordinates: number[][][] } }>;
+    }
+  ).features;
+  const miniRoutes = catalog.routes.filter(
+    (r) => r.featureType === "trade_route" || r.featureType === "maritime_network"
+  );
+
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8 space-y-16">
       {/* 1. CINEMATIC HISTORICAL HERO SECTION + 2. UNIVERSAL SEARCH BAR */}
-      <section className="archival-surface grid gap-8 p-7 sm:p-10 lg:grid-cols-12">
-        <div className="space-y-5 lg:col-span-8">
+      <section className="museum-intro grid overflow-hidden lg:grid-cols-12">
+        <div className="space-y-5 p-6 sm:p-10 lg:col-span-7 lg:self-center">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent-terracotta)]">
-            {siteConfig.name} · Digital Humanities &amp; Civilization Archive
+            {siteConfig.name} · The reading room
           </p>
-          <h1 className="font-editorial text-4xl font-semibold leading-[1.06] sm:text-6xl">
+          <h1 className="font-editorial max-w-[16ch] text-5xl font-medium leading-[0.99] tracking-tight sm:text-7xl">
             The Interconnected History of the Indian Subcontinent
           </h1>
           <p className="max-w-2xl text-base leading-relaxed text-[var(--text-ink-muted)] sm:text-lg">
-            Explore Paleolithic rock shelters, Bronze Age hydraulic cities, epigraphic charters, vernacular literatures, oceanic trade networks, and contemporary constitutional history—anchored in traceable sources and explicit chronological certainty.
+            What does Ashoka’s Rock Edict XIII tell us about Kalinga? Read the inscription in translation and compare the emperor’s account with its historical interpretation.
           </p>
+          <Link className="inline-block font-semibold text-[var(--accent-terracotta)] underline" href="/archive/ashoka-major-rock-edict-xiii">Investigate Ashoka’s Rock Edict XIII →</Link>
 
           {/* 2. Universal Historical Search Bar */}
           <form
@@ -61,7 +89,7 @@ export default async function HomePage() {
               <input
                 type="search"
                 name="q"
-                placeholder="Search civilizations, rulers, inscriptions, sites, years (e.g. -256 or Chola)..."
+                placeholder="Try a person, place or inscription"
                 aria-label="Search ITIHASA records"
                 className="w-full border border-[var(--border-strong)] bg-[var(--bg-parchment)] py-3 pl-10 pr-4 text-sm"
               />
@@ -70,7 +98,7 @@ export default async function HomePage() {
               type="submit"
               className="bg-[var(--accent-forest)] px-6 py-3 text-xs font-semibold uppercase tracking-[0.15em] text-[#FAF8F3] hover:opacity-95"
             >
-              Explore Archive
+              Search the collection
             </button>
           </form>
 
@@ -90,14 +118,18 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between border-t border-[var(--border-hairline)] pt-6 lg:col-span-4 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+        <figure className="museum-hero-object lg:col-span-5">
+          <Link href="/museum/met-nataraja" aria-label="Explore Shiva as Lord of Dance"><Image src="/collection/met-39328.webp" alt="Shiva dancing within a circle of flames" width={468} height={624} loading="eager" className="mx-auto h-[320px] w-full object-contain sm:h-[450px]" /></Link>
+          <figcaption className="px-6 pb-5 pt-3 text-sm"><Link href="/museum/met-nataraja" className="font-editorial text-2xl hover:underline">Shiva as Lord of Dance</Link><p>Tamil Nadu · Late 11th century</p><a href="https://www.metmuseum.org/art/collection/search/39328" className="text-xs underline">The Met · 1987.80.1 · Public domain</a></figcaption>
+        </figure>
+        <div className="flex flex-col justify-between border-t border-[var(--border-hairline)] p-6 lg:col-span-12 lg:flex-row lg:items-center lg:gap-8">
           <div className="space-y-4">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
-              Corpus Overview
+              Inside the collection
             </p>
-            <dl className="grid grid-cols-2 gap-4">
+            <dl className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="border-b border-[var(--border-hairline)] pb-2">
-                <dt className="text-xs text-[var(--text-ink-muted)]">Verified Records</dt>
+                <dt className="text-xs text-[var(--text-ink-muted)]">Published records</dt>
                 <dd className="font-editorial text-3xl font-semibold">{entities.length}</dd>
               </div>
               <div className="border-b border-[var(--border-hairline)] pb-2">
@@ -132,6 +164,51 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <section aria-labelledby="museum-selections" className="space-y-5">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border-hairline)] pb-2">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+              Open Access Collection Plates
+            </p>
+            <h2 id="museum-selections" className="font-editorial text-4xl font-semibold">
+              From the Museum Galleries
+            </h2>
+          </div>
+          <Link href="/museum" className="text-xs uppercase tracking-wider text-[var(--accent-terracotta)] hover:underline">
+            Explore All {objects.length} Objects →
+          </Link>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {galleryObjects.map((o) => (
+            <Link
+              key={o.slug}
+              href={`/museum/${o.slug}`}
+              className="archival-surface group flex flex-col justify-between p-4 transition-colors hover:border-[var(--accent-terracotta)]"
+            >
+              <div>
+                <div className="border border-[var(--border-hairline)] bg-[var(--bg-sandstone-wash)] p-2">
+                  <Image
+                    src={o.media[0].assetUrl}
+                    width={o.media[0].width}
+                    height={o.media[0].height}
+                    alt={o.media[0].altText}
+                    className="h-52 w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                  />
+                </div>
+                <p className="mt-3 text-[10px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                  {o.objectDetails?.objectType.replaceAll("_", " ")} · {o.date.displayLabel}
+                </p>
+                <h3 className="mt-1 font-editorial text-xl font-semibold leading-snug group-hover:text-[var(--accent-terracotta)]">
+                  {o.canonicalName}
+                </h3>
+              </div>
+              <p className="mt-3 border-t border-[var(--border-hairline)] pt-2 text-[11px] text-[var(--text-ink-muted)]">
+                {o.objectDetails?.currentRepository} · {o.objectDetails?.accessionNumber}
+              </p>
+            </Link>
+          ))}
+        </div>
+      </section>
       {/* 3. INTERACTIVE OVERVIEW TIMELINE */}
       <section aria-label="Interactive Overview Timeline">
         <HomepageTimelineRibbon entities={entities} />
@@ -222,7 +299,7 @@ export default async function HomePage() {
               href={`/museum/${objectOfTheDay.slug}`}
               className="mt-4 inline-block text-xs font-semibold uppercase tracking-wider text-[var(--accent-forest)] hover:underline"
             >
-              Inspect in OpenSeadragon Museum →
+              Examine Plate &amp; Provenance →
             </Link>
           </div>
         ) : null}
@@ -272,31 +349,51 @@ export default async function HomePage() {
             <p className="mt-2 text-xs text-[var(--text-ink-muted)]">
               Scrub BCE–CE chronologies, overlay Uttarapatha &amp; monsoon sea lanes, and compare periods with explicit certainty boundary coding.
             </p>
-            <div className="my-4 border border-[var(--border-hairline)] bg-[#E6DFCF] p-3">
-              <svg viewBox="0 0 320 210" className="h-40 w-full" aria-hidden="true">
-                <path
-                  d="M75,40 L125,25 L190,45 L245,55 L230,95 L180,120 L155,180 L120,130 L85,95 Z"
-                  fill="#F7F3EA"
-                  stroke="#9E9279"
-                  strokeWidth="1.5"
-                />
-                <path
-                  d="M95,55 Q130,65 190,72"
-                  fill="none"
-                  stroke="#9C583E"
-                  strokeWidth="2"
-                  strokeDasharray="4 2"
-                />
-                <path
-                  d="M85,115 Q140,195 220,120"
-                  fill="none"
-                  stroke="#333F34"
-                  strokeWidth="2"
-                  strokeDasharray="6 3"
-                />
-                <circle cx="100" cy="60" r="4" fill="#9C583E" />
-                <circle cx="185" cy="70" r="4" fill="#9C583E" />
-                <circle cx="155" cy="152" r="4" fill="#333F34" />
+            <div className="my-4 border border-[var(--border-hairline)] bg-[#E4DEC9] p-2">
+              <svg viewBox="0 0 360 240" className="h-44 w-full" aria-hidden="true">
+                {miniLandFeatures.map((feat, idx) => (
+                  <polygon
+                    key={idx}
+                    points={feat.geometry.coordinates[0]
+                      .map(([lng, lat]) => projectMini([lng, lat]).join(","))
+                      .join(" ")}
+                    fill="#F7F3EA"
+                    stroke="#8F826A"
+                    strokeWidth="1"
+                  />
+                ))}
+                {miniRoutes.map((route) => (
+                  <polyline
+                    key={route.id}
+                    points={route.coordinates
+                      .map(([lng, lat]) => projectMini([lng, lat]).join(","))
+                      .join(" ")}
+                    fill="none"
+                    stroke={route.featureType === "trade_route" ? "#9C583E" : "#333F34"}
+                    strokeWidth="1.6"
+                    strokeDasharray={route.featureType === "trade_route" ? "3 2" : "5 3"}
+                  />
+                ))}
+                {[
+                  [70.21, 23.89],
+                  [72.79, 33.75],
+                  [85.18, 25.6],
+                  [76.21, 10.15],
+                  [79.13, 10.78],
+                ].map(([lng, lat], i) => {
+                  const [x, y] = projectMini([lng, lat]);
+                  return (
+                    <circle
+                      key={i}
+                      cx={x}
+                      cy={y}
+                      r="3"
+                      fill="#9C583E"
+                      stroke="#FAF8F3"
+                      strokeWidth="1"
+                    />
+                  );
+                })}
               </svg>
             </div>
           </div>
@@ -304,7 +401,7 @@ export default async function HomePage() {
             href="/atlas"
             className="inline-block bg-[var(--accent-forest)] px-4 py-2 text-center text-xs font-semibold uppercase tracking-wider text-[#FAF8F3]"
           >
-            Launch MapLibre Historical Atlas →
+            Explore Interactive Historical Atlas →
           </Link>
         </div>
       </section>
@@ -374,7 +471,12 @@ export default async function HomePage() {
             {catalog.articles.slice(0, 3).map((art) => (
               <article key={art.slug} className="archival-surface p-5">
                 <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                  {art.articleType} · {art.readingTimeMinutes} min read
+                  {art.articleType === "debate"
+                    ? "Historiography Dossier"
+                    : art.articleType === "story"
+                    ? "Visual Story"
+                    : "Historical Essay"}{" "}
+                  · {art.readingTimeMinutes} min read
                 </p>
                 <h3 className="mt-1 font-editorial text-2xl font-semibold">
                   <Link
@@ -395,13 +497,13 @@ export default async function HomePage() {
       <section className="grid gap-8 lg:grid-cols-2">
         <div className="space-y-4">
           <div className="flex items-baseline justify-between border-b border-[var(--border-hairline)] pb-2">
-            <h2 className="font-editorial text-3xl font-semibold">Digital Museum Preview</h2>
+            <h2 className="font-editorial text-3xl font-semibold">Digital Museum Highlights</h2>
             <Link href="/museum" className="text-xs uppercase tracking-wider text-[var(--accent-terracotta)] hover:underline">
-              Enter Museum →
+              Enter Museum ({objects.length}) →
             </Link>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
-            {objects.map((obj) => (
+            {objects.slice(0, 4).map((obj) => (
               <EntityCard key={obj.slug} entity={obj} />
             ))}
           </div>
@@ -480,11 +582,12 @@ export default async function HomePage() {
                   >
                     {rec.canonicalName}
                   </Link>
-                  <span className="ml-2 text-xs text-[var(--text-ink-muted)]">
-                    ({rec.permanentId})
+                  <span className="ml-2 text-xs capitalize text-[var(--text-ink-muted)]">
+                    · {rec.entityType.replaceAll("_", " ")}
+                    {rec.sourceCheck ? " · Source-checked" : ""}
                   </span>
                 </div>
-                <span className="font-mono text-xs text-[var(--text-ink-muted)]">
+                <span className="text-xs text-[var(--text-ink-muted)]">
                   Updated {rec.recentlyUpdatedAt}
                 </span>
               </li>
@@ -498,36 +601,30 @@ export default async function HomePage() {
               Open Research Infrastructure
             </p>
             <h2 className="font-editorial text-3xl font-semibold">
-              Contribute Citations &amp; Audit Evidence
+              Explore the evidence
             </h2>
             <p className="text-sm leading-relaxed text-[var(--text-ink-muted)]">
-              Historians, epigraphists, students, and archivists can propose source-backed updates, upload structured TEI-XML or GeoJSON datasets, explore the Knowledge Graph, or inspect historiographical debates.
+              Follow cited relationships in the knowledge graph or compare scholarly interpretations.
             </p>
           </div>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              href="/discussions"
+              href="/debates"
               className="bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF8F3]"
             >
-              Scholarly Discussions
+              Historical Debates
             </Link>
             <Link
-              href="/contribute"
+              href="/research"
               className="bg-[var(--accent-terracotta)] px-4 py-2 text-xs font-semibold uppercase tracking-wider text-[#FAF8F3]"
             >
-              Submit Correction / Entry
+              Knowledge Graph
             </Link>
             <Link
               href="/education"
               className="border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold uppercase tracking-wider"
             >
               Learning Paths
-            </Link>
-            <Link
-              href="/admin"
-              className="border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold uppercase tracking-wider"
-            >
-              Editorial Desk
             </Link>
           </div>
         </div>

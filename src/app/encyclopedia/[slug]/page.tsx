@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,6 +16,7 @@ import { toDublinCoreMetadata, toEntityJsonLd } from "@/lib/interoperability";
 import { BookmarkButton } from "@/components/ui/BookmarkButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CertaintyBadge, VerificationBadge } from "@/components/ui/CertaintyBadge";
+import { RecordCitation } from "@/components/ui/RecordCitation";
 import { SourceCitationList } from "@/components/ui/SourceCitationList";
 import { DeepZoomPlateViewer } from "@/components/explorers/DeepZoomPlateViewer";
 import { EntityDiscussionPanel } from "@/components/discussions/EntityDiscussionPanel";
@@ -32,6 +34,8 @@ export async function generateMetadata({
   return {
     title: entity.canonicalName,
     description: entity.summary,
+    alternates: { canonical: "/encyclopedia/" + entity.slug },
+    openGraph: { type: "article", title: entity.canonicalName, description: entity.summary, images: entity.media.filter(m => !m.isDiagrammaticPlate).map(m => ({ url: m.assetUrl, alt: m.altText })) },
   };
 }
 
@@ -47,7 +51,7 @@ export default async function EncyclopediaEntityPage({
   const allEntities = await getAllEntities();
   const sourcesMap = await getSourcesMap();
   const catalog = getStaticCatalogData();
-  const discussionThreads = await getDiscussionThreads({ targetSlug: entity.slug });
+  const discussionThreads = localEditorialEnabled ? await getDiscussionThreads({ targetSlug: entity.slug }) : [];
 
   const entityMap = new Map(allEntities.map((e) => [e.slug, e]));
   const relatedEdges = catalog.relationships.filter(
@@ -84,7 +88,21 @@ export default async function EncyclopediaEntityPage({
           >
             Permanent ID: {entity.permanentId}
           </Link>
-          <VerificationBadge status={entity.verificationStatus} />
+          <VerificationBadge
+            status={entity.verificationStatus}
+            hasSourceCheck={Boolean(entity.sourceCheck)}
+            hasIndependentReview={Boolean(entity.independentReview)}
+          />
+          {entity.sourceCheck && (
+            <span className="text-[var(--text-ink-muted)]">
+              Checked against cited catalogue · {entity.sourceCheck.date}
+            </span>
+          )}
+          {entity.independentReview ? (
+            <a className="underline" href={entity.independentReview.reportUrl}>
+              Reviewed by {entity.independentReview.reviewer} · {entity.independentReview.date}
+            </a>
+          ) : null}
           <CertaintyBadge certainty={entity.date.certainty} />
         </div>
 
@@ -106,11 +124,13 @@ export default async function EncyclopediaEntityPage({
             </p>
           </div>
 
-          <BookmarkButton
-            targetSlug={entity.slug}
-            targetTitle={entity.canonicalName}
-            targetType={entity.entityType}
-          />
+          {localEditorialEnabled && (
+            <BookmarkButton
+              targetSlug={entity.slug}
+              targetTitle={entity.canonicalName}
+              targetType={entity.entityType}
+            />
+          )}
         </div>
       </header>
 
@@ -134,7 +154,7 @@ export default async function EncyclopediaEntityPage({
           {entity.media.length > 0 ? (
             <section className="space-y-4">
               <h2 className="font-editorial text-3xl font-semibold">
-                Archival &amp; Schematic Gallery
+                Photographs and study drawings
               </h2>
               {entity.media.map((med) => (
                 <DeepZoomPlateViewer
@@ -172,7 +192,7 @@ export default async function EncyclopediaEntityPage({
                 </p>
                 <p className="mt-1 font-medium">{entity.date.displayLabel}</p>
                 <p className="mt-0.5 text-xs text-[var(--text-ink-muted)]">
-                  Precision: {entity.date.precision} ·{" "}
+                  Date precision: <span className="capitalize">{entity.date.precision.replaceAll("_", " ")}</span> ·{" "}
                   {formatCertaintyLabel(entity.date.certainty)}
                 </p>
                 {entity.date.uncertaintyNote ? (
@@ -205,11 +225,22 @@ export default async function EncyclopediaEntityPage({
                       {entity.placeDetails.longitude.toFixed(4)}° E
                     </p>
                     <Link
-                      href={`/atlas?year=${entity.date.startYear ?? -256}`}
+                      href={`/atlas?year=${entity.date.startYear ?? -256}&place=${entity.slug}`}
                       className="mt-1 inline-block font-medium text-[var(--accent-forest)] hover:underline"
                     >
                       Locate on Interactive Atlas →
                     </Link>
+                    {entity.placeDetails.coordinateSource && (
+                      <p className="mt-1">
+                        Coordinate source:{" "}
+                        <a
+                          href={entity.placeDetails.coordinateSource.url}
+                          className="underline hover:text-[var(--accent-terracotta)]"
+                        >
+                          {entity.placeDetails.coordinateSource.title}
+                        </a>
+                      </p>
+                    )}
                   </div>
                 ) : null}
               </div>
@@ -220,18 +251,28 @@ export default async function EncyclopediaEntityPage({
           {entity.claims.length > 0 ? (
             <section className="space-y-4">
               <h2 className="font-editorial text-3xl font-semibold">
-                Historical Interpretations &amp; Evidence Claims
+                What the evidence supports
               </h2>
               <div className="space-y-4">
                 {entity.claims.map((claim) => (
                   <div key={claim.id} className="archival-surface p-5 space-y-2">
                     <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-wider">
-                      <span className="font-semibold text-[var(--accent-terracotta)]">
-                        {claim.category} · Consensus: {claim.consensusLevel}
+                      <span className="font-semibold capitalize text-[var(--accent-terracotta)]">
+                        {claim.category.replaceAll("_", " ")} ·{" "}
+                        {claim.consensusLevel === "consensus"
+                          ? "Scholarly consensus"
+                          : claim.consensusLevel === "majority"
+                          ? "Majority view"
+                          : claim.consensusLevel === "contested"
+                          ? "Actively debated"
+                          : claim.consensusLevel === "minority"
+                          ? "Minority hypothesis"
+                          : "Traditional account"}
                       </span>
                       <CertaintyBadge certainty={claim.certainty} />
                     </div>
-                    <p className="text-sm leading-relaxed">{claim.claimText}</p>
+                    <p className="text-base leading-relaxed">{claim.claimText}</p>
+                    <SourceCitationList citations={claim.citations} sourcesMap={sourcesMap} />
                     {claim.counterInterpretation ? (
                       <p className="border-l-2 border-[var(--accent-sandstone)] pl-3 text-xs text-[var(--text-ink-muted)]">
                         <strong>Alternative / Counter View:</strong> {claim.counterInterpretation}
@@ -250,7 +291,7 @@ export default async function EncyclopediaEntityPage({
             </h2>
             {entity.uncertaintyNotes.length === 0 ? (
               <p className="text-xs text-[var(--text-ink-muted)]">
-                Core chronology and provenance are firmly attested across contemporary primary records.
+                No uncertainty note has been added to this entry.
               </p>
             ) : (
               <ul className="list-disc pl-5 text-sm space-y-1.5">
@@ -339,12 +380,14 @@ export default async function EncyclopediaEntityPage({
             </div>
           </section>
 
-          <EntityDiscussionPanel
-            targetType="entity"
-            targetSlug={entity.slug}
-            targetTitle={entity.canonicalName}
-            initialThreads={discussionThreads}
-          />
+          {localEditorialEnabled && (
+            <EntityDiscussionPanel
+              targetType="entity"
+              targetSlug={entity.slug}
+              targetTitle={entity.canonicalName}
+              initialThreads={discussionThreads}
+            />
+          )}
         </article>
 
         {/* Right Infobox Sidebar */}
@@ -382,32 +425,25 @@ export default async function EncyclopediaEntityPage({
             </dl>
           </div>
 
-          {/* Linked Open Data / Dublin Core / Actions */}
-          <div className="archival-surface p-6 space-y-3 text-xs">
+          {/* Citation, Permanent Reference & Archival Formats */}
+          <div className="archival-surface p-6 space-y-4 text-xs">
             <h3 className="font-editorial text-xl font-semibold">
-              Linked Data &amp; Interoperability
+              Cite This Record
             </h3>
-            <p className="text-[var(--text-ink-muted)]">
-              CIDOC-CRM / Dublin Core / JSON-LD metadata ready for citation managers and research ingestion.
-            </p>
-            <div className="space-y-1 font-mono text-[11px] bg-[var(--bg-parchment)] p-3 border border-[var(--border-hairline)]">
-              <div>dc:identifier = {dublinCore["dc:identifier"]}</div>
-              <div>dc:type = {dublinCore["dc:type"]}</div>
-              <div>dc:date = {dublinCore["dc:date"]}</div>
-            </div>
+            <RecordCitation title={entity.canonicalName} permanentId={entity.permanentId} />
             <div className="flex flex-wrap gap-2 pt-1">
               <Link
                 href={`/id/${entity.permanentId}`}
                 className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
               >
-                Permanent URI
+                Permanent Link
               </Link>
               {entity.objectDetails ? (
                 <Link
                   href={`/museum/${entity.slug}`}
                   className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
                 >
-                  Open Museum Record
+                  Open in Digital Museum
                 </Link>
               ) : null}
               {entity.documentDetails ? (
@@ -415,16 +451,28 @@ export default async function EncyclopediaEntityPage({
                   href={`/archive/${entity.slug}`}
                   className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
                 >
-                  Open Source Viewer
+                  Open Source Edition
                 </Link>
               ) : null}
-              <Link
-                href="/contribute"
-                className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
-              >
-                Suggest Correction
-              </Link>
+              {localEditorialEnabled && (
+                <Link
+                  href="/contribute"
+                  className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
+                >
+                  Suggest Correction
+                </Link>
+              )}
             </div>
+            <details className="border-t border-[var(--border-hairline)] pt-3 text-[11px] text-[var(--text-ink-muted)]">
+              <summary className="cursor-pointer font-medium hover:text-[var(--text-ink)]">
+                Cataloging &amp; Archival Standards Metadata
+              </summary>
+              <div className="mt-2 space-y-1 font-mono bg-[var(--bg-parchment)] p-3 border border-[var(--border-hairline)]">
+                <div>dc:identifier = {dublinCore["dc:identifier"]}</div>
+                <div>dc:type = {dublinCore["dc:type"]}</div>
+                <div>dc:date = {dublinCore["dc:date"]}</div>
+              </div>
+            </details>
           </div>
         </aside>
       </div>

@@ -1,59 +1,22 @@
-# Setup, Database Migrations, Backup & Deployment Guide
+# Deploy the curated reading collection
 
-## 1. Prerequisites
+Use Node.js 24.14.1 and install locked dependencies with `npm ci`. Set `NEXT_PUBLIC_SITE_URL` to the public HTTPS origin before building so metadata and sitemap links use the correct domain.
 
-- **Node.js** `20+` (verified on `24.14.1`) and **npm** `10+`
-- Optional for production database mode: **PostgreSQL 15+ with PostGIS** or a **Supabase** project
-
----
-
-## 2. Quick Start (Local Development Mode)
-
-ITIHASA works immediately without external credentials using **Local Development Mode**, which reads the verified historical corpus (`src/data/seed/`) and persists bookmarks, annotations, contributions, editorial reviews, and admin edits inside `.local-data/` (excluded from Git).
-
-```bash
-cd z:\itihasa
-cp .env.example .env.local
-npm install
-npm run dev
+```sh
+npm run lint
+npm test
+npm run build
+npm run typecheck
+npm run test:e2e
+npm start
 ```
 
-Visit `http://localhost:3000`.
+The browser suite starts a production server on port 3010 and uses the Playwright Chrome channel. Deploy the tested revision. Roll back by redeploying the previous revision. The public release reads published entries from `src/data/seed/` and needs no writable volume or database credentials. Publish a correction by reviewing a versioned change to the entry and its references, then rebuilding.
 
----
+## Local editorial prototype
 
-## 3. Production Database Setup (Supabase / PostgreSQL + PostGIS)
+For single-user experiments set `NEXT_PUBLIC_ENABLE_LOCAL_EDITORIAL=true` in `.env.local` and run `npm run dev -- --hostname 127.0.0.1`. This enables shared file-backed state in `.local-data/`. Use a disposable checkout for the prototype browser suite, which creates sample submissions, threads and entities. Set `ITIHASA_E2E_LOCAL_EDITORIAL=1` when running that suite. Production builds always serve the read-only collection.
 
-1. Provision a PostgreSQL 15+ / Supabase instance with the `postgis` and `pg_trgm` extensions enabled.
-2. Apply migrations in order:
-   - `supabase/migrations/0001_initial_schema.sql`
-   - `supabase/migrations/0002_rls_and_indexes.sql`
-3. Set environment variables in `.env.local` (or your hosting provider):
-   - `ITIHASA_DATA_MODE=supabase`
-   - `NEXT_PUBLIC_SUPABASE_URL=...`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY=...`
-   - `SUPABASE_SERVICE_ROLE_KEY=...` (server-side only; never expose to client bundles)
-4. Seed initial verified corpus:
-   ```bash
-   npm run seed:export-sql
-   ```
-   (Generates deterministic SQL insert statements or imports via the admin `/admin` ingestion pipeline.)
+## Hosted editorial release
 
----
-
-## 4. Verification Commands
-
-| Command | Purpose |
-|---|---|
-| `npm run typecheck` | Strict TypeScript validation (`tsc --noEmit`) |
-| `npm run lint` | Next.js / ESLint checks |
-| `npm test` | Vitest unit & integration test suite |
-| `npm run build` | Production Next.js build verification |
-| `npm run test:e2e` | Playwright browser end-to-end verification |
-
----
-
-## 5. Backup & Data Portability
-
-- Historical records can be exported at any time in **JSON**, **CSV**, and **GeoJSON** from `/admin` or `/api/export?format=json`.
-- For PostgreSQL deployments, schedule automated `pg_dump --format=custom` snapshots prior to schema migrations and retain immutable `revisions` rows.
+Database schema development lives in `supabase/migrations/`, including `0003_discussions_and_dynamic_crud.sql`. The SQL exporter covers source and entity headers. A hosted editorial release requires authenticated roles and owner-scoped records, complete relational import, a reviewed publication transaction and a fresh-database restore rehearsal.

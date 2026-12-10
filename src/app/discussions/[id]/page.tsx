@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import { notFound } from "next/navigation";
 import { getDiscussionThreadById } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -10,6 +11,7 @@ export default async function DiscussionThreadPage({
 }: {
   params: Promise<{ id: string }>;
 }) {
+  if (!localEditorialEnabled) notFound();
   const { id } = await params;
   const thread = await getDiscussionThreadById(id);
   if (!thread) notFound();

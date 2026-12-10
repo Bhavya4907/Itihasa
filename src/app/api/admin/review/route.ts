@@ -1,8 +1,10 @@
+import { localEditorialEnabled } from "@/config/release";
 import { NextRequest, NextResponse } from "next/server";
 import { reviewContribution } from "@/lib/data/repository";
 import { editorialReviewDecisionSchema } from "@/lib/validation/schemas";
 
 export async function POST(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   try {
     const body = await request.json();
     const parsed = editorialReviewDecisionSchema.safeParse(body);

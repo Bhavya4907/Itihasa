@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import { NextRequest, NextResponse } from "next/server";
 import {
   addDiscussionReply,
@@ -14,6 +15,7 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   const { id } = await context.params;
   const thread = await getDiscussionThreadById(id);
   if (!thread) {
@@ -26,6 +28,7 @@ export async function POST(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   const { id } = await context.params;
   try {
     const body = await request.json();
@@ -69,6 +72,7 @@ export async function PATCH(
   request: NextRequest,
   context: { params: Promise<{ id: string }> }
 ) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   const { id } = await context.params;
   try {
     const body = await request.json();

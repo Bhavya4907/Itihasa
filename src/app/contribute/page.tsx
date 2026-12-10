@@ -1,3 +1,5 @@
+import { localEditorialEnabled } from "@/config/release";
+import { notFound } from "next/navigation";
 import { getAllEntities, getWorkspaceState } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ContributeClient } from "@/components/explorers/ContributeClient";
@@ -5,6 +7,7 @@ import { ContributeClient } from "@/components/explorers/ContributeClient";
 export const dynamic = "force-dynamic";
 
 export default async function ContributePage() {
+  if (!localEditorialEnabled) notFound();
   const entities = await getAllEntities();
   const workspace = await getWorkspaceState();
 

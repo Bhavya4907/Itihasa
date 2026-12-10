@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 export interface NavLinkItem {
   label: string;
   href: string;
@@ -20,7 +21,7 @@ export const siteConfig = {
     "The Digital Encyclopedia of Indian Civilization",
   description:
     "An interconnected, evidence-based digital encyclopedia, historical atlas, museum archive, and research infrastructure documenting the history and cultural heritage of the Indian subcontinent.",
-  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://it1hasa.vercel.app",
   enableAiAssistant:
     process.env.NEXT_PUBLIC_ENABLE_AI_ASSISTANT === "true",
   primaryNav: [
@@ -44,8 +45,12 @@ export const siteConfig = {
     { label: "Debates", href: "/debates" },
     { label: "Education", href: "/education" },
     { label: "Collections", href: "/collections" },
-    { label: "Discussions", href: "/discussions" },
-    { label: "Contribute", href: "/contribute" },
+    ...(localEditorialEnabled
+      ? [
+          { label: "Discussions", href: "/discussions" },
+          { label: "Contribute", href: "/contribute" },
+        ]
+      : []),
     { label: "About", href: "/about" },
   ] satisfies NavLinkItem[],
   supportedLocales: [

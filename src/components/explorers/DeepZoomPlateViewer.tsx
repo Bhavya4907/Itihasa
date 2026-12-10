@@ -67,8 +67,8 @@ export function DeepZoomPlateViewer({
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
             {isDiagrammaticPlate
-              ? "Archival Schematic & Epigraphic Study Plate (OpenSeadragon)"
-              : "High-Resolution Museum Plate (IIIF / OpenSeadragon)"}
+              ? "Interpretive drawing · study plate"
+              : "Museum plate"}
           </p>
           <h3 className="font-editorial text-xl font-semibold">{title}</h3>
         </div>

@@ -153,3 +153,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+.museum-intro { background: var(--bg-ivory); border: 1px solid var(--border-hairline); }
+.museum-hero-object { background: #292722; color: #fff5df; padding-top: 1.5rem; }
+.prose-measure > section > p { max-width: 68ch; line-height: 1.8; }
+:focus-visible { outline: 3px solid var(--accent-terracotta); outline-offset: 3px; }

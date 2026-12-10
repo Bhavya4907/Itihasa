@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import { NextRequest, NextResponse } from "next/server";
 import { createEntityByAdmin } from "@/lib/data/repository";
 
@@ -9,6 +10,7 @@ interface WikidataSearchItem {
 }
 
 export async function GET(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   const q = request.nextUrl.searchParams.get("q")?.trim() ?? "";
   if (q.length < 2) {
     return NextResponse.json(
@@ -59,6 +61,7 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  if (!localEditorialEnabled) return new Response(null, { status: 404 });
   try {
     const body = (await request.json()) as {
       title?: string;

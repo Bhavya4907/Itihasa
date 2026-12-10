@@ -1,0 +1,23 @@
+{
+  "artworkID": 152233,
+  "accession": "1985.119",
+  "title": "Katar dagger",
+  "date": "1700s",
+  "begin": 1700,
+  "end": 1799,
+  "culture": "India, Mughal",
+  "artworkType": "Arms and Armor",
+  "material": "Iron handle with gold inlay; steel blade; wooden sheath with velvet cover, brass boss, iron tip with gold inlay",
+  "dimensions": "Overall: 45.6 x 8.2 cm (17 15/16 x 3 1/4 in.)",
+  "credit": "Gift of Morris and Eleanor Everett",
+  "provenance": "?–1985: (Spink & Son, Ltd., London, UK, sold to the Cleveland Museum of Art) -> 1985–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1985.119",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/152233",
+  "sourceUpdated": "2026-05-29 07:51:59.748000",
+  "image": "https://openaccess-cdn.clevelandart.org/1985.119/1985.119_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 577,
+  "height": 900
+}

@@ -1,3 +1,4 @@
+import { localEditorialEnabled } from "@/config/release";
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
 
@@ -22,11 +23,9 @@ export function SiteFooter({ dataMode = "local" }: { dataMode?: string }) {
                 aria-hidden="true"
               />
               <span>
-                Storage Mode:{" "}
+
                 <strong className="font-medium text-[var(--text-ink)]">
-                  {dataMode === "supabase"
-                    ? "Connected PostgreSQL / PostGIS"
-                    : "Local Verified Corpus + Persistent Dev Store"}
+                  {dataMode === "curated" ? "Curated public collection" : "Local Verified Corpus + Persistent Dev Store"}
                 </strong>
               </span>
             </div>
@@ -60,11 +59,13 @@ export function SiteFooter({ dataMode = "local" }: { dataMode?: string }) {
 
           <div className="md:col-span-3">
             <h2 className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
-              Standards &amp; Governance
+              About this project
             </h2>
             <ul className="space-y-2 text-sm">
-              <li><Link href="/contribute" className="hover:text-[var(--accent-terracotta)]">Contribute &amp; Citations</Link></li>
-              <li><Link href="/admin" className="hover:text-[var(--accent-terracotta)]">Editorial &amp; Ingestion Desk</Link></li>
+              <li>{localEditorialEnabled && (<Link href="/contribute" className="hover:text-[var(--accent-terracotta)]">Contribute &amp; Citations</Link>)}</li>
+              <li>{localEditorialEnabled && (<Link href="/admin" className="hover:text-[var(--accent-terracotta)]">Editorial &amp; Ingestion Desk</Link>)}</li>
+              <li><Link href="/changelog" className="hover:underline">Project changelog</Link></li>
+              <li><Link href="/roadmap" className="hover:underline">Development roadmap</Link></li>
               <li><Link href="/about" className="hover:text-[var(--accent-terracotta)]">Editorial Policy &amp; Credits</Link></li>
               <li><Link href="/api/export?format=json" className="hover:text-[var(--accent-terracotta)]">Open Dataset Export (JSON)</Link></li>
               <li><Link href="/sitemap.xml" className="hover:text-[var(--accent-terracotta)]">XML Sitemap</Link></li>
@@ -74,7 +75,7 @@ export function SiteFooter({ dataMode = "local" }: { dataMode?: string }) {
 
         <div className="mt-10 flex flex-col justify-between gap-4 border-t border-[var(--border-hairline)] pt-6 text-xs text-[var(--text-ink-muted)] sm:flex-row">
           <p>
-            Historical metadata structured for CIDOC-CRM, Dublin Core, IIIF v3, TEI-XML &amp; GeoJSON interoperability.
+            Each historical record has a permanent link for citation.
           </p>
           <p>
             Boundaries across pre-modern maps distinguish established, approximate, reconstructed, and disputed zones.

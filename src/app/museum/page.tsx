@@ -1,9 +1,22 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllEntities } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CertaintyBadge } from "@/components/ui/CertaintyBadge";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+  title: "Digital Museum",
+  description:
+    "High-resolution open-access museum objects—sculptures, coins, manuscripts, paintings, arms, and textiles—linked with accession numbers and provenance.",
+  alternates: { canonical: "/museum" },
+  openGraph: {
+    title: "Digital Museum | ITIHASA",
+    description:
+      "Inspect South Asian sculptures, coins, manuscripts, and paintings with documented institutional provenance.",
+  },
+};
 
 const MUSEUM_CATEGORIES = [
   "coin",
@@ -43,13 +56,13 @@ export default async function MuseumPage({
       <div>
         <Breadcrumbs items={[{ label: "Digital Museum" }]} />
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
-          Material Culture &amp; IIIF Collection
+          Objects and their histories
         </p>
         <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
           Digital Museum of the Subcontinent
         </h1>
         <p className="mt-3 max-w-3xl text-base text-[var(--text-ink-muted)]">
-          Explore artifacts with full accession metadata, provenance notes, rights attribution, zoomable OpenSeadragon inspection plates, IIIF Presentation v3 manifests, and 3D-ready architecture.
+          Look closely at sculpture, paintings and objects from across the subcontinent. Follow each catalogue reference to its collection.
         </p>
       </div>
 
@@ -91,11 +104,7 @@ export default async function MuseumPage({
           <p className="mx-auto max-w-xl text-sm text-[var(--text-ink-muted)]">
             No objects in the{" "}
             <strong className="capitalize">{activeCategory.replaceAll("_", " ")}</strong>{" "}
-            catalog have been verified and imported yet. ITIHASA never populates collections with fabricated records; curators can ingest verified JSON/CSV holdings via{" "}
-            <Link href="/admin" className="text-[var(--accent-terracotta)] underline">
-              the Editorial Dashboard
-            </Link>
-            .
+            catalog have been verified and imported yet.
           </p>
         </div>
       ) : (

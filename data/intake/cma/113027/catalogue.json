@@ -1,0 +1,23 @@
+{
+  "artworkID": 113027,
+  "accession": "1932.119",
+  "title": "Kalpa-sutra manuscript with 24 illuminations",
+  "date": "c. 1475–1500",
+  "begin": 1470,
+  "end": 1505,
+  "culture": "Western India, Gujarat",
+  "artworkType": "Painting",
+  "material": "Gum tempera, ink, and gold on paper",
+  "dimensions": "Overall: 12.5 x 25.7 cm (4 15/16 x 10 1/8 in.)",
+  "credit": "Edward L. Whittemore Fund",
+  "provenance": "?–1932: (Heeramaneck Galleries, New York, NY, sold to the Cleveland Museum of Art) -> 1932–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1932.119",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/113027",
+  "sourceUpdated": "2026-05-29 05:57:02.813000",
+  "image": "https://openaccess-cdn.clevelandart.org/1932.119/1932.119_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 900,
+  "height": 410
+}

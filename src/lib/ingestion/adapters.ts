@@ -131,12 +131,12 @@ export function parseCsvIngestion(rawText: string): IngestionResult {
       endYear: parseOptionalInt(row.end_year || row.endyear),
       displayDate: row.display_date || row.displaydate || "Date uncertain",
       certainty: (row.certainty as IngestedEntityDraft["certainty"]) || "approximate",
-      regions: (row.regions || "gangetic_plain")
+      regions: (row.regions || "")
         .split(";")
         .map((r) => r.trim())
         .filter(Boolean),
       sourceCitation: row.source_citation || row.source || "",
-      license: row.license || "CC BY-SA 4.0",
+      license: row.license || "Rights unspecified",
     };
 
     const res = entityIngestRecordSchema.safeParse(candidate);
@@ -223,9 +223,9 @@ export function parseGeoJsonIngestion(rawText: string): IngestionResult {
       endYear,
       displayDate: String(props.displayDate ?? "Historical span"),
       certainty: certainty as IngestedEntityDraft["certainty"],
-      regions: Array.isArray(props.regions) ? (props.regions as string[]) : ["gangetic_plain"],
-      sourceCitation: String(props.sourceCitation ?? "Imported GeoJSON gazetteer record"),
-      license: String(props.license ?? "CC BY-SA 4.0"),
+      regions: Array.isArray(props.regions) ? (props.regions as string[]) : [],
+      sourceCitation: String(props.sourceCitation ?? ""),
+      license: String(props.license ?? "Rights unspecified"),
     });
 
     if (draft.success) {
@@ -291,7 +291,7 @@ export function parseTeiXmlIngestion(rawText: string): IngestionResult {
     endYear: null,
     displayDate: "See TEI header provenance",
     certainty: "approximate",
-    regions: ["gangetic_plain"],
+    regions: [],
     sourceCitation: `${repository} (${identifier})`,
     license,
   });

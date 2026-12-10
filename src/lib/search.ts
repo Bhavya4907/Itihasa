@@ -222,3 +222,27 @@ export function groupSearchHits(hits: SearchResultHit[]): Record<string, SearchR
     return acc;
   }, {});
 }
+
+export function summarizeSearch(hits: SearchResultHit[], q: string) {
+  const grouped = groupSearchHits(hits);
+
+  return {
+    query: q,
+    total: hits.length,
+    hits: hits.map((h) => ({
+      slug: h.entity.slug,
+      permanentId: h.entity.permanentId,
+      canonicalName: h.entity.canonicalName,
+      nativeName: h.entity.nativeName,
+      entityType: h.entity.entityType,
+      displayDate: h.entity.date.displayLabel,
+      certainty: h.entity.date.certainty,
+      summary: h.entity.summary,
+      score: h.score,
+      matchedFields: h.matchedFields,
+    })),
+    groupedCounts: Object.fromEntries(
+      Object.entries(grouped).map(([k, list]) => [k, list.length])
+    ),
+  };
+}
