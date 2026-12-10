@@ -1,0 +1,23 @@
+{
+  "artworkID": 147010,
+  "accession": "1972.43",
+  "title": "Standing Buddha",
+  "date": "150–200 CE",
+  "begin": 150,
+  "end": 200,
+  "culture": "Pakistan, Gandhara, Kushan period",
+  "artworkType": "Sculpture",
+  "material": "schist",
+  "dimensions": "Overall: 119.7 cm (47 1/8 in.); Head: 1.5 x 3.2 cm (9/16 x 1 1/4 in.)",
+  "credit": "Gift of Morris and Eleanor Everett in memory of Flora Morris Everett",
+  "provenance": "?–1972: (B. J. Lester-Smith, Vienna, Austria, sold to the Cleveland Museum of Art) -> 1972–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1972.43",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/147010",
+  "sourceUpdated": "2026-05-29 07:32:22.367000",
+  "image": "https://openaccess-cdn.clevelandart.org/1972.43/1972.43_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 534,
+  "height": 893
+}

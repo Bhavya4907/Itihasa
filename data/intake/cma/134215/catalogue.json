@@ -1,0 +1,23 @@
+{
+  "artworkID": 134215,
+  "accession": "1956.7",
+  "title": "Kali",
+  "date": "900s–1000s",
+  "begin": 900,
+  "end": 1099,
+  "culture": "South India, Tamil Nadu, Chola period (900-13th century)",
+  "artworkType": "Sculpture",
+  "material": "bronze",
+  "dimensions": "Overall: 46.7 x 20.4 x 15.4 cm (18 3/8 x 8 1/16 x 6 1/16 in.); Base: 11.4 x 15.2 cm (4 1/2 x 6 in.)",
+  "credit": "The Norweb Collection",
+  "provenance": "?-1956: Mrs. R. Henry [Emery May Holden] Norweb [1895-1984], Cleveland, OH, given to the Cleveland Museum of Art -> 1956-: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1956.7",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/134215",
+  "sourceUpdated": "2026-05-29 06:52:19.434000",
+  "image": "https://openaccess-cdn.clevelandart.org/1956.7/1956.7_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 617,
+  "height": 893
+}

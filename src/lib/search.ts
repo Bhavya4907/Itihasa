@@ -11,6 +11,8 @@ export interface SearchQueryOptions {
   language?: string;
   objectType?: string;
   certainty?: string;
+  hasMedia?: boolean;
+  verificationTier?: "all" | "reviewed" | "source_checked";
 }
 
 export interface SearchResultHit {
@@ -91,6 +93,15 @@ export function searchEntities(
       continue;
     }
     if (options.certainty && options.certainty !== "all" && entity.date.certainty !== options.certainty) {
+      continue;
+    }
+    if (options.hasMedia && entity.media.length === 0) {
+      continue;
+    }
+    if (options.verificationTier === "source_checked" && !entity.sourceCheck) {
+      continue;
+    }
+    if (options.verificationTier === "reviewed" && !entity.independentReview) {
       continue;
     }
     if (
@@ -223,13 +234,14 @@ export function groupSearchHits(hits: SearchResultHit[]): Record<string, SearchR
   }, {});
 }
 
-export function summarizeSearch(hits: SearchResultHit[], q: string) {
+export function summarizeSearch(hits: SearchResultHit[], q: string, limit?: number) {
   const grouped = groupSearchHits(hits);
+  const subset = typeof limit === "number" && limit > 0 ? hits.slice(0, limit) : hits;
 
   return {
     query: q,
     total: hits.length,
-    hits: hits.map((h) => ({
+    hits: subset.map((h) => ({
       slug: h.entity.slug,
       permanentId: h.entity.permanentId,
       canonicalName: h.entity.canonicalName,
@@ -240,6 +252,10 @@ export function summarizeSearch(hits: SearchResultHit[], q: string) {
       summary: h.entity.summary,
       score: h.score,
       matchedFields: h.matchedFields,
+      hasMedia: h.entity.media.length > 0,
+      thumbUrl: h.entity.media[0]?.assetUrl,
+      sourceChecked: Boolean(h.entity.sourceCheck),
+      independentlyReviewed: Boolean(h.entity.independentReview),
     })),
     groupedCounts: Object.fromEntries(
       Object.entries(grouped).map(([k, list]) => [k, list.length])

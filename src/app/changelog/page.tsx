@@ -34,6 +34,40 @@ export default function ChangelogPage() {
         <article className="archival-surface p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3 text-xs uppercase tracking-widest text-[var(--text-ink-muted)]">
             <span className="font-semibold text-[var(--accent-forest)]">
+              Edition 0.4 · Historical Depth &amp; Discovery
+            </span>
+            <span>December 2026</span>
+          </div>
+          <h2 className="font-editorial text-3xl font-semibold">
+            335-Record Subcontinental Corpus, Open Documentary Media &amp; PostGIS Readiness
+          </h2>
+          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-ink)]">
+            <li>
+              Expanded the verified historical corpus from 79 to <strong>335 published records</strong> across <strong>268 cited sources</strong>, eliminating all 10 empty entity types by adding foundational traditions, languages, philosophies, medical manuscripts (<em>Sushruta Samhita</em>), mathematical milestones, guilds, and regional sites.
+            </li>
+            <li>
+              Built repeatable open-access pipelines for <strong>Cleveland Museum of Art CC0</strong>, <strong>Wikimedia Commons</strong>, and <strong>Pleiades Historical Gazetteer</strong>, bringing verified visual records to <strong>275 entities</strong> (269 with open-license documentary photographs and complete item-level attribution).
+            </li>
+            <li>
+              Closed critical regional and chronological gaps including Attirampakkam Lower Paleolithic terraces, Inamgaon Chalcolithic village, Rakhigarhi, Arikamedu (Podouke), Sanchi, Sarnath, Bodh Gaya, Kanchipuram, Khajuraho, Kamakhya, Tabo Monastery, Martand Sun Temple, Konark, Elephanta, Shravanabelagola, Anuradhapura, Polonnaruwa, and the 1194 CE Maldivian <em>Isdhoo Loamaafaanu</em> charter.
+            </li>
+            <li>
+              Expanded cited Knowledge Graph links to <strong>204 verified connections</strong> and added a unified <strong>Connected Museum Objects, Sites &amp; Records</strong> explorer across encyclopedia, museum, and archive detail pages.
+            </li>
+            <li>
+              Simplified scholarly jargon across public interfaces, added live header search suggestions, verification-tier and photo filters, &ldquo;Surprise Historical Record&rdquo; discovery, full PostgreSQL + PostGIS RLS migrations (<code>0004_public_read_and_postgis_rpcs.sql</code>), geodesic/PostGIS proximity API (<code>/api/atlas/nearby</code>), transactional SQL exporter, and comprehensive corpus integrity audits.
+            </li>
+          </ul>
+          <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-terracotta)]">
+            <Link href="/search?hasMedia=true" className="hover:underline">Search Illustrated Records →</Link>
+            <Link href="/research" className="hover:underline">Inspect 204 Graph Connections →</Link>
+            <Link href="/archive/isdhoo-loamaafaanu" className="hover:underline">Read Isdhoo Loamaafaanu →</Link>
+          </div>
+        </article>
+
+        <article className="archival-surface p-6 sm:p-8 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3 text-xs uppercase tracking-widest text-[var(--text-ink-muted)]">
+            <span className="font-semibold text-[var(--accent-forest)]">
               Edition 0.3 · Subcontinental Expansion &amp; Institutional Open Access
             </span>
             <span>December 2026</span>

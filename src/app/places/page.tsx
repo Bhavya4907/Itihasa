@@ -10,9 +10,9 @@ export default async function PlacesPage() {
 
   return (
     <FilteredDirectoryPage
-      eyebrow="Historical Gazetteer"
+      eyebrow="Places &amp; Sites Directory"
       title="Historical Places, Cities & Archaeological Sites"
-      description="Geographic records linking ancient endonyms, colonial variants, modern administrative regions, coordinates, architectural notes, and conservation status."
+      description="Directory of cities, forts, temples, monasteries, and excavations linking ancient and modern names, coordinates, architectural notes, and preservation status."
       breadcrumbLabel="Places"
       entities={filtered}
       extraSection={

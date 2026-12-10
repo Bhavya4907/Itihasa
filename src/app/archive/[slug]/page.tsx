@@ -3,10 +3,18 @@ import { localEditorialEnabled } from "@/config/release";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDiscussionThreads, getEntityBySlug, getSourcesMap } from "@/lib/data/repository";
+import {
+  getAllEntities,
+  getDiscussionThreads,
+  getEntityBySlug,
+  getSourcesMap,
+  getStaticCatalogData,
+} from "@/lib/data/repository";
+import { getRelatedEntities } from "@/lib/relations";
 import { BookmarkButton } from "@/components/ui/BookmarkButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CertaintyBadge, VerificationBadge } from "@/components/ui/CertaintyBadge";
+import { RelatedRecordsSection } from "@/components/ui/RelatedRecordsSection";
 import { SourceCitationList } from "@/components/ui/SourceCitationList";
 import { DeepZoomPlateViewer } from "@/components/explorers/DeepZoomPlateViewer";
 import { EntityDiscussionPanel } from "@/components/discussions/EntityDiscussionPanel";
@@ -29,6 +37,7 @@ export async function generateMetadata({
       type: "article",
       title: doc.canonicalName,
       description: doc.summary,
+      images: doc.media.filter((m) => !m.isDiagrammaticPlate).map((m) => ({ url: m.assetUrl, alt: m.altText })),
     },
   };
 }
@@ -42,10 +51,14 @@ export default async function ArchiveDocumentDetailPage({
   const doc = await getEntityBySlug(slug);
   if (!doc || !doc.documentDetails) notFound();
 
-  const sourcesMap = await getSourcesMap();
-  const discussionThreads = localEditorialEnabled ? await getDiscussionThreads({ targetSlug: doc.slug }) : [];
+  const [allEntities, sourcesMap, discussionThreads] = await Promise.all([
+    getAllEntities(),
+    getSourcesMap(),
+    localEditorialEnabled ? getDiscussionThreads({ targetSlug: doc.slug }) : Promise.resolve([]),
+  ]);
+  const catalog = getStaticCatalogData();
+  const relatedRecommendations = getRelatedEntities(doc, allEntities, catalog.relationships, 6);
   const details = doc.documentDetails;
-  const plate = doc.media[0];
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8 space-y-10">
@@ -105,16 +118,21 @@ export default async function ArchiveDocumentDetailPage({
         </nav>
       )}
 
-      {/* Facsimile Plate if available */}
-      {plate ? (
-        <DeepZoomPlateViewer
-          imageUrl={plate.assetUrl}
-          title={plate.title}
-          attribution={plate.attributionText}
-          license={plate.license}
-          iiifManifestUrl={`/api/iiif/${doc.slug}/manifest.json`}
-          isDiagrammaticPlate={plate.isDiagrammaticPlate}
-        />
+      {/* Facsimile Plate(s) & Study Plates if available */}
+      {doc.media.length > 0 ? (
+        <div className={doc.media.length > 1 ? "grid gap-6 lg:grid-cols-2" : ""}>
+          {doc.media.map((plate) => (
+            <DeepZoomPlateViewer
+              key={plate.id}
+              imageUrl={plate.assetUrl}
+              title={plate.title}
+              attribution={plate.attributionText}
+              license={plate.license}
+              iiifManifestUrl={`/api/iiif/${doc.slug}/manifest.json`}
+              isDiagrammaticPlate={plate.isDiagrammaticPlate}
+            />
+          ))}
+        </div>
       ) : null}
 
       {/* Parallel Text Viewer: Original Script | Transliteration | Translation */}
@@ -175,6 +193,12 @@ export default async function ArchiveDocumentDetailPage({
           <SourceCitationList citations={doc.citations} sourcesMap={sourcesMap} />
         </section>
       </div>
+
+      <RelatedRecordsSection
+        recommendations={relatedRecommendations}
+        currentSlug={doc.slug}
+        heading="Connected Rulers, Sites & Historical Records"
+      />
 
       {localEditorialEnabled && (
         <EntityDiscussionPanel

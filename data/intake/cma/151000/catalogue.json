@@ -1,0 +1,23 @@
+{
+  "artworkID": 151000,
+  "accession": "1982.49",
+  "title": "Goddess Uma",
+  "date": "1000s",
+  "begin": 1000,
+  "end": 1099,
+  "culture": "Nepal",
+  "artworkType": "Sculpture",
+  "material": "gilt bronze and semiprecious stones",
+  "dimensions": "Overall: 35.6 x 27.9 x 25.4 cm (14 x 11 x 10 in.)",
+  "credit": "Leonard C. Hanna Jr. Fund",
+  "provenance": "by 1977: Pan Asian Collection -> ?–1982: (Robert H. Ellsworth [1929–2014], New York, NY, sold to the Cleveland Museum of Art) -> 1982–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1982.49",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/151000",
+  "sourceUpdated": "2026-12-10 16:18:52.696000",
+  "image": "https://openaccess-cdn.clevelandart.org/1982.49/1982.49_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 723,
+  "height": 900
+}

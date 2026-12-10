@@ -28,13 +28,13 @@ export default async function ResearchPage({
       <div>
         <Breadcrumbs items={[{ label: "Research Infrastructure" }]} />
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
-          Knowledge Graph · Bibliography · Epistemic Standards
+          Connected Records · Verified Bibliography · Research Standards
         </p>
         <h1 className="mt-2 font-editorial text-4xl font-semibold sm:text-5xl">
-          Historical Research Infrastructure
+          Historical Research &amp; Sources
         </h1>
         <p className="mt-3 max-w-3xl text-base text-[var(--text-ink-muted)]">
-          Inspect cited relationships across rulers, places, inscriptions, and objects, consult verified primary and academic publications, export archival records, and review epistemic standards for future research tools.
+          Explore cited connections across rulers, places, inscriptions, and museum objects, consult primary and scholarly books, export open datasets, and review how we handle historical certainty.
         </p>
       </div>
 
@@ -65,7 +65,7 @@ export default async function ResearchPage({
         </div>
 
         <p className="text-sm leading-relaxed text-[var(--text-ink-muted)]">
-          Per ITIHASA&apos;s historical integrity specification, conversational synthesis remains disabled until connected to a deterministic, citation-verified retrieval index over primary sources. The assistant will never fabricate citations, coordinates, dates, or interpretations.
+          Following ITIHASA&apos;s research safeguards, the automated research assistant stays offline until connected directly to verified primary sources with page-level citations so it never invents references, coordinates, or historical claims.
         </p>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-xs">

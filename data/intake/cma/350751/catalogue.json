@@ -1,0 +1,23 @@
+{
+  "artworkID": 350751,
+  "accession": "2021.11",
+  "title": "Portrait of Maharaja Rai Singh of Bikaner (reigned 1574–1612)",
+  "date": "c. 1610",
+  "begin": 1605,
+  "end": 1615,
+  "culture": "Northwestern India, Rajasthan, Rajput Kingdom of Bikaner",
+  "artworkType": "Painting",
+  "material": "Gum tempera and gold on paper",
+  "dimensions": "25.4 x 38.1 cm (10 x 15 in.)",
+  "credit": "Alma Kroeger Fund",
+  "provenance": "The royal family of Bikaner, by inheritance to the Princess of Bikaner -> ?-mid-1960s: The Princess of Bikaner, sold in London to Jonathan Robert Alderman -> mid-1960s-2021: Jonathan Robert Alderman, London, UK, sold to the Cleveland Museum of Art -> 2021-: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/2021.11",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/350751",
+  "sourceUpdated": "2026-05-29 08:56:51.901000",
+  "image": "https://openaccess-cdn.clevelandart.org/2021.11/2021.11_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 673,
+  "height": 900
+}

@@ -1,0 +1,29 @@
+{
+  "id": "154636892",
+  "uri": "https://pleiades.stoa.org/places/154636892",
+  "title": "Nālandā Mahavihara",
+  "description": "Buddhist monastery and educational center founded during the Gupta Empire (5th century CE). The site was destroyed around 1200 CE. It was located in ancient and medieval Magadha (modern-day Bihar), eastern India.",
+  "placeTypes": [
+    "monastery"
+  ],
+  "reprPoint": {
+    "longitude": 85.4434796266283,
+    "latitude": 25.136397002348684
+  },
+  "names": [
+    {
+      "name": "Nalanda mahavihara",
+      "language": "en",
+      "start": 2000,
+      "end": 2099
+    }
+  ],
+  "bbox": [
+    85.4410697,
+    25.1331437,
+    85.446331,
+    25.1397897
+  ],
+  "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+  "fetchedAt": "2026-12-10"
+}

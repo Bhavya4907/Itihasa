@@ -1,0 +1,23 @@
+{
+  "artworkID": 155774,
+  "accession": "1991.1081",
+  "title": "Thangka with Amitayus",
+  "date": "1600s",
+  "begin": 1600,
+  "end": 1699,
+  "culture": "Nepal",
+  "artworkType": "Painting",
+  "material": "painting on fabric",
+  "dimensions": "Image: 68.6 x 67.6 cm (27 x 26 5/8 in.); Framed: 99.1 x 87.6 cm (39 x 34 1/2 in.)",
+  "credit": "Gift of Walter H. Drew",
+  "provenance": "?–1991: Mrs. Frances Latzko Drew [1921–1990], Oregon, given to the Cleveland Museum of Art -> 1991–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1991.1081",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/155774",
+  "sourceUpdated": "2026-11-19 15:16:41.499000",
+  "image": "https://openaccess-cdn.clevelandart.org/1991.1081/1991.1081_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 881,
+  "height": 900
+}

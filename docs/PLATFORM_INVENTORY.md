@@ -14,6 +14,7 @@ Generated from the application source with `npm run audit:platform`. Each contro
 | `/api/admin/review` | [route.ts](../src/app/api/admin/review/route.ts) | POST |
 | `/api/archive/[slug]/tei` | [route.ts](../src/app/api/archive/[slug]/tei/route.ts) | GET |
 | `/api/atlas/geojson` | [route.ts](../src/app/api/atlas/geojson/route.ts) | GET |
+| `/api/atlas/nearby` | [route.ts](../src/app/api/atlas/nearby/route.ts) | GET |
 | `/api/contributions` | [route.ts](../src/app/api/contributions/route.ts) | GET, POST |
 | `/api/discussions` | [route.ts](../src/app/api/discussions/route.ts) | GET, POST |
 | `/api/discussions/[id]` | [route.ts](../src/app/api/discussions/[id]/route.ts) | GET, POST, PATCH |
@@ -89,21 +90,24 @@ Generated from the application source with `npm run audit:platform`. Each contro
 - src/app/archive/page.tsx:120 · Link · {`/archive/${doc.slug}`}
 - src/app/archive/page.tsx:132 · Link · Open Multi-Script Reader → / {`/archive/${doc.slug}`}
 - src/app/archive/page.tsx:138 · a · TEI-XML P5 / {`/api/archive/${doc.slug}/tei`}
-- src/app/archive/[slug]/page.tsx:82 · a · Download TEI-XML / {`/api/archive/${doc.slug}/tei`}
-- src/app/archive/[slug]/page.tsx:100 · a · Read the translated passage / "#translation"
-- src/app/archive/[slug]/page.tsx:101 · a · Compare the editorial interpretation / "#commentary"
-- src/app/archive/[slug]/page.tsx:102 · Link · Explore the atlas in 256 BCE / "/atlas?year=-256"
-- src/app/archive/[slug]/page.tsx:103 · Link · Compare the chronology / "/timeline"
-- src/app/archive/[slug]/page.tsx:104 · a · Cite the evidence / "#references"
-- src/app/archive/[slug]/page.tsx:161 · Link · View Related Entities &amp; Revision History → / {`/encyclopedia/${doc.slug}`}
+- src/app/archive/[slug]/page.tsx:95 · a · Download TEI-XML / {`/api/archive/${doc.slug}/tei`}
+- src/app/archive/[slug]/page.tsx:113 · a · Read the translated passage / "#translation"
+- src/app/archive/[slug]/page.tsx:114 · a · Compare the editorial interpretation / "#commentary"
+- src/app/archive/[slug]/page.tsx:115 · Link · Explore the atlas in 256 BCE / "/atlas?year=-256"
+- src/app/archive/[slug]/page.tsx:116 · Link · Compare the chronology / "/timeline"
+- src/app/archive/[slug]/page.tsx:117 · a · Cite the evidence / "#references"
+- src/app/archive/[slug]/page.tsx:179 · Link · View Related Entities &amp; Revision History → / {`/encyclopedia/${doc.slug}`}
 - src/app/atlas/page.tsx:49 · summary · How to read the map and its sources
-- src/app/changelog/page.tsx:59 · Link · Browse Digital Museum → / "/museum"
-- src/app/changelog/page.tsx:60 · Link · Inspect Source-Checked Entries → / "/encyclopedia?tier=source_checked"
-- src/app/changelog/page.tsx:61 · Link · Locate Pataliputra on Atlas → / "/atlas?place=pataliputra&year=-256"
-- src/app/changelog/page.tsx:79 · Link · Inspect Shiva as Lord of Dance → / "/museum/met-nataraja"
-- src/app/changelog/page.tsx:80 · Link · Read Rock Edict XIII → / "/archive/ashoka-major-rock-edict-xiii"
-- src/app/changelog/page.tsx:86 · Link · Read the Development Roadmap → / "/roadmap"
-- src/app/changelog/page.tsx:89 · Link · Editorial Policy &amp; Verification Tiers / "/about"
+- src/app/changelog/page.tsx:62 · Link · Search Illustrated Records → / "/search?hasMedia=true"
+- src/app/changelog/page.tsx:63 · Link · Inspect 204 Graph Connections → / "/research"
+- src/app/changelog/page.tsx:64 · Link · Read Isdhoo Loamaafaanu → / "/archive/isdhoo-loamaafaanu"
+- src/app/changelog/page.tsx:93 · Link · Browse Digital Museum → / "/museum"
+- src/app/changelog/page.tsx:94 · Link · Inspect Source-Checked Entries → / "/encyclopedia?tier=source_checked"
+- src/app/changelog/page.tsx:95 · Link · Locate Pataliputra on Atlas → / "/atlas?place=pataliputra&year=-256"
+- src/app/changelog/page.tsx:113 · Link · Inspect Shiva as Lord of Dance → / "/museum/met-nataraja"
+- src/app/changelog/page.tsx:114 · Link · Read Rock Edict XIII → / "/archive/ashoka-major-rock-edict-xiii"
+- src/app/changelog/page.tsx:120 · Link · Read the Development Roadmap → / "/roadmap"
+- src/app/changelog/page.tsx:123 · Link · Editorial Policy &amp; Verification Tiers / "/about"
 - src/app/collections/page.tsx:36 · Link · {`/collections/${col.slug}`}
 - src/app/collections/page.tsx:46 · Link · Open Collection → / {`/collections/${col.slug}`}
 - src/app/culture/page.tsx:27 · Link · {`/culture/${topic.slug}`}
@@ -116,18 +120,16 @@ Generated from the application source with `npm run audit:platform`. Each contro
 - src/app/encyclopedia/page.tsx:87 · Link · Editorial Synthesis ( ) / "/encyclopedia?tier=synthesis"
 - src/app/encyclopedia/page.tsx:97 · Link · Independently Reviewed ( ) / "/encyclopedia?tier=reviewed"
 - src/app/encyclopedia/page.tsx:111 · Link · ( ) / {`/search?type=${t}`}
-- src/app/encyclopedia/[slug]/page.tsx:85 · Link · Permanent ID: / {`/id/${entity.permanentId}`}
-- src/app/encyclopedia/[slug]/page.tsx:102 · a · Reviewed by · / {entity.independentReview.reportUrl}
-- src/app/encyclopedia/[slug]/page.tsx:212 · Link · {`/search?region=${r}`}
-- src/app/encyclopedia/[slug]/page.tsx:227 · Link · Locate on Interactive Atlas → / {`/atlas?year=${entity.date.startYear ?? -256}&place=${entity.slug}`}
-- src/app/encyclopedia/[slug]/page.tsx:236 · a · {entity.placeDetails.coordinateSource.url}
-- src/app/encyclopedia/[slug]/page.tsx:312 · Link · Open Interactive Graph → / {`/research?focus=${entity.slug}`}
-- src/app/encyclopedia/[slug]/page.tsx:326 · Link · {`/encyclopedia/${other.slug}`}
-- src/app/encyclopedia/[slug]/page.tsx:435 · Link · Permanent Link / {`/id/${entity.permanentId}`}
-- src/app/encyclopedia/[slug]/page.tsx:442 · Link · Open in Digital Museum / {`/museum/${entity.slug}`}
-- src/app/encyclopedia/[slug]/page.tsx:450 · Link · Open Source Edition / {`/archive/${entity.slug}`}
-- src/app/encyclopedia/[slug]/page.tsx:458 · Link · Suggest Correction / "/contribute"
-- src/app/encyclopedia/[slug]/page.tsx:467 · summary · Cataloging &amp; Archival Standards Metadata
+- src/app/encyclopedia/[slug]/page.tsx:89 · Link · Permanent ID: / {`/id/${entity.permanentId}`}
+- src/app/encyclopedia/[slug]/page.tsx:106 · a · Reviewed by · / {entity.independentReview.reportUrl}
+- src/app/encyclopedia/[slug]/page.tsx:216 · Link · {`/search?region=${r}`}
+- src/app/encyclopedia/[slug]/page.tsx:231 · Link · Locate on Interactive Atlas → / {`/atlas?year=${entity.date.startYear ?? -256}&place=${entity.slug}`}
+- src/app/encyclopedia/[slug]/page.tsx:240 · a · {entity.placeDetails.coordinateSource.url}
+- src/app/encyclopedia/[slug]/page.tsx:403 · Link · Permanent Link / {`/id/${entity.permanentId}`}
+- src/app/encyclopedia/[slug]/page.tsx:410 · Link · Open in Digital Museum / {`/museum/${entity.slug}`}
+- src/app/encyclopedia/[slug]/page.tsx:418 · Link · Open Source Edition / {`/archive/${entity.slug}`}
+- src/app/encyclopedia/[slug]/page.tsx:426 · Link · Suggest Correction / "/contribute"
+- src/app/encyclopedia/[slug]/page.tsx:435 · summary · Cataloging &amp; Archival Standards Metadata
 - src/app/error.tsx:25 · button · Retry Request / {reset}
 - src/app/error.tsx:32 · Link · Return Home / "/"
 - src/app/exhibitions/page.tsx:32 · Link · {`/exhibitions/${exh.slug}`}
@@ -142,11 +144,11 @@ Generated from the application source with `npm run audit:platform`. Each contro
 - src/app/museum/page.tsx:84 · Link · ( ) / {`/museum?category=${cat}`}
 - src/app/museum/page.tsx:133 · Link · {`/museum/${obj.slug}`}
 - src/app/museum/page.tsx:149 · Link · Zoom &amp; Provenance → / {`/museum/${obj.slug}`}
-- src/app/museum/[slug]/page.tsx:68 · a · Collection record / {sourcesMap.get(obj.sourceCheck.sourceId)?.uri}
-- src/app/museum/[slug]/page.tsx:141 · Link · {`/encyclopedia/${details.discoveryPlaceSlug}`}
-- src/app/museum/[slug]/page.tsx:164 · a · IIIF Image Manifest / {`/api/iiif/${obj.slug}/manifest.json`}
-- src/app/museum/[slug]/page.tsx:170 · Link · Historical Context &amp; Citations / {`/encyclopedia/${obj.slug}`}
-- src/app/museum/[slug]/page.tsx:176 · Link · Curated Exhibitions / "/exhibitions"
+- src/app/museum/[slug]/page.tsx:81 · a · Collection record / {sourcesMap.get(obj.sourceCheck.sourceId)?.uri}
+- src/app/museum/[slug]/page.tsx:154 · Link · {`/encyclopedia/${details.discoveryPlaceSlug}`}
+- src/app/museum/[slug]/page.tsx:177 · a · IIIF Image Manifest / {`/api/iiif/${obj.slug}/manifest.json`}
+- src/app/museum/[slug]/page.tsx:183 · Link · Historical Context &amp; Citations / {`/encyclopedia/${obj.slug}`}
+- src/app/museum/[slug]/page.tsx:189 · Link · Curated Exhibitions / "/exhibitions"
 - src/app/not-found.tsx:17 · Link · Search Archive / "/search"
 - src/app/not-found.tsx:23 · Link · Encyclopedia Index / "/encyclopedia"
 - src/app/page.tsx:77 · Link · Investigate Ashoka’s Rock Edict XIII → / "/archive/ashoka-major-rock-edict-xiii"
@@ -184,8 +186,8 @@ Generated from the application source with `npm run audit:platform`. Each contro
 - src/app/page.tsx:623 · Link · Learning Paths / "/education"
 - src/app/places/page.tsx:28 · Link · Explore on Atlas → / "/atlas"
 - src/app/research/page.tsx:90 · Link · Inspect Historiographical Debates → / "/debates"
-- src/app/roadmap/page.tsx:110 · Link · View Recent Releases in Changelog → / "/changelog"
-- src/app/roadmap/page.tsx:113 · Link · Read Editorial Policy / "/about"
+- src/app/roadmap/page.tsx:122 · Link · View Recent Releases in Changelog → / "/changelog"
+- src/app/roadmap/page.tsx:125 · Link · Read Editorial Policy / "/about"
 - src/app/stories/page.tsx:34 · Link · {`/stories/${story.slug}`}
 - src/app/stories/page.tsx:42 · Link · Read Visual Essay → / {`/stories/${story.slug}`}
 - src/app/stories/page.tsx:62 · Link · Browse Exhibitions → / "/exhibitions"
@@ -337,20 +339,24 @@ Generated from the application source with `npm run audit:platform`. Each contro
 - src/components/explorers/MasterTimelineClient.tsx:334 · Link · Read Encyclopedia Entry / {`/encyclopedia/${activeEntity.slug}`}
 - src/components/explorers/MasterTimelineClient.tsx:365 · Link · Compare Subcontinental Record → / {`/encyclopedia/${g.subcontinentLink}`}
 - src/components/explorers/MasterTimelineClient.tsx:400 · Link · {`/encyclopedia/${e.slug}`}
-- src/components/explorers/SearchExplorerClient.tsx:159 · form · {(e) => { e.preventDefault(); runSearch(false); }}
-- src/components/explorers/SearchExplorerClient.tsx:169 · input · "Universal search query" / "Search name, alternate spelling (e.g. Asoka, Palibothra), dynasty, place, script..." / {(e) => setQuery(e.target.value)}
-- src/components/explorers/SearchExplorerClient.tsx:178 · button · 
-- src/components/explorers/SearchExplorerClient.tsx:185 · button · Save Search / {() => runSearch(true)}
-- src/components/explorers/SearchExplorerClient.tsx:201 · select · {(e) => { setEntityType(e.target.value); runSearch(false, { entityType: e.target.value }); }}
-- src/components/explorers/SearchExplorerClient.tsx:228 · select · {(e) => { setEraKey(e.target.value); runSearch(false, { eraKey: e.target.value }); }}
-- src/components/explorers/SearchExplorerClient.tsx:246 · select · {(e) => { setRegion(e.target.value); runSearch(false, { region: e.target.value }); }}
-- src/components/explorers/SearchExplorerClient.tsx:264 · input · "e.g. -256 or 1010" / {(e) => setYearInput(e.target.value)}
-- src/components/explorers/SearchExplorerClient.tsx:277 · input · "e.g. Astronomy" / {(e) => setTopicInput(e.target.value)}
-- src/components/explorers/SearchExplorerClient.tsx:290 · input · "e.g. Tamil or Pali" / {(e) => setLanguageInput(e.target.value)}
-- src/components/explorers/SearchExplorerClient.tsx:305 · button · Clear all filters / {resetAllFilters}
-- src/components/explorers/SearchExplorerClient.tsx:332 · button · ( ) / {() => { setEntityType(typeKey); runSearch(false, { entityType: typeKey, eraKey, region }); }}
-- src/components/explorers/SearchExplorerClient.tsx:365 · Link · {resolveHitHref(hit)}
-- src/components/explorers/SearchExplorerClient.tsx:384 · Link · Open Record → / {resolveHitHref(hit)}
+- src/components/explorers/SearchExplorerClient.tsx:188 · form · {(e) => { e.preventDefault(); runSearch(false); }}
+- src/components/explorers/SearchExplorerClient.tsx:198 · input · "Universal search query" / "Search name, alternate spelling (e.g. Asoka, Palibothra), dynasty, place, script..." / {(e) => setQuery(e.target.value)}
+- src/components/explorers/SearchExplorerClient.tsx:207 · button · 
+- src/components/explorers/SearchExplorerClient.tsx:214 · button · Save Search / {() => runSearch(true)}
+- src/components/explorers/SearchExplorerClient.tsx:230 · select · {(e) => { setEntityType(e.target.value); runSearch(false, { entityType: e.target.value }); }}
+- src/components/explorers/SearchExplorerClient.tsx:257 · select · {(e) => { setEraKey(e.target.value); runSearch(false, { eraKey: e.target.value }); }}
+- src/components/explorers/SearchExplorerClient.tsx:275 · select · {(e) => { setRegion(e.target.value); runSearch(false, { region: e.target.value }); }}
+- src/components/explorers/SearchExplorerClient.tsx:293 · input · "e.g. -256 or 1010" / {(e) => setYearInput(e.target.value)}
+- src/components/explorers/SearchExplorerClient.tsx:306 · input · "e.g. Astronomy" / {(e) => setTopicInput(e.target.value)}
+- src/components/explorers/SearchExplorerClient.tsx:319 · input · "e.g. Tamil or Pali" / {(e) => setLanguageInput(e.target.value)}
+- src/components/explorers/SearchExplorerClient.tsx:332 · input · {(e) => { const val = e.target.checked; setHasMediaOnly(val); runSearch(false, { hasMedia: val }); }
+- src/components/explorers/SearchExplorerClient.tsx:348 · select · {(e) => { const tier = e.target.value; setVerificationTier(tier); runSearch(false, { tier }); }}
+- src/components/explorers/SearchExplorerClient.tsx:364 · button · Surprise Historical Record / {openSurpriseRecord}
+- src/components/explorers/SearchExplorerClient.tsx:380 · button · Clear all filters / {resetAllFilters}
+- src/components/explorers/SearchExplorerClient.tsx:407 · button · ( ) / {() => { setEntityType(typeKey); runSearch(false, { entityType: typeKey, eraKey, region }); }}
+- src/components/explorers/SearchExplorerClient.tsx:442 · Link · {resolveHitHref(hit)}
+- src/components/explorers/SearchExplorerClient.tsx:457 · Link · {resolveHitHref(hit)}
+- src/components/explorers/SearchExplorerClient.tsx:478 · Link · Open Record → / {resolveHitHref(hit)}
 - src/components/explorers/WorkspaceClient.tsx:61 · Link · {`/encyclopedia/${bm.targetSlug}`}
 - src/components/explorers/WorkspaceClient.tsx:74 · button · {`Remove bookmark ${bm.targetTitle}`} / {() => handleDeleteBookmark(bm.id)}
 - src/components/explorers/WorkspaceClient.tsx:96 · Link · {`/search?q=${encodeURIComponent(ss.query)}`}
@@ -372,23 +378,25 @@ Generated from the application source with `npm run audit:platform`. Each contro
 - src/components/layout/SiteFooter.tsx:69 · Link · Editorial Policy &amp; Credits / "/about"
 - src/components/layout/SiteFooter.tsx:70 · Link · Open Dataset Export (JSON) / "/api/export?format=json"
 - src/components/layout/SiteFooter.tsx:71 · Link · XML Sitemap / "/sitemap.xml"
-- src/components/layout/SiteHeader.tsx:34 · Link · "/"
-- src/components/layout/SiteHeader.tsx:46 · form · "Global historical search" / {handleSearchSubmit}
-- src/components/layout/SiteHeader.tsx:57 · input · "Search historical records" / "Search rulers, sites, years (e.g. 261 BCE), scripts..." / {(e) => setSearchValue(e.target.value)}
-- src/components/layout/SiteHeader.tsx:65 · button · Find
-- src/components/layout/SiteHeader.tsx:79 · select · "Preferred reading language" / {(e) => setLocale(e.target.value)}
-- src/components/layout/SiteHeader.tsx:93 · button · {theme === "light" ? "Switch to dark reading mode" : "Switch to light archival mode"} / {toggleTheme}
-- src/components/layout/SiteHeader.tsx:104 · Link · "Personal research workspace and bookmarks" / "/collections#workspace"
-- src/components/layout/SiteHeader.tsx:115 · Link · "/admin"
-- src/components/layout/SiteHeader.tsx:124 · button · "Toggle navigation menu" / {() => setMobileOpen((prev) => !prev)}
-- src/components/layout/SiteHeader.tsx:147 · Link · {item.href}
-- src/components/layout/SiteHeader.tsx:178 · Link · {item.href}
-- src/components/layout/SiteHeader.tsx:196 · form · {handleSearchSubmit}
-- src/components/layout/SiteHeader.tsx:197 · input · "Mobile historical search" / "Search historical entities..." / {(e) => setSearchValue(e.target.value)}
-- src/components/layout/SiteHeader.tsx:205 · button · Search
-- src/components/layout/SiteHeader.tsx:219 · Link · {item.href} / {() => setMobileOpen(false)}
-- src/components/layout/SiteHeader.tsx:236 · Link · {item.href} / {() => setMobileOpen(false)}
-- src/components/layout/SiteHeader.tsx:247 · Link · Editorial Dashboard / "/admin" / {() => setMobileOpen(false)}
+- src/components/layout/SiteHeader.tsx:86 · Link · "/"
+- src/components/layout/SiteHeader.tsx:98 · form · "Global historical search" / {handleSearchSubmit}
+- src/components/layout/SiteHeader.tsx:109 · input · "Search historical records" / "Search rulers, sites, years (e.g. 261 BCE), scripts..." / {(e) => { const val = e.target.value; setSearchValue(val); if (val.trim().length < 2) { setSuggestio
+- src/components/layout/SiteHeader.tsx:132 · button · Find
+- src/components/layout/SiteHeader.tsx:146 · button · 
+- src/components/layout/SiteHeader.tsx:164 · button · See all results for &ldquo; &rdquo; →
+- src/components/layout/SiteHeader.tsx:185 · select · "Preferred reading language" / {(e) => setLocale(e.target.value)}
+- src/components/layout/SiteHeader.tsx:199 · button · {theme === "light" ? "Switch to dark reading mode" : "Switch to light archival mode"} / {toggleTheme}
+- src/components/layout/SiteHeader.tsx:210 · Link · "Personal research workspace and bookmarks" / "/collections#workspace"
+- src/components/layout/SiteHeader.tsx:221 · Link · "/admin"
+- src/components/layout/SiteHeader.tsx:230 · button · "Toggle navigation menu" / {() => setMobileOpen((prev) => !prev)}
+- src/components/layout/SiteHeader.tsx:253 · Link · {item.href}
+- src/components/layout/SiteHeader.tsx:284 · Link · {item.href}
+- src/components/layout/SiteHeader.tsx:302 · form · {handleSearchSubmit}
+- src/components/layout/SiteHeader.tsx:303 · input · "Mobile historical search" / "Search historical entities..." / {(e) => setSearchValue(e.target.value)}
+- src/components/layout/SiteHeader.tsx:311 · button · Search
+- src/components/layout/SiteHeader.tsx:325 · Link · {item.href} / {() => setMobileOpen(false)}
+- src/components/layout/SiteHeader.tsx:342 · Link · {item.href} / {() => setMobileOpen(false)}
+- src/components/layout/SiteHeader.tsx:353 · Link · Editorial Dashboard / "/admin" / {() => setMobileOpen(false)}
 - src/components/ui/BookmarkButton.tsx:49 · button · {() => (saved ? setNoteOpen((o) => !o) : setNoteOpen((o) => !o))}
 - src/components/ui/BookmarkButton.tsx:70 · input · {(e) => setFolderName(e.target.value)}
 - src/components/ui/BookmarkButton.tsx:79 · textarea · "Record citation check or comparison note..." / {(e) => setNote(e.target.value)}
@@ -400,4 +408,6 @@ Generated from the application source with `npm run audit:platform`. Each contro
 - src/components/ui/EntityCard.tsx:62 · Link · Read Record → / {href}
 - src/components/ui/RecordCitation.tsx:21 · a · Permanent record / {href}
 - src/components/ui/RecordCitation.tsx:22 · button · Copy record citation / {copyCitation}
+- src/components/ui/RelatedRecordsSection.tsx:20 · Link · Explore Relationship Map → / {`/research?focus=${currentSlug}`}
+- src/components/ui/RelatedRecordsSection.tsx:32 · Link · {rec.href}
 - src/components/ui/SourceCitationList.tsx:28 · a · {cit.url || source?.uri}

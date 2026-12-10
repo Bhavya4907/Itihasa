@@ -1,0 +1,23 @@
+{
+  "artworkID": 140437,
+  "accession": "1964.369",
+  "title": "A Guardian of Shiva",
+  "date": "1200s",
+  "begin": 1200,
+  "end": 1299,
+  "culture": "Southwestern India, Karnataka",
+  "artworkType": "Sculpture",
+  "material": "Chloritic schist",
+  "dimensions": "Overall: 113.3 x 49.2 x 29 cm (44 5/8 x 19 3/8 x 11 7/16 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1964: (William H. Wolff [1906–1991], New York, NY, sold to the Cleveland Museum of Art) -> 1964–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1964.369",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/140437",
+  "sourceUpdated": "2026-11-05 13:17:24.885000",
+  "image": "https://openaccess-cdn.clevelandart.org/1964.369/1964.369_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 523,
+  "height": 900
+}

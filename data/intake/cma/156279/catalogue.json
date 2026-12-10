@@ -1,0 +1,23 @@
+{
+  "artworkID": 156279,
+  "accession": "1992.116",
+  "title": "Male Figure",
+  "date": "c. 100 BCE",
+  "begin": -110,
+  "end": -90,
+  "culture": "India, Bengal, Chandraketugarh area, Shunga period (185–78 BCE)",
+  "artworkType": "Sculpture",
+  "material": "Molded terracotta",
+  "dimensions": "Overall: 38.1 x 15.9 cm (15 x 6 1/4 in.)",
+  "credit": "Cornelia Blakemore Warner Fund by exchange and Norman O. Stone and Ella A. Stone Memorial Fund",
+  "provenance": "?–1992: (Spink & Son, Ltd., London, England, sold to the Cleveland Museum of Art) -> 1992–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1992.116",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/156279",
+  "sourceUpdated": "2026-05-29 08:07:39.807000",
+  "image": "https://openaccess-cdn.clevelandart.org/1992.116/1992.116_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 636,
+  "height": 893
+}

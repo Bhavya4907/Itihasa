@@ -1,4 +1,5 @@
 import { CMA_SOURCES } from "./cma-collection";
+import { CMA_GENERATED_SOURCES } from "./cma-generated";
 import { HERITAGE_SOURCES } from "./heritage-places";
 import { MET_SOURCES } from "./met-collection";
 import type { SourceRecord } from "@/types/historical";
@@ -6,6 +7,7 @@ import type { SourceRecord } from "@/types/historical";
 export const VERIFIED_SOURCES: SourceRecord[] = [
   ...MET_SOURCES,
   ...CMA_SOURCES,
+  ...CMA_GENERATED_SOURCES,
   ...HERITAGE_SOURCES,
   {
     id: "src-singh-2008",
@@ -191,5 +193,167 @@ export const VERIFIED_SOURCES: SourceRecord[] = [
     publisher: "Navayana",
     citationFormatted:
       "Mani, Braj Ranjan, and Pamela Sardar, eds. A Forgotten Liberator: The Life and Struggle of Savitribai Phule. New Delhi: Mountain Peak, 2008.",
+  },
+  {
+    id: "src-pollock-2006",
+    sourceKind: "secondary",
+    title: "The Language of the Gods in the World of Men: Sanskrit, Culture, and Power in Premodern India",
+    authors: ["Sheldon Pollock"],
+    publicationYear: 2006,
+    publisher: "University of California Press",
+    citationFormatted:
+      "Pollock, Sheldon. The Language of the Gods in the World of Men. Berkeley: University of California Press, 2006.",
+  },
+  {
+    id: "src-plofker-2009",
+    sourceKind: "secondary",
+    title: "Mathematics in India",
+    authors: ["Kim Plofker"],
+    publicationYear: 2009,
+    publisher: "Princeton University Press",
+    citationFormatted:
+      "Plofker, Kim. Mathematics in India. Princeton: Princeton University Press, 2009.",
+  },
+  {
+    id: "src-radhakrishnan-moore",
+    sourceKind: "primary",
+    title: "A Source Book in Indian Philosophy",
+    authors: ["Sarvepalli Radhakrishnan", "Charles A. Moore"],
+    publicationYear: 1957,
+    publisher: "Princeton University Press",
+    citationFormatted:
+      "Radhakrishnan, S., and Charles A. Moore, eds. A Source Book in Indian Philosophy. Princeton: Princeton University Press, 1957.",
+  },
+  {
+    id: "src-kulke-rothermund",
+    sourceKind: "secondary",
+    title: "A History of India",
+    authors: ["Hermann Kulke", "Dietmar Rothermund"],
+    publicationYear: 2004,
+    publisher: "Routledge",
+    citationFormatted:
+      "Kulke, Hermann, and Dietmar Rothermund. A History of India. 4th ed. London: Routledge, 2004.",
+  },
+  {
+    id: "src-fleet-cii3",
+    sourceKind: "primary",
+    title: "Corpus Inscriptionum Indicarum, Vol. III: Inscriptions of the Early Gupta Kings and Their Successors",
+    authors: ["John Faithfull Fleet"],
+    publicationYear: 1888,
+    repository: "Archaeological Survey of India",
+    license: "Public Domain",
+    citationFormatted:
+      "Fleet, John F., ed. Corpus Inscriptionum Indicarum, Vol. III: Inscriptions of the Early Gupta Kings. Calcutta: Government Printing, 1888.",
+  },
+  {
+    id: "src-champakalakshmi-1996",
+    sourceKind: "secondary",
+    title: "Trade, Ideology and Urbanization: South India 300 BC to AD 1300",
+    authors: ["R. Champakalakshmi"],
+    publicationYear: 1996,
+    publisher: "Oxford University Press",
+    citationFormatted:
+      "Champakalakshmi, R. Trade, Ideology and Urbanization: South India 300 BC to AD 1300. New Delhi: Oxford University Press, 1996.",
+  },
+  {
+    id: "src-de-silva-2005",
+    sourceKind: "secondary",
+    title: "A History of Sri Lanka",
+    authors: ["K. M. de Silva"],
+    publicationYear: 2005,
+    publisher: "Vijitha Yapa / Penguin",
+    citationFormatted:
+      "de Silva, K. M. A History of Sri Lanka. Colombo: Vijitha Yapa Publications, 2005.",
+  },
+  {
+    id: "src-bayly-1988",
+    sourceKind: "secondary",
+    title: "Indian Society and the Making of the British Empire",
+    authors: ["C. A. Bayly"],
+    publicationYear: 1988,
+    publisher: "Cambridge University Press",
+    citationFormatted:
+      "Bayly, C. A. Indian Society and the Making of the British Empire. Cambridge: Cambridge University Press, 1988.",
+  },
+  {
+    id: "src-pleiades-gazetteer",
+    sourceKind: "digital_corpus",
+    title: "Pleiades Historical Gazetteer of the Ancient World",
+    authors: ["Pleiades Contributors"],
+    repository: "Ancient World Mapping Center / ISAW NYU",
+    uri: "https://pleiades.stoa.org",
+    license: "CC BY 3.0",
+    citationFormatted:
+      "Pleiades: A Gazetteer of Past Places. Edited by Roger Bagnall et al. https://pleiades.stoa.org.",
+  },
+  {
+    id: "src-pappu-2011",
+    sourceKind: "secondary",
+    title: "Early Pleistocene presence of Acheulian hominins in South India",
+    authors: ["Shanti Pappu", "Yanni Gunnell", "Kumar Akhilesh", "Régis Braucher", "Maurice Taieb", "François Demory", "Nicolas Thouveny"],
+    publicationYear: 2011,
+    publisher: "Science (AAAS), Vol. 331, Issue 6024, pp. 1596–1599",
+    citationFormatted:
+      "Pappu, Shanti, et al. 'Early Pleistocene Presence of Acheulian Hominins in South India.' Science 331, no. 6024 (2011): 1596–1599.",
+  },
+  {
+    id: "src-maniku-wijayawardhana-1986",
+    sourceKind: "primary",
+    title: "Isdhoo Loamaafaanu",
+    authors: ["Hassan Ahmed Maniku", "G. D. Wijayawardhana"],
+    publicationYear: 1986,
+    publisher: "Royal Asiatic Society of Sri Lanka / National Centre for Linguistic and Historical Research, Malé",
+    citationFormatted:
+      "Maniku, Hassan Ahmed, and G. D. Wijayawardhana, eds. Isdhoo Loamaafaanu. Colombo / Malé: NCLHR, 1986.",
+  },
+  {
+    id: "src-wujastyk-2003",
+    sourceKind: "primary",
+    title: "The Roots of Ayurveda: Selections from Sanskrit Medical Writings",
+    authors: ["Dominik Wujastyk"],
+    publicationYear: 2003,
+    publisher: "Penguin Classics",
+    citationFormatted:
+      "Wujastyk, Dominik, trans. The Roots of Ayurveda: Selections from Sanskrit Medical Writings. London: Penguin Classics, 2003.",
+  },
+  {
+    id: "src-klimburg-salter-1997",
+    sourceKind: "secondary",
+    title: "Tabo: A Lamp for the Kingdom: Early Indo-Tibetan Buddhist Art in the Western Himalaya",
+    authors: ["Deborah E. Klimburg-Salter"],
+    publicationYear: 1997,
+    publisher: "Skira",
+    citationFormatted:
+      "Klimburg-Salter, Deborah E. Tabo: A Lamp for the Kingdom: Early Indo-Tibetan Buddhist Art in the Western Himalaya. Milan: Skira, 1997.",
+  },
+  {
+    id: "src-desai-1996",
+    sourceKind: "secondary",
+    title: "The Religious Imagery of Khajuraho",
+    authors: ["Devangana Desai"],
+    publicationYear: 1996,
+    publisher: "Franco-Indian Research",
+    citationFormatted:
+      "Desai, Devangana. The Religious Imagery of Khajuraho. Mumbai: Franco-Indian Research, 1996.",
+  },
+  {
+    id: "src-dutta-robinson-1995",
+    sourceKind: "secondary",
+    title: "Rabindranath Tagore: The Myriad-Minded Man",
+    authors: ["Krishna Dutta", "Andrew Robinson"],
+    publicationYear: 1995,
+    publisher: "Bloomsbury",
+    citationFormatted:
+      "Dutta, Krishna, and Andrew Robinson. Rabindranath Tagore: The Myriad-Minded Man. London: Bloomsbury, 1995.",
+  },
+  {
+    id: "src-sen-1957",
+    sourceKind: "secondary",
+    title: "Eighteen Fifty-Seven",
+    authors: ["S. N. Sen"],
+    publicationYear: 1957,
+    publisher: "Publications Division, Government of India",
+    citationFormatted:
+      "Sen, Surendra Nath. Eighteen Fifty-Seven. New Delhi: Publications Division, Government of India, 1957.",
   },
 ];

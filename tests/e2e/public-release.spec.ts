@@ -49,6 +49,28 @@ test("cleveland museum objects, expanded histories, atlas place links, and publi
 
   await page.goto("/changelog", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Project Changelog/i })).toBeVisible();
+  await expect(page.getByText(/Edition 0\.4/i)).toBeVisible();
   await page.goto("/roadmap", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { name: /Development Roadmap/i })).toBeVisible();
+});
+
+test("edition 0.4 connected records, search filters, regional archives, and spatial nearby API work", async ({
+  page,
+  request,
+}) => {
+  await page.goto("/museum/cma-kushan-gold-coin", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Connected Civilizations, Sites & Collections/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Kushan Empire/i }).first()).toBeVisible();
+
+  await page.goto("/archive/isdhoo-loamaafaanu", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Isdhoo Loamaafaanu/i })).toBeVisible();
+  await expect(page.getByText(/Eveyla Akuru/i).first()).toBeVisible();
+
+  await page.goto("/search?hasMedia=true", { waitUntil: "domcontentloaded" });
+  await expect(page.getByLabel(/With photographs & plates only/i)).toBeChecked();
+
+  const nearbyRes = await request.get("/api/atlas/nearby?lat=25.6&lon=85.1&radiusKm=300");
+  expect(nearbyRes.status()).toBe(200);
+  const nearbyJson = await nearbyRes.json();
+  expect(nearbyJson.results.some((r: { slug: string }) => r.slug === "pataliputra")).toBe(true);
 });

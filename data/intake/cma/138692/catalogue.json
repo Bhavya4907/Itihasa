@@ -1,0 +1,23 @@
+{
+  "artworkID": 138692,
+  "accession": "1963.104.2",
+  "title": "Vishnu",
+  "date": "900–950",
+  "begin": 900,
+  "end": 950,
+  "culture": "South India, Tamil Nadu, probably Pudokkatai, early Chola Dynasty, 10th Century",
+  "artworkType": "Sculpture",
+  "material": "granite",
+  "dimensions": "Overall: 129.5 x 38.1 cm (51 x 15 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?-1963: (William H. Wolff [1906-1991], New York, NY, sold to the Cleveland Museum of Art) -> 1963-: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1963.104.2",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/138692",
+  "sourceUpdated": "2026-05-29 07:06:21.187000",
+  "image": "https://openaccess-cdn.clevelandart.org/1963.104.2/1963.104.2_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 507,
+  "height": 900
+}

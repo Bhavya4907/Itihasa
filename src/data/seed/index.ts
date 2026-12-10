@@ -1,7 +1,13 @@
 import { CMA_OBJECTS } from "./cma-collection";
+import { CMA_GENERATED_OBJECTS } from "./cma-generated";
+import { DEPTH_INTELLECTUAL_ENTITIES } from "./entities-depth-intellectual";
+import { DEPTH_REGIONAL_ENTITIES } from "./entities-depth-regions";
+import { DEPTH_SITES_AND_ERAS_ENTITIES } from "./entities-depth-sites-and-eras";
 import { EXPANDED_COVERAGE_ENTITIES } from "./entities-expanded";
 import { HERITAGE_PLACES } from "./heritage-places";
 import { MET_OBJECTS } from "./met-collection";
+import { buildCmaKnowledgeGraphEdges, EXPANDED_RELATIONSHIP_EDGES } from "./relationships-expanded";
+import { attachVerifiedSiteMedia } from "./wikimedia-media";
 import { ADDITIONAL_PLACES_AND_TOPICS } from "@/data/seed/places-and-topics";
 import { CLASSICAL_MEDIEVAL_ENTITIES } from "@/data/seed/entities-classical-medieval";
 import { EARLY_ENTITIES } from "@/data/seed/entities-early";
@@ -14,7 +20,7 @@ import {
   EXHIBITIONS,
   GLOBAL_COMPARISON_EVENTS,
   INDIA_AND_THE_WORLD_REGIONS,
-  KNOWLEDGE_GRAPH_RELATIONSHIPS,
+  KNOWLEDGE_GRAPH_RELATIONSHIPS as BASE_RELATIONSHIPS,
 } from "@/data/seed/editorial-and-education";
 import {
   GEOGRAPHIC_ROUTES,
@@ -25,17 +31,21 @@ import { MUSEUM_AND_ARCHIVE_ENTITIES } from "@/data/seed/museum-and-archive";
 import { VERIFIED_SOURCES } from "@/data/seed/sources";
 import type { ContributionSubmission, HistoricalEntity, SubcontinentRegion } from "@/types/historical";
 
-export const SEED_ENTITIES: HistoricalEntity[] = [
+export const SEED_ENTITIES: HistoricalEntity[] = attachVerifiedSiteMedia([
   ...EARLY_ENTITIES,
   ...CLASSICAL_MEDIEVAL_ENTITIES,
   ...EARLY_MODERN_CONTEMPORARY_ENTITIES,
   ...MUSEUM_AND_ARCHIVE_ENTITIES,
   ...ADDITIONAL_PLACES_AND_TOPICS,
   ...EXPANDED_COVERAGE_ENTITIES,
+  ...DEPTH_INTELLECTUAL_ENTITIES,
+  ...DEPTH_REGIONAL_ENTITIES,
+  ...DEPTH_SITES_AND_ERAS_ENTITIES,
   ...MET_OBJECTS,
   ...CMA_OBJECTS,
+  ...CMA_GENERATED_OBJECTS,
   ...HERITAGE_PLACES,
-];
+]);
 
 export const REGION_LABELS: Record<SubcontinentRegion, string> = {
   indus_northwest: "Indus Basin & Northwest",
@@ -95,12 +105,17 @@ export const SEED_CONTRIBUTIONS: ContributionSubmission[] = [
   },
 ];
 
+export const KNOWLEDGE_GRAPH_RELATIONSHIPS = [
+  ...BASE_RELATIONSHIPS,
+  ...EXPANDED_RELATIONSHIP_EDGES,
+  ...buildCmaKnowledgeGraphEdges(CMA_GENERATED_OBJECTS),
+];
+
 export {
   VERIFIED_SOURCES,
   HISTORICAL_TERRITORIES,
   GEOGRAPHIC_ROUTES,
   SUBCONTINENT_LANDMASS_GEOJSON,
-  KNOWLEDGE_GRAPH_RELATIONSHIPS,
   GLOBAL_COMPARISON_EVENTS,
   EDITORIAL_ARTICLES,
   EXHIBITIONS,

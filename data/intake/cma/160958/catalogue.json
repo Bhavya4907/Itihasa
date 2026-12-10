@@ -1,0 +1,23 @@
+{
+  "artworkID": 160958,
+  "accession": "1999.225",
+  "title": "Coin of Kushan King Vima Kadphises",
+  "date": "100–200s CE",
+  "begin": 100,
+  "end": 299,
+  "culture": "India, Mathura, Kushan period",
+  "artworkType": "Coins",
+  "material": "gold",
+  "dimensions": "Diameter: 2.2 cm (7/8 in.)",
+  "credit": "Anonymous Gift",
+  "provenance": "1999–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1999.225",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/160958",
+  "sourceUpdated": "2026-05-29 08:22:07.413000",
+  "image": "https://openaccess-cdn.clevelandart.org/1999.225/1999.225_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 900,
+  "height": 449
+}

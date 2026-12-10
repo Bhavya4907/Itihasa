@@ -26,12 +26,17 @@ export default async function SearchPage({
     language?: string;
     year?: string;
     objectType?: string;
+    hasMedia?: string;
+    tier?: string;
   }>;
 }) {
   const sp = await searchParams;
   const q = sp.q ?? "";
   const parsedYear = sp.year ? Number.parseInt(sp.year, 10) : null;
   const safeYear = parsedYear !== null && !Number.isNaN(parsedYear) && parsedYear !== 0 ? parsedYear : null;
+  const hasMedia = sp.hasMedia === "true";
+  const verificationTier =
+    sp.tier === "source_checked" || sp.tier === "reviewed" ? sp.tier : "all";
 
   const initial = summarizeSearch(
     searchEntities(await getAllEntities(), {
@@ -43,6 +48,8 @@ export default async function SearchPage({
       language: sp.language || "all",
       objectType: sp.objectType || "all",
       year: safeYear,
+      hasMedia,
+      verificationTier,
     }),
     q
   );
@@ -72,6 +79,8 @@ export default async function SearchPage({
         initialYear={safeYear !== null ? String(safeYear) : ""}
         initialTopic={sp.topic ?? ""}
         initialLanguage={sp.language ?? ""}
+        initialHasMedia={hasMedia}
+        initialTier={verificationTier}
       />
     </div>
   );

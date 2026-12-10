@@ -1,0 +1,42 @@
+{
+  "id": "50146",
+  "uri": "https://pleiades.stoa.org/places/50146",
+  "title": "Muziris",
+  "description": "An important port and trading village",
+  "placeTypes": [
+    "settlement",
+    "port"
+  ],
+  "reprPoint": {
+    "longitude": 76.213146,
+    "latitude": 10.153976
+  },
+  "names": [
+    {
+      "name": "Muziris",
+      "language": "la",
+      "start": -30,
+      "end": 640
+    },
+    {
+      "name": "Mouzeris",
+      "language": "",
+      "start": -30,
+      "end": 640
+    },
+    {
+      "name": "Zmiris",
+      "language": "",
+      "start": -30,
+      "end": 640
+    }
+  ],
+  "bbox": [
+    76.213146,
+    10.153976,
+    76.213146,
+    10.153976
+  ],
+  "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+  "fetchedAt": "2026-12-10"
+}

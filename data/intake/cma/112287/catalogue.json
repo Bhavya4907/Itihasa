@@ -1,0 +1,23 @@
+{
+  "artworkID": 112287,
+  "accession": "1930.706.a",
+  "title": "Sword",
+  "date": "1700s–1800s",
+  "begin": 1700,
+  "end": 1899,
+  "culture": "India, perhaps Deccan",
+  "artworkType": "Arms and Armor",
+  "material": "Watered steel blade with iron hilt inlaid with gold",
+  "dimensions": "Overall: 99 cm (39 in.)",
+  "credit": "Gift of S. D. Wright",
+  "provenance": "?–1930: Samson D. Wright [1866–1938], Cleveland Heights, OH, given to the Cleveland Museum of Art -> 1930–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1930.706.a",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/112287",
+  "sourceUpdated": "2026-10-20 11:25:18.524000",
+  "image": "https://openaccess-cdn.clevelandart.org/1930.706.a/1930.706.a_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 473,
+  "height": 900
+}

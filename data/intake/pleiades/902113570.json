@@ -1,0 +1,36 @@
+{
+  "id": "902113570",
+  "uri": "https://pleiades.stoa.org/places/902113570",
+  "title": "Moenjodaro",
+  "description": "An ancient (third millennium BC) city of the Indian sub-continent connected with the Harappan Civilization. It was designated a UNESCO World Heritage Site in 1980.",
+  "placeTypes": [
+    "settlement",
+    "archaeological-site"
+  ],
+  "reprPoint": {
+    "longitude": 68.13774115000001,
+    "latitude": 27.325412
+  },
+  "names": [
+    {
+      "name": "Mohenjo-daro",
+      "language": "en",
+      "start": 1700,
+      "end": 2100
+    },
+    {
+      "name": "Moen jo Daro",
+      "language": "sd",
+      "start": 1700,
+      "end": 2100
+    }
+  ],
+  "bbox": [
+    68.1365933,
+    27.321657,
+    68.138889,
+    27.329167
+  ],
+  "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+  "fetchedAt": "2026-12-10"
+}

@@ -1,0 +1,287 @@
+{
+  "50146": {
+    "id": "50146",
+    "uri": "https://pleiades.stoa.org/places/50146",
+    "title": "Muziris",
+    "description": "An important port and trading village",
+    "placeTypes": [
+      "settlement",
+      "port"
+    ],
+    "reprPoint": {
+      "longitude": 76.213146,
+      "latitude": 10.153976
+    },
+    "names": [
+      {
+        "name": "Muziris",
+        "language": "la",
+        "start": -30,
+        "end": 640
+      },
+      {
+        "name": "Mouzeris",
+        "language": "",
+        "start": -30,
+        "end": 640
+      },
+      {
+        "name": "Zmiris",
+        "language": "",
+        "start": -30,
+        "end": 640
+      }
+    ],
+    "bbox": [
+      76.213146,
+      10.153976,
+      76.213146,
+      10.153976
+    ],
+    "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+    "fetchedAt": "2026-12-10"
+  },
+  "50221": {
+    "id": "50221",
+    "uri": "https://pleiades.stoa.org/places/50221",
+    "title": "Podouke/Arikamedu",
+    "description": "Podouke/Arikamedu is an archaeological site located in Kakkayanthope, Ariyankuppam Commune, Puducherry, India.",
+    "placeTypes": [
+      "settlement",
+      "archaeological-site",
+      "port"
+    ],
+    "reprPoint": {
+      "longitude": 79.81975045173745,
+      "latitude": 11.902299155510416
+    },
+    "names": [
+      {
+        "name": "अरिकमेडु",
+        "language": "hi",
+        "start": 2000,
+        "end": 2099
+      },
+      {
+        "name": "அரிக்கமேடு",
+        "language": "ta",
+        "start": 2000,
+        "end": 2099
+      },
+      {
+        "name": "Ποδούκη",
+        "language": "grc",
+        "start": -30,
+        "end": 300
+      }
+    ],
+    "bbox": [
+      79.817271,
+      11.8985275,
+      79.8214781,
+      11.9067324
+    ],
+    "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+    "fetchedAt": "2026-12-10"
+  },
+  "59978": {
+    "id": "59978",
+    "uri": "https://pleiades.stoa.org/places/59978",
+    "title": "Palibothra",
+    "description": "A key ancient city of north central India, Palibothra reached its cultural peak during the third century BCE under Asoka.",
+    "placeTypes": [
+      "settlement"
+    ],
+    "reprPoint": {
+      "longitude": 85.13502,
+      "latitude": 25.614443
+    },
+    "names": [
+      {
+        "name": "Παλίβοθρα",
+        "language": "grc",
+        "start": -330,
+        "end": 640
+      },
+      {
+        "name": "Palimbothra",
+        "language": "",
+        "start": -330,
+        "end": -30
+      },
+      {
+        "name": "Palibotra",
+        "language": "la",
+        "start": 300,
+        "end": 640
+      }
+    ],
+    "bbox": [
+      85.13502,
+      25.614443,
+      85.13502,
+      25.614443
+    ],
+    "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+    "fetchedAt": "2026-12-10"
+  },
+  "60083": {
+    "id": "60083",
+    "uri": "https://pleiades.stoa.org/places/60083",
+    "title": "Taxila",
+    "description": "An ancient city with the ruins of the Gandhāran city of Takṣaśilā, an important Hindu and Buddhist center. (cited: BAtlas 6 C3 Taxila)",
+    "placeTypes": [
+      "settlement"
+    ],
+    "reprPoint": {
+      "longitude": 72.815207,
+      "latitude": 33.745685
+    },
+    "names": [
+      {
+        "name": "Τάξιλα",
+        "language": "grc",
+        "start": -330,
+        "end": 640
+      },
+      {
+        "name": "Taxilae",
+        "language": "la",
+        "start": -30,
+        "end": 640
+      }
+    ],
+    "bbox": [
+      72.815207,
+      33.745685,
+      72.815207,
+      33.745685
+    ],
+    "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+    "fetchedAt": "2026-12-10"
+  },
+  "154636892": {
+    "id": "154636892",
+    "uri": "https://pleiades.stoa.org/places/154636892",
+    "title": "Nālandā Mahavihara",
+    "description": "Buddhist monastery and educational center founded during the Gupta Empire (5th century CE). The site was destroyed around 1200 CE. It was located in ancient and medieval Magadha (modern-day Bihar), eastern India.",
+    "placeTypes": [
+      "monastery"
+    ],
+    "reprPoint": {
+      "longitude": 85.4434796266283,
+      "latitude": 25.136397002348684
+    },
+    "names": [
+      {
+        "name": "Nalanda mahavihara",
+        "language": "en",
+        "start": 2000,
+        "end": 2099
+      }
+    ],
+    "bbox": [
+      85.4410697,
+      25.1331437,
+      85.446331,
+      25.1397897
+    ],
+    "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+    "fetchedAt": "2026-12-10"
+  },
+  "304475334": {
+    "id": "304475334",
+    "uri": "https://pleiades.stoa.org/places/304475334",
+    "title": "Mehrgarh",
+    "description": "The archaeological site of Mehrgarh covers an area of some 250 ha. It is located in the Kachi plain (Balochistan, Pakistan) near the Bolan Pass. The Neolithic-period site consists of numerous archaeological mounds.",
+    "placeTypes": [
+      "archaeological-site"
+    ],
+    "reprPoint": {
+      "longitude": 67.5988154,
+      "latitude": 29.4020013
+    },
+    "names": [
+      {
+        "name": "Mehrgarh",
+        "language": "en",
+        "start": 2000,
+        "end": 2099
+      }
+    ],
+    "bbox": [
+      67.5988154,
+      29.4020013,
+      67.5988154,
+      29.4020013
+    ],
+    "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+    "fetchedAt": "2026-12-10"
+  },
+  "308085066": {
+    "id": "308085066",
+    "uri": "https://pleiades.stoa.org/places/308085066",
+    "title": "Ajanta Caves",
+    "description": "The Ajanta Caves are among the earliest Buddhist cave monuments and date from the second and first centuries B.C. During the Gupta period (fifth and sixth centuries A.D.), additional decorated caves were added to the group.",
+    "placeTypes": [
+      "sanctuary",
+      "cave"
+    ],
+    "reprPoint": {
+      "longitude": 75.7007458984884,
+      "latitude": 20.552562348137844
+    },
+    "names": [
+      {
+        "name": "Ajanta Caves",
+        "language": "en",
+        "start": 1700,
+        "end": 2100
+      }
+    ],
+    "bbox": [
+      75.6991307,
+      20.5512361,
+      75.7027093,
+      20.5536617
+    ],
+    "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+    "fetchedAt": "2026-12-10"
+  },
+  "902113570": {
+    "id": "902113570",
+    "uri": "https://pleiades.stoa.org/places/902113570",
+    "title": "Moenjodaro",
+    "description": "An ancient (third millennium BC) city of the Indian sub-continent connected with the Harappan Civilization. It was designated a UNESCO World Heritage Site in 1980.",
+    "placeTypes": [
+      "settlement",
+      "archaeological-site"
+    ],
+    "reprPoint": {
+      "longitude": 68.13774115000001,
+      "latitude": 27.325412
+    },
+    "names": [
+      {
+        "name": "Mohenjo-daro",
+        "language": "en",
+        "start": 1700,
+        "end": 2100
+      },
+      {
+        "name": "Moen jo Daro",
+        "language": "sd",
+        "start": 1700,
+        "end": 2100
+      }
+    ],
+    "bbox": [
+      68.1365933,
+      27.321657,
+      68.138889,
+      27.329167
+    ],
+    "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+    "fetchedAt": "2026-12-10"
+  }
+}

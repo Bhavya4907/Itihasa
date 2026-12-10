@@ -1,0 +1,23 @@
+{
+  "artworkID": 154768,
+  "accession": "1989.345",
+  "title": "Miniature Head of a Bodhisattva",
+  "date": "1–100 CE",
+  "begin": 1,
+  "end": 100,
+  "culture": "India, Mathura, Kushan period",
+  "artworkType": "Sculpture",
+  "material": "red Sikri sandstone",
+  "dimensions": "Overall: 8.7 cm (3 7/16 in.)",
+  "credit": "Bequest of Mrs. Severance A. Millikin",
+  "provenance": "1969–1989: Severance A. [1895–1985] and Greta [Marguerite Steckerl] Millikin [1903–1989], Cleveland, OH, given to the Cleveland Museum of Art -> 1989–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1989.345",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/154768",
+  "sourceUpdated": "2026-05-29 08:01:01.373000",
+  "image": "https://openaccess-cdn.clevelandart.org/1989.345/1989.345_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 845,
+  "height": 893
+}

@@ -1,0 +1,23 @@
+{
+  "artworkID": 123467,
+  "accession": "1943.71",
+  "title": "Section of Monolithic Railing with Bather and Lotus Medallions",
+  "date": "c. 150–250 CE",
+  "begin": 150,
+  "end": 250,
+  "culture": "India, Mathura, Kushan period",
+  "artworkType": "Sculpture",
+  "material": "red sandstone",
+  "dimensions": "Overall: 53.3 x 45.8 cm (21 x 18 1/16 in.)",
+  "credit": "Purchase from the J. H. Wade Fund",
+  "provenance": "at least by 1942–43: (Heeramaneck Galleries, New York, NY, sold to the Cleveland Museum of Art) -> 1943–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1943.71",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/123467",
+  "sourceUpdated": "2026-05-29 06:21:13.309000",
+  "image": "https://openaccess-cdn.clevelandart.org/1943.71/1943.71_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 781,
+  "height": 893
+}

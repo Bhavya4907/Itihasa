@@ -1,0 +1,23 @@
+{
+  "artworkID": 137129,
+  "accession": "1961.94",
+  "title": "Shiva and Parvati",
+  "date": "c. 1020–40",
+  "begin": 1015,
+  "end": 1044,
+  "culture": "South India, Tamil Nadu, Viracholapuram",
+  "artworkType": "Sculpture",
+  "material": "bronze",
+  "dimensions": "Base: 21.6 x 79.5 x 24.9 cm (8 1/2 x 31 5/16 x 9 13/16 in.); Part 1: 81.9 x 48.7 cm (32 1/4 x 19 3/16 in.); Part 2: 65.1 x 16.5 cm (25 5/8 x 6 1/2 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1961: (William H. Wolff  [1906–1991], New York, NY, sold to the Cleveland Museum of Art) -> 1961–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1961.94",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/137129",
+  "sourceUpdated": "2026-10-07 12:13:19.498000",
+  "image": "https://openaccess-cdn.clevelandart.org/1961.94/1961.94_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 809,
+  "height": 893
+}

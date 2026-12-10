@@ -1,0 +1,23 @@
+{
+  "artworkID": 137128,
+  "accession": "1961.93",
+  "title": "Dancing Ganesha",
+  "date": "c. 1000",
+  "begin": 990,
+  "end": 1100,
+  "culture": "Central India, Madhya Pradesh",
+  "artworkType": "Sculpture",
+  "material": "sandstone",
+  "dimensions": "Overall: 61.3 cm (24 1/8 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1961: (Khalil Rabenou [1902–1961], New York, NY, sold to the Cleveland Museum of Art) -> 1961–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1961.93",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/137128",
+  "sourceUpdated": "2026-06-17 11:19:44.039000",
+  "image": "https://openaccess-cdn.clevelandart.org/1961.93/1961.93_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 678,
+  "height": 893
+}

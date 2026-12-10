@@ -1,0 +1,23 @@
+{
+  "artworkID": 159840,
+  "accession": "1997.151",
+  "title": "Siddhartha at the Bodhi Tree",
+  "date": "100s–200s CE",
+  "begin": 100,
+  "end": 299,
+  "culture": "Pakistan, Gandhara",
+  "artworkType": "Sculpture",
+  "material": "schist",
+  "dimensions": "Overall: 73.7 x 57.2 cm (29 x 22 1/2 in.)",
+  "credit": "Leonard C. Hanna Jr. Fund",
+  "provenance": "?–1997: (Bodhicitta, New York, NY, sold to the Cleveland Museum of Art) -> 1997–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1997.151",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/159840",
+  "sourceUpdated": "2026-11-19 13:19:02.631000",
+  "image": "https://openaccess-cdn.clevelandart.org/1997.151/1997.151_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 699,
+  "height": 900
+}

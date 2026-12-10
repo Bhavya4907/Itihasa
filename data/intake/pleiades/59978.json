@@ -1,0 +1,41 @@
+{
+  "id": "59978",
+  "uri": "https://pleiades.stoa.org/places/59978",
+  "title": "Palibothra",
+  "description": "A key ancient city of north central India, Palibothra reached its cultural peak during the third century BCE under Asoka.",
+  "placeTypes": [
+    "settlement"
+  ],
+  "reprPoint": {
+    "longitude": 85.13502,
+    "latitude": 25.614443
+  },
+  "names": [
+    {
+      "name": "Παλίβοθρα",
+      "language": "grc",
+      "start": -330,
+      "end": 640
+    },
+    {
+      "name": "Palimbothra",
+      "language": "",
+      "start": -330,
+      "end": -30
+    },
+    {
+      "name": "Palibotra",
+      "language": "la",
+      "start": 300,
+      "end": 640
+    }
+  ],
+  "bbox": [
+    85.13502,
+    25.614443,
+    85.13502,
+    25.614443
+  ],
+  "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+  "fetchedAt": "2026-12-10"
+}

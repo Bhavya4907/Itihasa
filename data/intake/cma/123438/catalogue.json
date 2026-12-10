@@ -1,0 +1,23 @@
+{
+  "artworkID": 123438,
+  "accession": "1943.661",
+  "title": "Naga (Serpent Divinity)",
+  "date": "300s CE",
+  "begin": 300,
+  "end": 399,
+  "culture": "India, Mathura, Kushan period",
+  "artworkType": "Sculpture",
+  "material": "sandstone",
+  "dimensions": "Overall: 67.3 cm (26 1/2 in.)",
+  "credit": "Purchase from the J. H. Wade Fund",
+  "provenance": "?-1943: (Heeramaneck Galleries, New York, NY, sold to the Cleveland Museum of Art) -> 1943-: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1943.661",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/123438",
+  "sourceUpdated": "2026-05-29 06:21:03.815000",
+  "image": "https://openaccess-cdn.clevelandart.org/1943.661/1943.661_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 573,
+  "height": 893
+}

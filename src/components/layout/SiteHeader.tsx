@@ -3,10 +3,29 @@
 import { localEditorialEnabled } from "@/config/release";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BookOpen, Globe, Menu, Moon, Search, Sun, User, X } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { useThemeSettings } from "@/components/providers/ThemeProvider";
+
+interface HeaderSuggestion {
+  slug: string;
+  canonicalName: string;
+  entityType: string;
+  displayDate: string;
+}
+
+function getSuggestionHref(hit: HeaderSuggestion): string {
+  if (hit.entityType === "object") return `/museum/${hit.slug}`;
+  if (
+    hit.entityType === "inscription" ||
+    hit.entityType === "manuscript" ||
+    hit.entityType === "document"
+  ) {
+    return `/archive/${hit.slug}`;
+  }
+  return `/encyclopedia/${hit.slug}`;
+}
 
 export function SiteHeader() {
   const pathname = usePathname();
@@ -14,10 +33,43 @@ export function SiteHeader() {
   const { theme, toggleTheme, locale, setLocale } = useThemeSettings();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchValue, setSearchValue] = useState("");
+  const [suggestions, setSuggestions] = useState<HeaderSuggestion[]>([]);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+
+  useEffect(() => {
+    const trimmed = searchValue.trim();
+    if (trimmed.length < 2) {
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(
+          `/api/search?q=${encodeURIComponent(trimmed)}&limit=6`,
+          { signal: controller.signal }
+        );
+        if (!res.ok) return;
+        const json = await res.json();
+        if (!controller.signal.aborted) {
+          setSuggestions(json.hits ?? []);
+          setDropdownOpen(true);
+        }
+      } catch {
+        // ignore abort or network errors on passive autocomplete
+      }
+    }, 180);
+
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
+  }, [searchValue]);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const q = searchValue.trim();
+    setDropdownOpen(false);
     if (q) {
       router.push(`/search?q=${encodeURIComponent(q)}`);
       setMobileOpen(false);
@@ -57,9 +109,24 @@ export function SiteHeader() {
             <input
               type="search"
               value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
+              onFocus={() => {
+                if (searchValue.trim().length >= 2 && suggestions.length > 0) setDropdownOpen(true);
+              }}
+              onBlur={() => setDropdownOpen(false)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape") setDropdownOpen(false);
+              }}
+              onChange={(e) => {
+                const val = e.target.value;
+                setSearchValue(val);
+                if (val.trim().length < 2) {
+                  setSuggestions([]);
+                  setDropdownOpen(false);
+                }
+              }}
               placeholder="Search rulers, sites, years (e.g. 261 BCE), scripts..."
               aria-label="Search historical records"
+              aria-autocomplete="list"
               className="w-full border border-[var(--border-hairline)] bg-[var(--bg-ivory)] py-1.5 pl-9 pr-16 text-xs text-[var(--text-ink)] placeholder:text-[var(--text-ink-muted)] focus:border-[var(--accent-terracotta)] focus:outline-none"
             />
             <button
@@ -68,6 +135,45 @@ export function SiteHeader() {
             >
               Find
             </button>
+
+            {dropdownOpen && suggestions.length > 0 ? (
+              <div
+                role="listbox"
+                aria-label="Quick search matches"
+                className="absolute left-0 right-0 top-full z-50 mt-1 border border-[var(--border-strong)] bg-[var(--bg-ivory)] shadow-lg"
+              >
+                {suggestions.map((hit) => (
+                  <button
+                    key={hit.slug}
+                    type="button"
+                    onMouseDown={(e) => {
+                      e.preventDefault();
+                      setDropdownOpen(false);
+                      router.push(getSuggestionHref(hit));
+                    }}
+                    className="flex w-full items-center justify-between gap-2 border-b border-[var(--border-hairline)] px-3 py-2 text-left text-xs last:border-b-0 hover:bg-[var(--bg-parchment)]"
+                  >
+                    <span className="truncate font-medium text-[var(--text-ink)]">
+                      {hit.canonicalName}
+                    </span>
+                    <span className="shrink-0 text-[10px] uppercase tracking-wider text-[var(--text-ink-muted)]">
+                      {hit.entityType.replaceAll("_", " ")} · {hit.displayDate}
+                    </span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  onMouseDown={(e) => {
+                    e.preventDefault();
+                    setDropdownOpen(false);
+                    router.push(`/search?q=${encodeURIComponent(searchValue.trim())}`);
+                  }}
+                  className="block w-full bg-[var(--bg-parchment)] px-3 py-1.5 text-left text-[11px] font-medium uppercase tracking-wider text-[var(--accent-terracotta)] hover:underline"
+                >
+                  See all results for &ldquo;{searchValue.trim()}&rdquo; →
+                </button>
+              </div>
+            ) : null}
           </div>
         </form>
 

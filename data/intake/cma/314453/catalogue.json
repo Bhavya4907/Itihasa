@@ -1,0 +1,23 @@
+{
+  "artworkID": 314453,
+  "accession": "2018.148",
+  "title": "Equestrian Portrait of Maharana Raj Singh II of Mewar (r. 1755–62)",
+  "date": "c. 1760",
+  "begin": 1754,
+  "end": 1762,
+  "culture": "Northwestern India, Rajasthan, Rajput Kingdom of Mewar",
+  "artworkType": "Painting",
+  "material": "Gum tempera and gold on paper",
+  "dimensions": "40 x 28 cm (15 3/4 x 11 in.)",
+  "credit": "Purchase and partial gift from the Catherine and Ralph Benkaim Collection; Severance and Greta Millikin Purchase Fund",
+  "provenance": "2007-2018: Catherine Glynn Benkaim and Barbara Timmer, Beverly Hills, CA, partial sale and gift to the Cleveland Museum of Art -> 2018-: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/2018.148",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/314453",
+  "sourceUpdated": "2026-05-29 08:55:33.090000",
+  "image": "https://openaccess-cdn.clevelandart.org/2018.148/2018.148_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 651,
+  "height": 900
+}

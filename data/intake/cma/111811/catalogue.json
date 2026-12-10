@@ -1,0 +1,23 @@
+{
+  "artworkID": 111811,
+  "accession": "1930.331",
+  "title": "Nataraja, Shiva as the Lord of Dance",
+  "date": "1000s",
+  "begin": 1000,
+  "end": 1099,
+  "culture": "South India, Tamil Nadu, Chola period (900–1200s)",
+  "artworkType": "Sculpture",
+  "material": "Bronze",
+  "dimensions": "Overall: 113 x 102 x 30 cm (44 1/2 x 40 3/16 x 11 13/16 in.); Base: 35 x 24 cm (13 3/4 x 9 7/16 in.)",
+  "credit": "Purchase from the J. H. Wade Fund",
+  "provenance": "?–1930: (C.T. Loo 盧芹齋 [1880–1957], New York, NY, sold to the Cleveland Museum of Art) -> 1930-: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1930.331",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/111811",
+  "sourceUpdated": "2026-12-10 16:15:56.661000",
+  "image": "https://openaccess-cdn.clevelandart.org/1930.331/1930.331_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 804,
+  "height": 900
+}

@@ -20,6 +20,13 @@
 .env.test.local
 .env.production.local
 
+# Generated SQL exports & deploy folders
+/.vercel
+*.sql
+
+# Duplicate staged WebP copies (served WebPs live under public/collection/)
+data/intake/cma/*/object.webp
+
 # OS & Editor artifacts
 .DS_Store
 Thumbs.db

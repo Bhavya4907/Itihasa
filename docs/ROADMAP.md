@@ -74,12 +74,21 @@
 - [x] Public `/changelog` & `/roadmap` pages and distinct review-tier indicators (`Draft` vs `Source-checked` vs `Independently reviewed`)
 - [x] Vitest unit & integration test suites (`tests/unit/*.test.ts`) + Playwright end-to-end suites (`tests/e2e/itihasa.spec.ts`, `tests/e2e/public-release.spec.ts`)
 
+### Edition 0.4 — Historical Depth & Discovery
+- [x] Systematic historical coverage matrix diagnostic (`scripts/coverage-matrix.ts`, `npm run coverage:matrix`) confirming all 26 `EntityKind` categories represented
+- [x] Repeatable open-access pipelines for Cleveland Museum of Art CC0 (`scripts/import-cma-batch.mjs`), Wikimedia Commons CC/PD plates (`scripts/import-wikimedia.mjs`), and Pleiades Gazetteer (`scripts/import-pleiades.mjs`) scaling corpus to **335 verified entities**, **268 sources**, and **275 illustrated entries** (269 photographs)
+- [x] Added intellectual history, language, philosophy, medicine, prehistory, and regional records across Attirampakkam, Rakhigarhi, Inamgaon, Arikamedu, Sanchi, Sarnath, Bodh Gaya, Kanchipuram, Khajuraho, Kamarupa, Kamakhya, Tabo Monastery, Martand Sun Temple, Konark, Elephanta, Shravanabelagola, Anuradhapura, Polonnaruwa, *Isdhoo Loamaafaanu* (1194 CE Maldives), *Sushruta Samhita*, Prayag Prashasti, Aihole Prashasti, Hathigumpha, 1857 Uprising, Pandita Ramabai, Rabindranath Tagore, and Green Revolution
+- [x] Expanded verified Knowledge Graph to **204 cited relationships** (`src/data/seed/relationships-expanded.ts`) + cross-linked `<RelatedRecordsSection />` recommendations (`src/lib/relations.ts`) across `/encyclopedia/[slug]`, `/museum/[slug]`, and `/archive/[slug]`
+- [x] Simplified public copy across Atlas, Debates, Research, Explore, Places, and Knowledge Graph; added live header autocomplete dropdown, media/verification-tier search filters, and Surprise Historical Record discovery
+- [x] Completed PostgreSQL + PostGIS readiness: public RLS policies and spatial RPCs (`supabase/migrations/0004_public_read_and_postgis_rpcs.sql`), optional runtime Supabase adapter (`src/lib/supabase/client.ts`, `src/lib/data/postgres-repository.ts`, `ITIHASA_DATA_MODE=supabase`), proximity endpoint (`/api/atlas/nearby`), and full transactional SQL export (`scripts/export-seed-sql.ts`)
+- [x] Automated corpus & link integrity test suite (`tests/unit/integrity-audit.test.ts`) checking zero broken slugs, zero missing citations/images/attributions, zero invalid dates, and valid PostGIS ring closures
+
 ---
 
 ## Remaining / Future Expansion Items
 
-- [ ] Implement the authenticated hosted repository and complete corpus import, apply migrations 0001–0003 in staging, and verify a backup restore before enabling editorial access.
-- [ ] Configure institutional API ingestion sync jobs (DHARMA epigraphic corpus, ASI open monuments, Wikimedia Commons CC0/CC-BY plates)
+- [ ] Provision hosted PostgreSQL + PostGIS project with migrations `0001`–`0004`, execute transactional SQL import (`npm run seed:export-sql`), and rehearse fresh backup/restore in staging
+- [ ] Scale from 335 toward 500+ verified records via DHARMA / Epigraphia Indica TEI-XML and regional archive pipelines
 - [ ] Engage external subject-matter peer reviewers to populate verified `independentReview` reports
 - [ ] Populate full localized article translations (`entity_translations`) beyond English primary prose and native script excerpts
 - [ ] Enable `NEXT_PUBLIC_ENABLE_AI_ASSISTANT=true` once connected to a deterministic citation-grounded RAG vector store

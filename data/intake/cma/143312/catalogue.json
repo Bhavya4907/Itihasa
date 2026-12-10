@@ -1,0 +1,23 @@
+{
+  "artworkID": 143312,
+  "accession": "1967.243.a",
+  "title": "Punch-Marked Coin",
+  "date": "400–300 BCE",
+  "begin": -400,
+  "end": -300,
+  "culture": "India, Rajasthan, Maurya period (322–185 BCE)",
+  "artworkType": "Coins",
+  "material": "silver",
+  "dimensions": "Overall: 1.4 x 1.2 cm (9/16 x 1/2 in.)",
+  "credit": "Gift of Sri B. D. Dwivedi",
+  "provenance": "?-1967: Sri B. D. Dwivedi given to the Cleveland Museum of Art -> 1967-: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1967.243.a",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/143312",
+  "sourceUpdated": "2026-05-29 07:22:04.073000",
+  "image": "https://openaccess-cdn.clevelandart.org/1967.243.a/1967.243.a_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 960,
+  "height": 684
+}

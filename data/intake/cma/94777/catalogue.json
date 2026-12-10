@@ -1,0 +1,23 @@
+{
+  "artworkID": 94777,
+  "accession": "1915.342.2",
+  "title": "Earring with Vishnu Riding Garuda",
+  "date": "1600s or 1700s",
+  "begin": 1600,
+  "end": 1799,
+  "culture": "Nepal, Kathmandu Valley",
+  "artworkType": "Jewelry",
+  "material": "Gold set with precious and semiprecious stones",
+  "dimensions": "Overall: 2.5 cm (1 in.)",
+  "credit": "Gift of Mr. and Mrs. J. H. Wade",
+  "provenance": "",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1915.342.2",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/94777",
+  "sourceUpdated": "2026-09-12 11:31:21.996000",
+  "image": "https://openaccess-cdn.clevelandart.org/1915.342.2/1915.342.2_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 675,
+  "height": 900
+}

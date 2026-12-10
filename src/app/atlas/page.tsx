@@ -42,7 +42,7 @@ export default async function AtlasPage({
           Interactive Historical Atlas of the Subcontinent
         </h1>
         <p className="mt-3 max-w-3xl text-base text-[var(--text-ink-muted)]">
-          Explore shifting spheres of influence, ancient cities, trade highways, river valleys, and oceanic routes across BCE and CE horizons. Dotted and dashed strokes explicitly mark approximate, reconstructed, and disputed extents rather than fabricating crisp modern borders.
+          Explore shifting spheres of influence, ancient cities, trade highways, river valleys, and sea lanes across BCE and CE dates. Dotted and dashed lines distinguish approximate, reconstructed, and contested territories so uncertain historical boundaries are never shown as rigid modern borders.
         </p>
       </div>
 

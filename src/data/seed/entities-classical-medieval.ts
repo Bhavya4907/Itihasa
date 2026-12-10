@@ -547,6 +547,10 @@ export const CLASSICAL_MEDIEVAL_ENTITIES: HistoricalEntity[] = [
       modernAdminArea: "Vijayanagara District, Karnataka",
       latitude: 15.335,
       longitude: 76.46,
+      coordinateSource: {
+        title: "UNESCO World Heritage Centre, property 241 (Wikidata Q26732)",
+        url: "https://whc.unesco.org/en/list/241/maps/",
+      },
       conservationStatus: "UNESCO World Heritage Site (Hampi Group of Monuments).",
       unescoStatus: "World Heritage Site",
     },

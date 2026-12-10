@@ -2,8 +2,10 @@
 
 import { localEditorialEnabled } from "@/config/release";
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Search, BookmarkPlus } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { Search, BookmarkPlus, Compass } from "lucide-react";
 import { REGION_LABELS } from "@/data/seed";
 import { HISTORICAL_ERAS } from "@/lib/chronology";
 import { CertaintyBadge } from "@/components/ui/CertaintyBadge";
@@ -19,6 +21,10 @@ interface SearchHitPayload {
   summary: string;
   score: number;
   matchedFields: string[];
+  hasMedia?: boolean;
+  thumbUrl?: string;
+  sourceChecked?: boolean;
+  independentlyReviewed?: boolean;
 }
 
 export function SearchExplorerClient({
@@ -30,6 +36,8 @@ export function SearchExplorerClient({
   initialYear = "",
   initialTopic = "",
   initialLanguage = "",
+  initialHasMedia = false,
+  initialTier = "all",
 }: {
   initialResults: { hits: SearchHitPayload[]; groupedCounts: Record<string, number> };
   initialQuery?: string;
@@ -39,7 +47,10 @@ export function SearchExplorerClient({
   initialYear?: string;
   initialTopic?: string;
   initialLanguage?: string;
+  initialHasMedia?: boolean;
+  initialTier?: string;
 }) {
+  const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
   const [entityType, setEntityType] = useState(initialType);
   const [eraKey, setEraKey] = useState(initialEra);
@@ -47,6 +58,8 @@ export function SearchExplorerClient({
   const [yearInput, setYearInput] = useState(initialYear);
   const [topicInput, setTopicInput] = useState(initialTopic);
   const [languageInput, setLanguageInput] = useState(initialLanguage);
+  const [hasMediaOnly, setHasMediaOnly] = useState(initialHasMedia);
+  const [verificationTier, setVerificationTier] = useState(initialTier);
   const [hits, setHits] = useState<SearchHitPayload[]>(initialResults.hits);
   const [groupedCounts, setGroupedCounts] = useState<Record<string, number>>(initialResults.groupedCounts);
   const [loading, setLoading] = useState(false);
@@ -78,6 +91,8 @@ export function SearchExplorerClient({
       topic: string;
       language: string;
       year: string;
+      hasMedia: boolean;
+      tier: string;
     }>
   ) => {
     const effectiveQ = (overrides?.q ?? query).trim();
@@ -87,6 +102,8 @@ export function SearchExplorerClient({
     const effectiveTopic = (overrides?.topic ?? topicInput).trim();
     const effectiveLanguage = (overrides?.language ?? languageInput).trim();
     const effectiveYear = (overrides?.year ?? yearInput).trim();
+    const effectiveHasMedia = overrides?.hasMedia ?? hasMediaOnly;
+    const effectiveTier = overrides?.tier ?? verificationTier;
 
     pending.current?.abort();
     const controller = new AbortController();
@@ -104,6 +121,8 @@ export function SearchExplorerClient({
       if (effectiveTopic) urlParams.set("topic", effectiveTopic);
       if (effectiveLanguage) urlParams.set("language", effectiveLanguage);
       if (effectiveYear) urlParams.set("year", effectiveYear);
+      if (effectiveHasMedia) urlParams.set("hasMedia", "true");
+      if (effectiveTier !== "all") urlParams.set("tier", effectiveTier);
 
       const apiParams = new URLSearchParams(urlParams);
       if (saveQuery) apiParams.set("save", "true");
@@ -142,6 +161,8 @@ export function SearchExplorerClient({
     setYearInput("");
     setTopicInput("");
     setLanguageInput("");
+    setHasMediaOnly(false);
+    setVerificationTier("all");
     runSearch(false, {
       q: "",
       entityType: "all",
@@ -150,7 +171,15 @@ export function SearchExplorerClient({
       year: "",
       topic: "",
       language: "",
+      hasMedia: false,
+      tier: "all",
     });
+  };
+
+  const openSurpriseRecord = () => {
+    if (hits.length === 0) return;
+    const randomPick = hits[Math.floor(Math.random() * hits.length)];
+    router.push(resolveHitHref(randomPick));
   };
 
 
@@ -297,7 +326,53 @@ export function SearchExplorerClient({
           </label>
         </div>
 
-        {(query || entityType !== "all" || eraKey !== "all" || region !== "all" || yearInput || topicInput || languageInput) ? (
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-3 text-xs">
+          <div className="flex flex-wrap items-center gap-4">
+            <label className="flex items-center gap-2 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={hasMediaOnly}
+                onChange={(e) => {
+                  const val = e.target.checked;
+                  setHasMediaOnly(val);
+                  runSearch(false, { hasMedia: val });
+                }}
+              />
+              <span>With photographs &amp; plates only</span>
+            </label>
+
+            <label className="flex items-center gap-2">
+              <span className="uppercase tracking-wider text-[var(--text-ink-muted)]">
+                Verification:
+              </span>
+              <select
+                value={verificationTier}
+                onChange={(e) => {
+                  const tier = e.target.value;
+                  setVerificationTier(tier);
+                  runSearch(false, { tier });
+                }}
+                className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2 py-1"
+              >
+                <option value="all">All Published Records</option>
+                <option value="source_checked">Source-Checked Catalogs</option>
+                <option value="reviewed">Independently Reviewed</option>
+              </select>
+            </label>
+          </div>
+
+          <button
+            type="button"
+            disabled={hits.length === 0}
+            onClick={openSurpriseRecord}
+            className="inline-flex items-center gap-1.5 border border-[var(--border-strong)] bg-[var(--bg-parchment)] px-3 py-1.5 font-medium uppercase tracking-wider hover:border-[var(--accent-terracotta)] disabled:opacity-50"
+          >
+            <Compass className="h-3.5 w-3.5 text-[var(--accent-terracotta)]" />
+            Surprise Historical Record
+          </button>
+        </div>
+
+        {(query || entityType !== "all" || eraKey !== "all" || region !== "all" || yearInput || topicInput || languageInput || hasMediaOnly || verificationTier !== "all") ? (
           <div className="flex items-center justify-between pt-1 text-xs">
             <span className="text-[var(--text-ink-muted)]">
               Showing {hits.length} matching record{hits.length === 1 ? "" : "s"}
@@ -358,23 +433,42 @@ export function SearchExplorerClient({
                 <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] uppercase tracking-wider text-[var(--text-ink-muted)]">
                   <span>
                     {hit.entityType.replaceAll("_", " ")} · {hit.permanentId}
+                    {hit.sourceChecked ? " · Source-checked" : ""}
                   </span>
                   <CertaintyBadge certainty={hit.certainty} />
                 </div>
-                <h2 className="mt-2 font-editorial text-2xl font-semibold">
-                  <Link
-                    href={resolveHitHref(hit)}
-                    className="hover:text-[var(--accent-terracotta)]"
-                  >
-                    {hit.canonicalName}
-                  </Link>
-                </h2>
-                {hit.nativeName ? (
-                  <p className="text-sm text-[var(--text-ink-muted)]">{hit.nativeName}</p>
-                ) : null}
-                <p className="mt-1 text-xs font-medium text-[var(--accent-terracotta)]">
-                  {hit.displayDate}
-                </p>
+                <div className="mt-2 flex gap-3.5">
+                  {hit.thumbUrl ? (
+                    <Link
+                      href={resolveHitHref(hit)}
+                      className="relative h-20 w-20 shrink-0 overflow-hidden border border-[var(--border-hairline)] bg-[var(--bg-parchment)]"
+                    >
+                      <Image
+                        src={hit.thumbUrl}
+                        alt={hit.canonicalName}
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    </Link>
+                  ) : null}
+                  <div className="min-w-0 flex-1">
+                    <h2 className="font-editorial text-2xl font-semibold leading-snug">
+                      <Link
+                        href={resolveHitHref(hit)}
+                        className="hover:text-[var(--accent-terracotta)]"
+                      >
+                        {hit.canonicalName}
+                      </Link>
+                    </h2>
+                    {hit.nativeName ? (
+                      <p className="text-sm text-[var(--text-ink-muted)]">{hit.nativeName}</p>
+                    ) : null}
+                    <p className="mt-1 text-xs font-medium text-[var(--accent-terracotta)]">
+                      {hit.displayDate}
+                    </p>
+                  </div>
+                </div>
                 <p className="mt-2 text-sm leading-relaxed text-[var(--text-ink-muted)]">
                   {hit.summary}
                 </p>

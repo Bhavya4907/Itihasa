@@ -1,0 +1,30 @@
+{
+  "id": "308085066",
+  "uri": "https://pleiades.stoa.org/places/308085066",
+  "title": "Ajanta Caves",
+  "description": "The Ajanta Caves are among the earliest Buddhist cave monuments and date from the second and first centuries B.C. During the Gupta period (fifth and sixth centuries A.D.), additional decorated caves were added to the group.",
+  "placeTypes": [
+    "sanctuary",
+    "cave"
+  ],
+  "reprPoint": {
+    "longitude": 75.7007458984884,
+    "latitude": 20.552562348137844
+  },
+  "names": [
+    {
+      "name": "Ajanta Caves",
+      "language": "en",
+      "start": 1700,
+      "end": 2100
+    }
+  ],
+  "bbox": [
+    75.6991307,
+    20.5512361,
+    75.7027093,
+    20.5536617
+  ],
+  "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+  "fetchedAt": "2026-12-10"
+}

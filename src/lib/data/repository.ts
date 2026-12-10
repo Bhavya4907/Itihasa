@@ -1,4 +1,6 @@
 import { localEditorialEnabled } from "@/config/release";
+import { fetchPublishedEntitiesFromPostgres } from "@/lib/data/postgres-repository";
+import { isSupabaseConfigured } from "@/lib/supabase/client";
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import {
@@ -34,7 +36,7 @@ import type {
   VerificationStage,
 } from "@/types/historical";
 
-export type DataBackendMode = "curated" | "local";
+export type DataBackendMode = "curated" | "local" | "supabase";
 export { REGION_LABELS };
 
 export interface LocalMutableStore {
@@ -85,6 +87,9 @@ const DEFAULT_STORE: LocalMutableStore = {
 };
 
 export function getActiveDataMode(): DataBackendMode {
+  if (process.env.ITIHASA_DATA_MODE === "supabase" && isSupabaseConfigured()) {
+    return "supabase";
+  }
   return localEditorialEnabled ? "local" : "curated";
 }
 
@@ -159,6 +164,12 @@ function mergeEntitiesWithOverrides(
 export async function getAllEntities(options?: {
   includeDrafts?: boolean;
 }): Promise<HistoricalEntity[]> {
+  if (getActiveDataMode() === "supabase") {
+    const remote = await fetchPublishedEntitiesFromPostgres();
+    if (remote && remote.length > 0) {
+      return remote;
+    }
+  }
   if (!localEditorialEnabled) {
     return SEED_ENTITIES.filter((entity) => entity.verificationStatus === "published");
   }

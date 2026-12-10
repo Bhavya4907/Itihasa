@@ -1,0 +1,23 @@
+{
+  "artworkID": 149965,
+  "accession": "1980.194",
+  "title": "Vishnu",
+  "date": "800s",
+  "begin": 800,
+  "end": 899,
+  "culture": "Nepal",
+  "artworkType": "Sculpture",
+  "material": "schist",
+  "dimensions": "Overall: 43.8 cm (17 1/4 in.)",
+  "credit": "The Severance and Greta Millikin Purchase Fund",
+  "provenance": "?–1980: (Spink & Son, Ltd., London, England, sold to the Cleveland Museum of Art) -> 1980–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1980.194",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/149965",
+  "sourceUpdated": "2026-05-29 07:44:21.614000",
+  "image": "https://openaccess-cdn.clevelandart.org/1980.194/1980.194_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 620,
+  "height": 893
+}

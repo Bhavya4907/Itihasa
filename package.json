@@ -16,7 +16,11 @@
     "audit:public": "node scripts/audit-public.mjs",
     "import:met": "node scripts/import-met.mjs",
     "import:cma": "node scripts/import-cleveland.mjs",
+    "import:cma-batch": "node scripts/import-cma-batch.mjs",
+    "import:wikimedia": "node scripts/import-wikimedia.mjs",
+    "import:pleiades": "node scripts/import-pleiades.mjs",
     "verify:corpus": "tsx scripts/verify-corpus.ts",
+    "coverage:matrix": "tsx scripts/coverage-matrix.ts",
     "seed:export-sql": "tsx scripts/export-seed-sql.ts"
   },
   "dependencies": {

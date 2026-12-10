@@ -1,0 +1,23 @@
+{
+  "artworkID": 111806,
+  "accession": "1930.328",
+  "title": "Foreigners and Non-Buddhists Drink, Dance, and Play Music, from a Buddhist Stupa Site",
+  "date": "c. 100 CE",
+  "begin": 1,
+  "end": 150,
+  "culture": "Pakistan, Gandhara, Buner area, early Kushan period",
+  "artworkType": "Sculpture",
+  "material": "schist",
+  "dimensions": "Overall: 49.6 x 150.5 cm (19 1/2 x 59 1/4 in.); First Section: 17.1 x 44.5 cm (6 3/4 x 17 1/2 in.); Second Section: 16.5 x 53 cm (6 1/2 x 20 7/8 in.); Third Section: 16 x 53 cm (6 5/16 x 20 7/8 in.)",
+  "credit": "Dudley P. Allen Fund",
+  "provenance": "?–1930: (Spink & Son, Ltd., London, UK, sold to the Cleveland Museum of Art) -> 1930–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1930.328",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/111806",
+  "sourceUpdated": "2026-06-16 11:13:04.678000",
+  "image": "https://openaccess-cdn.clevelandart.org/1930.328/1930.328_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 824,
+  "height": 900
+}

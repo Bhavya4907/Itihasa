@@ -28,15 +28,27 @@ const ROADMAP_STAGES = [
     ],
   },
   {
-    phase: "Phase 2 · Active Priority",
-    title: "Institutional Open-Access & Regional Collections",
-    status: "Ongoing",
+    phase: "Phase 2 · Completed Milestone (Edition 0.4)",
+    title: "335-Record Corpus, Institutional Pipelines & Connected Discovery",
+    status: "Delivered",
     summary:
-      "Expand representation for underrepresented historical regions—especially the Northeast, Himalayan valleys, central tribal belts, Deccan courts, and Indian Ocean islands.",
+      "Covered all 26 historical entity types and expanded Northeast, Deccan, Himalayan, Central Indian, coastal Tamilakam, Sri Lankan, and Maldivian holdings backed by open-license imagery and 204 knowledge-graph links.",
     milestones: [
-      "Replicable ingestion pipelines for The Met Open Access, Cleveland Museum of Art CC0, and Pleiades",
-      "Upcoming adapters for Epigraphia Indica / DHARMA TEI-XML corpora and museum textile/numismatic archives",
-      "Prioritize vernacular and original-script documentation alongside scholarly translations",
+      "Automated Cleveland Museum of Art CC0, Wikimedia Commons CC/PD, and Pleiades Historical Gazetteer pipelines",
+      "Unified Connected Museum Objects, Sites & Records recommendations on Encyclopedia, Museum, and Archive pages",
+      "Added live header search autocomplete, verification-tier filters, and PostgreSQL/PostGIS RLS + spatial RPC support",
+    ],
+  },
+  {
+    phase: "Phase 3 · Ongoing",
+    title: "Toward 500 Verified Records & Epigraphia / DHARMA Adapters",
+    status: "In Progress",
+    summary:
+      "Continue scaling toward 500 source-checked historical records across underrepresented regions, regional literatures, and primary inscriptions while preserving strict editorial checks.",
+    milestones: [
+      "Add dedicated TEI-XML ingestion adapters for open South Asian inscription series (Epigraphia Indica, DHARMA)",
+      "Continue expanding Deccan Sultanates, Northeast polities, Punjab, Odisha, and island records",
+      "Invite external specialist peer reviewers to populate independentReview verification tiers",
     ],
   },
   {

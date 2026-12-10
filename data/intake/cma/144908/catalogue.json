@@ -1,0 +1,23 @@
+{
+  "artworkID": 144908,
+  "accession": "1970.12",
+  "title": "Mother Goddess",
+  "date": "c. 600",
+  "begin": 500,
+  "end": 650,
+  "culture": "Northwestern India, Rajasthan, Udaipur District",
+  "artworkType": "Sculpture",
+  "material": "schist",
+  "dimensions": "Overall: 79.4 x 23.2 cm (31 1/4 x 9 1/8 in.)",
+  "credit": "Purchase from the J. H. Wade Fund",
+  "provenance": "1968–1970: (Doris and Ed Wiener, New York, NY -> 1970–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1970.12",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/144908",
+  "sourceUpdated": "2026-12-10 16:18:54.059000",
+  "image": "https://openaccess-cdn.clevelandart.org/1970.12/1970.12_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 594,
+  "height": 893
+}

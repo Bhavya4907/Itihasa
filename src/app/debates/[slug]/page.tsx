@@ -56,7 +56,7 @@ export default async function DebateDetailPage({
 
       <header className="border-b border-[var(--border-strong)] pb-6 space-y-3">
         <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent-terracotta)]">
-          Historiography Dossier
+          Historical Debate &amp; Evidence
         </p>
         <h1 className="font-editorial text-4xl font-semibold sm:text-5xl">
           {debate.title}
@@ -68,7 +68,7 @@ export default async function DebateDetailPage({
         <section className="space-y-6">
           <div className="archival-surface border-l-4 border-l-[var(--accent-forest)] p-6">
             <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--accent-forest)]">
-              Proportional Scholarly Consensus
+              Where Historians Largely Agree
             </h2>
             <p className="mt-2 text-base leading-relaxed">
               {debate.consensusSpectrum.consensusSummary}
@@ -92,7 +92,7 @@ export default async function DebateDetailPage({
                 <h3 className="font-editorial text-xl font-semibold">{pos.label}</h3>
                 <p className="text-xs leading-relaxed">{pos.summary}</p>
                 <p className="border-t border-[var(--border-hairline)] pt-2 text-[11px] text-[var(--text-ink-muted)]">
-                  <strong>Evidence Base:</strong> {pos.evidenceBase}
+                  <strong>Supporting Evidence:</strong> {pos.evidenceBase}
                 </p>
               </div>
             ))}

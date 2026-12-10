@@ -1,0 +1,23 @@
+{
+  "artworkID": 150048,
+  "accession": "1980.26",
+  "title": "Monkey General Hanuman",
+  "date": "c. 1000",
+  "begin": 990,
+  "end": 1010,
+  "culture": "Southern India, Chola period (900s–1200s)",
+  "artworkType": "Sculpture",
+  "material": "bronze",
+  "dimensions": "height: 58.4 cm (23 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1980: (Spink & Son, Ltd., London, England, sold to the Cleveland Museum of Art) -> 1980–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1980.26",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/150048",
+  "sourceUpdated": "2026-08-03 14:20:16.521000",
+  "image": "https://openaccess-cdn.clevelandart.org/1980.26/1980.26_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 640,
+  "height": 893
+}

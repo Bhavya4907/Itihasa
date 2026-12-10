@@ -1,0 +1,23 @@
+{
+  "artworkID": 162094,
+  "accession": "2001.45",
+  "title": "Krishna Lifting Mount Govardhan",
+  "date": "c. 1780–90",
+  "begin": 1775,
+  "end": 1795,
+  "culture": "Northern India, Himachal Pradesh, Pahari Kingdom of Kangra",
+  "artworkType": "Painting",
+  "material": "gum tempera and gold on paper",
+  "dimensions": "Image: 20.6 x 14 cm (8 1/8 x 5 1/2 in.); with borders: 21.6 x 15.2 cm (8 1/2 x 6 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–2001: (Kalesan Natesan, London, England, sold to the Cleveland Museum of Art) -> 2001–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/2001.45",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/162094",
+  "sourceUpdated": "2026-06-11 12:17:40.323000",
+  "image": "https://openaccess-cdn.clevelandart.org/2001.45/2001.45_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 656,
+  "height": 900
+}

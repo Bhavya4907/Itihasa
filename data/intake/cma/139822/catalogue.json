@@ -1,0 +1,23 @@
+{
+  "artworkID": 139822,
+  "accession": "1963.580",
+  "title": "Standing Vishnu",
+  "date": "late 500s",
+  "begin": 575,
+  "end": 599,
+  "culture": "Northern India, Mathura, late Gupta period (320–647)",
+  "artworkType": "Sculpture",
+  "material": "red sandstone",
+  "dimensions": "Overall: 109.2 x 24.1 cm (43 x 9 1/2 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1963: (Robert H. Ellsworth [1929-2014], New York, NY, sold to the Cleveland Museum of Art) -> 1963–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1963.580",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/139822",
+  "sourceUpdated": "2026-11-25 12:18:12.968000",
+  "image": "https://openaccess-cdn.clevelandart.org/1963.580/1963.580_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 608,
+  "height": 893
+}

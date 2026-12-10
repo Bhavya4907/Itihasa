@@ -12,11 +12,13 @@ import {
   REGION_LABELS,
 } from "@/lib/data/repository";
 import { formatCertaintyLabel } from "@/lib/chronology";
+import { getRelatedEntities } from "@/lib/relations";
 import { toDublinCoreMetadata, toEntityJsonLd } from "@/lib/interoperability";
 import { BookmarkButton } from "@/components/ui/BookmarkButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CertaintyBadge, VerificationBadge } from "@/components/ui/CertaintyBadge";
 import { RecordCitation } from "@/components/ui/RecordCitation";
+import { RelatedRecordsSection } from "@/components/ui/RelatedRecordsSection";
 import { SourceCitationList } from "@/components/ui/SourceCitationList";
 import { DeepZoomPlateViewer } from "@/components/explorers/DeepZoomPlateViewer";
 import { EntityDiscussionPanel } from "@/components/discussions/EntityDiscussionPanel";
@@ -53,9 +55,11 @@ export default async function EncyclopediaEntityPage({
   const catalog = getStaticCatalogData();
   const discussionThreads = localEditorialEnabled ? await getDiscussionThreads({ targetSlug: entity.slug }) : [];
 
-  const entityMap = new Map(allEntities.map((e) => [e.slug, e]));
-  const relatedEdges = catalog.relationships.filter(
-    (r) => r.sourceSlug === entity.slug || r.targetSlug === entity.slug
+  const relatedRecommendations = getRelatedEntities(
+    entity,
+    allEntities,
+    catalog.relationships,
+    6
   );
 
   const jsonLd = toEntityJsonLd(entity, siteConfig.url);
@@ -303,47 +307,11 @@ export default async function EncyclopediaEntityPage({
           </section>
 
           {/* Related Entities */}
-          {relatedEdges.length > 0 ? (
-            <section className="space-y-3">
-              <div className="flex items-baseline justify-between">
-                <h2 className="font-editorial text-3xl font-semibold">
-                  Related Entities (Knowledge Graph)
-                </h2>
-                <Link
-                  href={`/research?focus=${entity.slug}`}
-                  className="text-xs uppercase tracking-wider text-[var(--accent-terracotta)] hover:underline"
-                >
-                  Open Interactive Graph →
-                </Link>
-              </div>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {relatedEdges.map((edge) => {
-                  const otherSlug =
-                    edge.sourceSlug === entity.slug ? edge.targetSlug : edge.sourceSlug;
-                  const other = entityMap.get(otherSlug);
-                  if (!other) return null;
-                  return (
-                    <Link
-                      key={edge.id}
-                      href={`/encyclopedia/${other.slug}`}
-                      className="archival-surface p-4 hover:border-[var(--accent-terracotta)]"
-                    >
-                      <span className="text-[10px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
-                        {edge.relationshipType.replaceAll("_", " ")}{" "}
-                        {edge.dateLabel ? `· ${edge.dateLabel}` : ""}
-                      </span>
-                      <p className="mt-1 font-editorial text-xl font-semibold">
-                        {other.canonicalName}
-                      </p>
-                      <p className="mt-1 text-xs text-[var(--text-ink-muted)]">
-                        {other.entityType.replaceAll("_", " ")} · {other.date.displayLabel}
-                      </p>
-                    </Link>
-                  );
-                })}
-              </div>
-            </section>
-          ) : null}
+          <RelatedRecordsSection
+            recommendations={relatedRecommendations}
+            currentSlug={entity.slug}
+            heading="Connected Museum Objects, Sites & Records"
+          />
 
           {/* Citations & Bibliography */}
           <section className="space-y-4">

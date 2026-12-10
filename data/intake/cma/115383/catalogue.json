@@ -1,0 +1,23 @@
+{
+  "artworkID": 115383,
+  "accession": "1936.17",
+  "title": "Woolen carpet with millefleurs decoration",
+  "date": "early 1600s",
+  "begin": 1600,
+  "end": 1620,
+  "culture": "India, Kashmir",
+  "artworkType": "Carpet",
+  "material": "Pashmina (wool): asymmetrical knot",
+  "dimensions": "Average: 292.7 x 248.9 cm (115 1/4 x 98 in.)",
+  "credit": "Dudley P. Allen Fund",
+  "provenance": "Sultan Abdul Aziz -> Henry G. Marquand, Esq. [1819–1902], New York, NY -> ?–1936: (P. W. French and Co., New York, NY, sold to the Cleveland Museum of Art) -> 1936–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1936.17",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/115383",
+  "sourceUpdated": "2026-05-29 06:02:13.396000",
+  "image": "https://openaccess-cdn.clevelandart.org/1936.17/1936.17_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 780,
+  "height": 900
+}

@@ -1,0 +1,23 @@
+{
+  "artworkID": 149101,
+  "accession": "1977.34",
+  "title": "Corner Railing Pillar with Drinking Scenes, Yakshis, and Musicians",
+  "date": "100s CE",
+  "begin": 100,
+  "end": 199,
+  "culture": "India, Mathura, Kushan period",
+  "artworkType": "Sculpture",
+  "material": "red sandstone",
+  "dimensions": "Overall: 80 x 22.9 x 24 cm (31 1/2 x 9 x 9 7/16 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1977: (Wiener Gallery, New York, NY, sold to the Cleveland Museum of Art) -> 1977–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1977.34",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/149101",
+  "sourceUpdated": "2026-05-29 07:40:34.355000",
+  "image": "https://openaccess-cdn.clevelandart.org/1977.34/1977.34_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 560,
+  "height": 893
+}

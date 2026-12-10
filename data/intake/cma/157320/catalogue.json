@@ -1,0 +1,23 @@
+{
+  "artworkID": 157320,
+  "accession": "1994.186",
+  "title": "Temple at Naveshera, Kashmir, India",
+  "date": "1864",
+  "begin": 1864,
+  "end": 1864,
+  "culture": "England, 19th century",
+  "artworkType": "Photograph",
+  "material": "albumen print from wet collodion negative",
+  "dimensions": "Image: 24 x 28.7 cm (9 7/16 x 11 5/16 in.); Matted: 40.6 x 50.8 cm (16 x 20 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1994.186",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/157320",
+  "sourceUpdated": "2026-11-12 12:21:14.440000",
+  "image": "https://openaccess-cdn.clevelandart.org/1994.186/1994.186_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 750,
+  "height": 618
+}

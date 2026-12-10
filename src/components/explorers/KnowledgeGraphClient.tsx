@@ -219,7 +219,7 @@ export function KnowledgeGraphClient({
 
           <div className="archival-surface p-4">
             <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
-              Relationship Edge Provenance
+              Connection Details &amp; Sources
             </p>
             {selectedEdge ? (
               <div className="mt-2 space-y-2 text-xs">
@@ -257,7 +257,7 @@ export function KnowledgeGraphClient({
       {/* Accessible Relationship Ledger */}
       <div className="archival-surface p-5">
         <h3 className="mb-3 font-editorial text-xl font-semibold">
-          Cited Relationship Register ({visibleEdges.length})
+          Cited Connections ({visibleEdges.length})
         </h3>
         <ul className="grid gap-2 md:grid-cols-2 text-xs">
           {visibleEdges.map((edge) => (

@@ -1,0 +1,23 @@
+{
+  "artworkID": 160965,
+  "accession": "1999.227.a",
+  "title": "Coin: Havishka (obverse)",
+  "date": "c. 106–149 CE",
+  "begin": 106,
+  "end": 149,
+  "culture": "India, Mathura, Kushan period",
+  "artworkType": "Coins",
+  "material": "gold",
+  "dimensions": "Diameter: 2.2 cm (7/8 in.)",
+  "credit": "Anonymous Gift",
+  "provenance": "",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1999.227.a",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/160965",
+  "sourceUpdated": "2026-05-29 08:22:13.723000",
+  "image": "https://openaccess-cdn.clevelandart.org/1999.227.a/1999.227.a_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 893,
+  "height": 893
+}

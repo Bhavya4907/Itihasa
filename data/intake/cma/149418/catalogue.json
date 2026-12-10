@@ -1,0 +1,23 @@
+{
+  "artworkID": 149418,
+  "accession": "1978.70",
+  "title": "Varahi",
+  "date": "c. 1300s",
+  "begin": 1295,
+  "end": 1405,
+  "culture": "Nepal",
+  "artworkType": "Sculpture",
+  "material": "bronze",
+  "dimensions": "Overall: 21 cm (8 1/4 in.)",
+  "credit": "Andrew R. and Martha Holden Jennings Fund",
+  "provenance": "?–1978: (Ulrich von Schroeder [b. 1943], Zürich, Switzerland, sold to the Cleveland Museum of Art) -> 1978–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1978.70",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/149418",
+  "sourceUpdated": "2026-05-29 07:41:44.468000",
+  "image": "https://openaccess-cdn.clevelandart.org/1978.70/1978.70_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 796,
+  "height": 893
+}

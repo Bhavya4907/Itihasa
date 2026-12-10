@@ -1,0 +1,35 @@
+{
+  "id": "60083",
+  "uri": "https://pleiades.stoa.org/places/60083",
+  "title": "Taxila",
+  "description": "An ancient city with the ruins of the Gandhāran city of Takṣaśilā, an important Hindu and Buddhist center. (cited: BAtlas 6 C3 Taxila)",
+  "placeTypes": [
+    "settlement"
+  ],
+  "reprPoint": {
+    "longitude": 72.815207,
+    "latitude": 33.745685
+  },
+  "names": [
+    {
+      "name": "Τάξιλα",
+      "language": "grc",
+      "start": -330,
+      "end": 640
+    },
+    {
+      "name": "Taxilae",
+      "language": "la",
+      "start": -30,
+      "end": 640
+    }
+  ],
+  "bbox": [
+    72.815207,
+    33.745685,
+    72.815207,
+    33.745685
+  ],
+  "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+  "fetchedAt": "2026-12-10"
+}

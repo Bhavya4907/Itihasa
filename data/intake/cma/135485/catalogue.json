@@ -1,0 +1,23 @@
+{
+  "artworkID": 135485,
+  "accession": "1958.474",
+  "title": "Scenes from the Life of Buddha",
+  "date": "100s CE",
+  "begin": 100,
+  "end": 199,
+  "culture": "Pakistan, Gandhara, Kushan period",
+  "artworkType": "Sculpture",
+  "material": "schist",
+  "dimensions": "Overall: 68 x 41.3 cm (26 3/4 x 16 1/4 in.)",
+  "credit": "Gift of George P. Bickford",
+  "provenance": "?–1958: George P. Bickford [1901–1991] and Clara Louise Gehring Bickford [1903–1985], Cleveland Heights, OH, given to the Cleveland Museum of Art -> 1958–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1958.474",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/135485",
+  "sourceUpdated": "2026-11-19 13:19:01.257000",
+  "image": "https://openaccess-cdn.clevelandart.org/1958.474/1958.474_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 696,
+  "height": 893
+}

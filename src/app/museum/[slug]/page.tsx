@@ -1,11 +1,19 @@
 import { localEditorialEnabled } from "@/config/release";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getDiscussionThreads, getEntityBySlug, getSourcesMap } from "@/lib/data/repository";
+import {
+  getAllEntities,
+  getDiscussionThreads,
+  getEntityBySlug,
+  getSourcesMap,
+  getStaticCatalogData,
+} from "@/lib/data/repository";
+import { getRelatedEntities } from "@/lib/relations";
 import { BookmarkButton } from "@/components/ui/BookmarkButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { CertaintyBadge, VerificationBadge } from "@/components/ui/CertaintyBadge";
 import { RecordCitation } from "@/components/ui/RecordCitation";
+import { RelatedRecordsSection } from "@/components/ui/RelatedRecordsSection";
 import { SourceCitationList } from "@/components/ui/SourceCitationList";
 import { DeepZoomPlateViewer } from "@/components/explorers/DeepZoomPlateViewer";
 import { EntityDiscussionPanel } from "@/components/discussions/EntityDiscussionPanel";
@@ -28,8 +36,13 @@ export default async function MuseumObjectDetailPage({
   const obj = await getEntityBySlug(slug);
   if (!obj || !obj.objectDetails) notFound();
 
-  const sourcesMap = await getSourcesMap();
-  const discussionThreads = localEditorialEnabled ? await getDiscussionThreads({ targetSlug: obj.slug }) : [];
+  const [allEntities, sourcesMap, discussionThreads] = await Promise.all([
+    getAllEntities(),
+    getSourcesMap(),
+    localEditorialEnabled ? getDiscussionThreads({ targetSlug: obj.slug }) : Promise.resolve([]),
+  ]);
+  const catalog = getStaticCatalogData();
+  const relatedRecommendations = getRelatedEntities(obj, allEntities, catalog.relationships, 6);
   const details = obj.objectDetails;
   const primaryMedia = obj.media[0];
 
@@ -183,6 +196,12 @@ export default async function MuseumObjectDetailPage({
           </div>
         </aside>
       </div>
+
+      <RelatedRecordsSection
+        recommendations={relatedRecommendations}
+        currentSlug={obj.slug}
+        heading="Connected Civilizations, Sites & Collections"
+      />
 
       {localEditorialEnabled && (
         <EntityDiscussionPanel

@@ -13,6 +13,16 @@ export async function GET(request: NextRequest) {
   const topic = searchParams.get("topic") ?? "all";
   const language = searchParams.get("language") ?? "all";
   const objectType = searchParams.get("objectType") ?? "all";
+  const hasMedia = searchParams.get("hasMedia") === "true";
+  const rawTier = searchParams.get("tier") ?? "all";
+  const verificationTier =
+    rawTier === "source_checked" || rawTier === "reviewed" ? rawTier : "all";
+  const limitParam = searchParams.get("limit");
+  const limitNum = limitParam ? Number.parseInt(limitParam, 10) : undefined;
+  const safeLimit =
+    limitNum !== undefined && !Number.isNaN(limitNum) && limitNum > 0
+      ? Math.min(limitNum, 250)
+      : undefined;
   const yearParam = searchParams.get("year");
   const year = yearParam ? Number.parseInt(yearParam, 10) : null;
 
@@ -33,11 +43,13 @@ export async function GET(request: NextRequest) {
     language,
     objectType,
     year,
+    hasMedia,
+    verificationTier,
   });
 
   if (localEditorialEnabled && q.trim() && searchParams.get("save") === "true") {
     await saveSearchQuery(q.trim());
   }
 
-  return NextResponse.json(summarizeSearch(hits, q));
+  return NextResponse.json(summarizeSearch(hits, q, safeLimit));
 }

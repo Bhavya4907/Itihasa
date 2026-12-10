@@ -2,7 +2,13 @@
 
 The database is designed for **PostgreSQL 15+ with PostGIS** (deployed via Supabase or self-hosted PostgreSQL) and supports hundreds of thousands of interconnected historical records via a polymorphic **Common Historical Entity Model (`entities`)** paired with specialized entity tables and provenance/citation graphs.
 
-> Concrete executable SQL migrations reside in [`supabase/migrations/0001_initial_schema.sql`](../supabase/migrations/0001_initial_schema.sql) and [`supabase/migrations/0002_rls_and_indexes.sql`](../supabase/migrations/0002_rls_and_indexes.sql).
+> Concrete executable SQL migrations reside in [`supabase/migrations/`](../supabase/migrations/) (`0001_initial_schema.sql`, `0002_rls_and_indexes.sql`, `0003_discussions_and_dynamic_crud.sql`, and `0004_public_read_and_postgis_rpcs.sql`).
+
+## 0. PostGIS Spatial RPCs & Deterministic Export
+
+- `atlas_snapshot_geojson(target_year INTEGER)` returns time-filtered historical territory polygons via `ST_AsGeoJSON(geom)` while enforcing non-zero year validation.
+- `nearby_historical_places(lat DOUBLE PRECISION, lon DOUBLE PRECISION, radius_km DOUBLE PRECISION)` queries `places.coordinates` (`GEOMETRY(Point, 4326)`) via `ST_DWithin` / `ST_Distance` and powers `/api/atlas/nearby` when `ITIHASA_DATA_MODE=supabase`.
+- `npm run seed:export-sql` generates deterministic transactional SQL (`BEGIN; ... COMMIT;`) covering `sources`, `entities`, `entity_names`, `media_assets`, `places`, `people`, `objects`, `documents`, `historical_claims`, `citations`, `relationships`, `territories`, `geographic_features`, `collections`, `articles`, and `exhibitions`.
 
 ---
 

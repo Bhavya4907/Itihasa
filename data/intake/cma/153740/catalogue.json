@@ -1,0 +1,23 @@
+{
+  "artworkID": 153740,
+  "accession": "1987.44",
+  "title": "Manjuvara with consort (yab-yum)",
+  "date": "c. 1100s",
+  "begin": 1100,
+  "end": 1199,
+  "culture": "Tibet",
+  "artworkType": "Sculpture",
+  "material": "Kaolin",
+  "dimensions": "Overall: 7.3 x 4.7 x 2.5 cm (2 7/8 x 1 7/8 x 1 in.)",
+  "credit": "Edwin R. and Harriet Pelton Perkins Memorial Fund",
+  "provenance": "?–1987: (Spink & Son, Ltd., London, England, sold to the Cleveland Museum of Art) -> 1987–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1987.44",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/153740",
+  "sourceUpdated": "2026-05-29 07:56:50.935000",
+  "image": "https://openaccess-cdn.clevelandart.org/1987.44/1987.44_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 777,
+  "height": 893
+}

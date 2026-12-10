@@ -1,0 +1,29 @@
+{
+  "id": "304475334",
+  "uri": "https://pleiades.stoa.org/places/304475334",
+  "title": "Mehrgarh",
+  "description": "The archaeological site of Mehrgarh covers an area of some 250 ha. It is located in the Kachi plain (Balochistan, Pakistan) near the Bolan Pass. The Neolithic-period site consists of numerous archaeological mounds.",
+  "placeTypes": [
+    "archaeological-site"
+  ],
+  "reprPoint": {
+    "longitude": 67.5988154,
+    "latitude": 29.4020013
+  },
+  "names": [
+    {
+      "name": "Mehrgarh",
+      "language": "en",
+      "start": 2000,
+      "end": 2099
+    }
+  ],
+  "bbox": [
+    67.5988154,
+    29.4020013,
+    67.5988154,
+    29.4020013
+  ],
+  "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+  "fetchedAt": "2026-12-10"
+}

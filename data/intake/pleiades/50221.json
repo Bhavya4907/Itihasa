@@ -1,0 +1,43 @@
+{
+  "id": "50221",
+  "uri": "https://pleiades.stoa.org/places/50221",
+  "title": "Podouke/Arikamedu",
+  "description": "Podouke/Arikamedu is an archaeological site located in Kakkayanthope, Ariyankuppam Commune, Puducherry, India.",
+  "placeTypes": [
+    "settlement",
+    "archaeological-site",
+    "port"
+  ],
+  "reprPoint": {
+    "longitude": 79.81975045173745,
+    "latitude": 11.902299155510416
+  },
+  "names": [
+    {
+      "name": "अरिकमेडु",
+      "language": "hi",
+      "start": 2000,
+      "end": 2099
+    },
+    {
+      "name": "அரிக்கமேடு",
+      "language": "ta",
+      "start": 2000,
+      "end": 2099
+    },
+    {
+      "name": "Ποδούκη",
+      "language": "grc",
+      "start": -30,
+      "end": 300
+    }
+  ],
+  "bbox": [
+    79.817271,
+    11.8985275,
+    79.8214781,
+    11.9067324
+  ],
+  "license": "CC BY 3.0 · Pleiades Historical Gazetteer",
+  "fetchedAt": "2026-12-10"
+}

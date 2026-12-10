@@ -1,0 +1,23 @@
+{
+  "artworkID": 144793,
+  "accession": "1969.57",
+  "title": "Head of Vishnu",
+  "date": "300s CE",
+  "begin": 300,
+  "end": 399,
+  "culture": "Central India, Madhya Pradesh, Vidisha",
+  "artworkType": "Sculpture",
+  "material": "sandstone",
+  "dimensions": "Overall: 40.6 x 38.1 cm (16 x 15 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1969: (William H. Wolff [1906–1991], New York, NY, sold to the Cleveland Museum of Art) -> 1969–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1969.57",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/144793",
+  "sourceUpdated": "2026-05-29 07:26:27.880000",
+  "image": "https://openaccess-cdn.clevelandart.org/1969.57/1969.57_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 717,
+  "height": 900
+}

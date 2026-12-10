@@ -1,0 +1,23 @@
+{
+  "artworkID": 145942,
+  "accession": "1971.15",
+  "title": "Gateway Bracket",
+  "date": "150–200 CE",
+  "begin": 150,
+  "end": 200,
+  "culture": "India, Mathura, Kushan period",
+  "artworkType": "Sculpture",
+  "material": "sandstone",
+  "dimensions": "Overall: 73.9 x 57.2 cm (29 1/8 x 22 1/2 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1971: (William H. Wolff [1906-1991], New York, NY, sold to the Cleveland Museum of Art) -> 1971–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1971.15",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/145942",
+  "sourceUpdated": "2026-11-19 13:19:01.795000",
+  "image": "https://openaccess-cdn.clevelandart.org/1971.15/1971.15_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 756,
+  "height": 893
+}

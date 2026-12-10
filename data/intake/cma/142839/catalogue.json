@@ -1,0 +1,23 @@
+{
+  "artworkID": 142839,
+  "accession": "1966.516",
+  "title": "Bracelet",
+  "date": "1700s",
+  "begin": 1700,
+  "end": 1800,
+  "culture": "India, Mughal, Rajasthan, Jaipur, 18th century",
+  "artworkType": "Jewelry",
+  "material": "Gold, emeralds, diamonds, and enamel",
+  "dimensions": "Overall: 4 cm (1 9/16 in.)",
+  "credit": "Bequest of Anne Jessop Smith",
+  "provenance": "",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1966.516",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/142839",
+  "sourceUpdated": "2026-10-20 11:25:18.874000",
+  "image": "https://openaccess-cdn.clevelandart.org/1966.516/1966.516_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 900,
+  "height": 408
+}

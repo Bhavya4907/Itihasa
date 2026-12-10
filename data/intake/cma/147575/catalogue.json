@@ -1,0 +1,23 @@
+{
+  "artworkID": 147575,
+  "accession": "1973.73",
+  "title": "One-Faced Linga (Ekamukhalinga)",
+  "date": "600s–700s",
+  "begin": 600,
+  "end": 799,
+  "culture": "Eastern India, Bihar, Medieval period, Pala dynasty",
+  "artworkType": "Sculpture",
+  "material": "chloritic schist",
+  "dimensions": "Overall: 83.8 cm (33 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "?–1973: (Robert Rousset [1901–1982], New York, NY, sold to the Cleveland Museum of Art) -> 1973–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1973.73",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/147575",
+  "sourceUpdated": "2026-12-10 16:17:55.559000",
+  "image": "https://openaccess-cdn.clevelandart.org/1973.73/1973.73_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 559,
+  "height": 893
+}

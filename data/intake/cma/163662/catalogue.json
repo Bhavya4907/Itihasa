@@ -1,0 +1,23 @@
+{
+  "artworkID": 163662,
+  "accession": "2005.145.182.a",
+  "title": "The Flagellation (folio 182 recto), from a Mirror of Holiness (Mir’at al-quds) of Father Jerome Xavier",
+  "date": "1602–4",
+  "begin": 1602,
+  "end": 1604,
+  "culture": "Mughal India, Allahabad, made for Prince Salim (1569–1627)",
+  "artworkType": "Manuscript",
+  "material": "Gum tempera, ink, color, and gold on paper",
+  "dimensions": "Sheet: 26.2 x 15.3 cm (10 5/16 x 6 in.); Image: 22.3 x 13.3 cm (8 3/4 x 5 1/4 in.)",
+  "credit": "John L. Severance Fund",
+  "provenance": "before 1930s–2005: An Indian family in Great Britain, whose grandfather brought the manuscript to England in the 1930s or 1940s -> 2005: (Oliver Forge and Brendan Lynch Ltd., London, England, sold to the Cleveland Museum of Art) -> 2005–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/2005.145.182.a",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/163662",
+  "sourceUpdated": "2026-09-25 15:16:46.503000",
+  "image": "https://openaccess-cdn.clevelandart.org/2005.145.182.a/2005.145.182.a_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 543,
+  "height": 900
+}

@@ -1,0 +1,23 @@
+{
+  "artworkID": 161887,
+  "accession": "2001.164",
+  "title": "A Couple (from the series Costumes and Professions)",
+  "date": "mid-1800s",
+  "begin": 1825,
+  "end": 1875,
+  "culture": "South India, Tanjore, 19th century",
+  "artworkType": "Painting",
+  "material": "Gum tempera, ink, and gold on paper",
+  "dimensions": "Overall: 24.1 x 19.9 cm (9 1/2 x 7 13/16 in.)",
+  "credit": "Gift of William E. Ward in memory of his wife, Evelyn Svec Ward",
+  "provenance": "",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/2001.164",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/161887",
+  "sourceUpdated": "2026-05-29 08:24:50.965000",
+  "image": "https://openaccess-cdn.clevelandart.org/2001.164/2001.164_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 742,
+  "height": 900
+}

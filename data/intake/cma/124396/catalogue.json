@@ -1,0 +1,23 @@
+{
+  "artworkID": 124396,
+  "accession": "1945.367",
+  "title": "Personification of the Discus",
+  "date": "670",
+  "begin": 670,
+  "end": 670,
+  "culture": "Northeastern India, Bihar, Aphsad, early Pala period, 7th Century",
+  "artworkType": "Sculpture",
+  "material": "chlorite",
+  "dimensions": "Overall: 81.3 cm (32 in.)",
+  "credit": "Purchase from the J. H. Wade Fund",
+  "provenance": "?-1945: (Heeramaneck Galleries, New York, NY, sold to the Cleveland Museum of Art) -> 1945-: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1945.367",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/124396",
+  "sourceUpdated": "2026-05-29 06:25:00.998000",
+  "image": "https://openaccess-cdn.clevelandart.org/1945.367/1945.367_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 614,
+  "height": 893
+}

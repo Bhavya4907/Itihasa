@@ -1,0 +1,23 @@
+{
+  "artworkID": 122181,
+  "accession": "1942.498",
+  "title": "Head of Vishnu",
+  "date": "400s CE",
+  "begin": 400,
+  "end": 499,
+  "culture": "Northern India, Uttar Pradesh, Mathura",
+  "artworkType": "Sculpture",
+  "material": "sandstone",
+  "dimensions": "Overall: 28 cm (11 in.)",
+  "credit": "Edward L. Whittemore Fund",
+  "provenance": "Ananda K. Coomaraswamy [1877–1947] -> ?–1942: (C.T. Loo [1880–1957], New York, NY, sold to the Cleveland Museum of Art) -> 1942–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/1942.498",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/122181",
+  "sourceUpdated": "2026-12-01 13:15:23",
+  "image": "https://openaccess-cdn.clevelandart.org/1942.498/1942.498_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 729,
+  "height": 893
+}

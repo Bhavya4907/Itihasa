@@ -1,0 +1,23 @@
+{
+  "artworkID": 165154,
+  "accession": "2007.155",
+  "title": "Brahma-Shiva",
+  "date": "900s",
+  "begin": 850,
+  "end": 1000,
+  "culture": "South India, Tamil Nadu, Chola dynasty, late 10th - early 11th century",
+  "artworkType": "Sculpture",
+  "material": "granite",
+  "dimensions": "Overall: 162.6 x 48 cm (64 x 18 7/8 in.)",
+  "credit": "Leonard C. Hanna Jr. Fund, this work was accepted in honor of Stanislaw Czuma in recognition of his long service to the CMA",
+  "provenance": "?–1927: (C. T. Loo & Co., New York, NY, sold to Mrs. George A. [Lucie Matter] Forman [c. 1883–1952] for gift to the Albright Knox Art Gallery) -> 1927–2007: Albright Knox Art Gallery, Buffalo, NY, deaccessioned and consigned to Sotheby's, New York for sale -> March 23, 2007: (Sotheby's, New York, NY, March 23, 2007 sale, Lot 27, sold to the Cleveland Museum of Art) -> 2007–: The Cleveland Museum of Art, Cleveland, OH",
+  "description": "",
+  "institution": "The Cleveland Museum of Art",
+  "source": "https://clevelandart.org/art/2007.155",
+  "endpoint": "https://openaccess-api.clevelandart.org/api/artworks/165154",
+  "sourceUpdated": "2026-11-05 13:17:26.157000",
+  "image": "https://openaccess-cdn.clevelandart.org/2007.155/2007.155_web.jpg",
+  "license": "CC0 · Cleveland Museum of Art Open Access",
+  "width": 701,
+  "height": 900
+}
