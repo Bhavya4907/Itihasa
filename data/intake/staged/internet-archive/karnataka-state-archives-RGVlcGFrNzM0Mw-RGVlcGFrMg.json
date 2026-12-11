@@ -1,0 +1,82 @@
+{
+  "connectorId": "internet-archive",
+  "originalIdentifier": "karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg",
+  "sourceUrl": "https://archive.org/details/karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg",
+  "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+  "retrievedAt": "2026-12-10T23:59:52.455Z",
+  "license": "Public Domain (Digitized Volume)",
+  "attribution": "Karnataka State Archives. Digitized via Internet Archive (karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg).",
+  "rawMetadata": {
+    "collection": [
+      "karnataka_state_archives",
+      "government-documents"
+    ],
+    "creator": "Karnataka State Archives",
+    "date": "1989-01-01T00:00:00Z",
+    "description": "Year:1989 Archeological Survey of India The Sharqui Architecture of aunpur Jaunpur Architecture India Survey Epigraphia Indica Indicarum Jaggayyapeta Dhauli Vienna Guineas Buddists Westran Belguam Kaladgi Languag Hiostory Vjrini",
+    "identifier": "karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg",
+    "language": [
+      "English",
+      "Kannada"
+    ],
+    "licenseurl": "http://creativecommons.org/licenses/publicdomain/",
+    "subject": [
+      "karnataka",
+      "karnataka state archives"
+    ],
+    "title": "BOOK_NO_115_884_1989_006.pdf",
+    "year": 1989
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg",
+    "sourceUrl": "https://archive.org/details/karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg",
+    "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+    "retrievedAt": "2026-12-10T23:59:52.455Z",
+    "license": "Public Domain (Digitized Volume)",
+    "attribution": "Karnataka State Archives. Digitized via Internet Archive (karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg).",
+    "entityType": "document",
+    "slug": "ia-karnataka-state-archives-rgvlcgfrnzm0mw-rgvlcgfrmg",
+    "canonicalName": "BOOK_NO_115_884_1989_006.pdf",
+    "summary": "Year:1989 Archeological Survey of India The Sharqui Architecture of aunpur Jaunpur Architecture India Survey Epigraphia Indica Indicarum Jaggayyapeta Dhauli Vienna Guineas Buddists Westran Belguam Kaladgi Languag Hiostory Vjrini",
+    "date": {
+      "startYear": 1989,
+      "endYear": 1989,
+      "precision": "year",
+      "certainty": "well_established",
+      "displayLabel": "1989 CE"
+    },
+    "regions": [
+      "southern_peninsula"
+    ],
+    "topics": [
+      "Historiography",
+      "Languages and scripts"
+    ],
+    "mediaCandidateUrl": "https://archive.org/services/img/karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg",
+    "textContext": "BOOK_NO_115_884_1989_006.pdf Year:1989 Archeological Survey of India The Sharqui Architecture of aunpur Jaunpur Architecture India Survey Epigraphia Indica Indicarum Jaggayyapeta Dhauli Vienna Guineas Buddists Westran Belguam Kaladgi Languag Hiostory Vjrini karnataka, karnataka state archives",
+    "transformationHistory": [
+      "Retrieved via Internet Archive Advanced Search JSON (karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg) and normalized as digitized book/document."
+    ]
+  },
+  "transformationHistory": [
+    "Retrieved via Internet Archive Advanced Search JSON (karnataka-state-archives-RGVlcGFrNzM0Mw-RGVlcGFrMg) and normalized as digitized book/document.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-10T23:59:52.543Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [
+      "colonial-independence-contemporary"
+    ],
+    "suggestedRegions": [
+      "southern_peninsula"
+    ],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

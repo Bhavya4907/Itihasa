@@ -44,10 +44,16 @@ export type EpistemicCertainty =
   | "traditional";
 
 export type VerificationStage =
+  | "imported"
+  | "unreviewed"
   | "draft"
   | "source_verification"
   | "editorial_review"
+  | "editorially_reviewed"
+  | "independently_reviewed"
   | "published"
+  | "disputed"
+  | "needs_correction"
   | "archived";
 
 export type TimelineTrack =
@@ -134,24 +140,42 @@ export interface RelationshipEdge {
   targetSlug: string;
   relationshipType:
     | "ruled"
+    | "ruled_by"
     | "succeeded_by"
+    | "successor_of"
     | "preceded_by"
+    | "predecessor_of"
     | "contemporaneous_with"
+    | "contemporary_of"
     | "located_in"
+    | "capital_of"
+    | "part_of"
+    | "founded_by"
     | "authored"
+    | "written_by"
     | "patronized"
     | "participated_in"
     | "traded_with"
     | "influenced"
+    | "influenced_by"
     | "commemorates"
     | "discovered_at"
+    | "created_during"
+    | "belonged_to"
     | "belongs_to_dynasty"
+    | "preserved_in"
+    | "documented_by"
+    | "mentioned_in"
+    | "associated_with"
     | "allied_with"
     | "opposed";
   dateLabel?: string;
+  startYear?: number | null;
+  endYear?: number | null;
   certainty: EpistemicCertainty;
   citations: CitationRef[];
   notes?: string;
+  reviewStatus?: VerificationStage;
 }
 
 export interface MediaAsset {
@@ -171,6 +195,8 @@ export interface MediaAsset {
   sourceUrl?: string;
   altText: string;
   isDiagrammaticPlate?: boolean;
+  isReconstruction?: boolean;
+  retrievalDate?: string;
 }
 
 export interface PlaceDetails {
@@ -313,6 +339,15 @@ export interface HistoricalEntity {
     pleiades?: string;
     cidocClass?: string;
   };
+  provenance?: {
+    originalIdentifier: string;
+    sourceUrl: string;
+    institutionName: string;
+    retrievedAt: string;
+    license: string;
+    attribution: string;
+    transformationHistory?: string[];
+  };
   placeDetails?: PlaceDetails;
   personDetails?: PersonDetails;
   objectDetails?: ObjectDetails;
@@ -327,10 +362,19 @@ export interface TerritoryFeature {
   startYear: number;
   endYear: number;
   certainty: EpistemicCertainty;
+  boundaryKind?:
+    | "documented_boundary"
+    | "approximate_territory"
+    | "disputed_territory"
+    | "sphere_of_influence"
+    | "tributary_relation"
+    | "reconstructed_extent";
   fillColor: string;
   strokeColor: string;
   coordinates: number[][][]; // Polygon rings [lng, lat]
   note: string;
+  reconstructionMethodology?: string;
+  supportingEvidence?: string;
   sourceId: string;
 }
 

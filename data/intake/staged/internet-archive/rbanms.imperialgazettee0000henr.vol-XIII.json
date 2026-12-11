@@ -1,0 +1,72 @@
+{
+  "connectorId": "internet-archive",
+  "originalIdentifier": "rbanms.imperialgazettee0000henr.vol-XIII",
+  "sourceUrl": "https://archive.org/details/rbanms.imperialgazettee0000henr.vol-XIII",
+  "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+  "retrievedAt": "2026-12-10T23:59:52.455Z",
+  "license": "Public Domain (Digitized Volume)",
+  "attribution": "Henry Frowde M A. Digitized via Internet Archive (rbanms.imperialgazettee0000henr.vol-XIII).",
+  "rawMetadata": {
+    "collection": [
+      "ServantsOfKnowledge-Print",
+      "JaiGyan",
+      "RBANMS",
+      "printdisabled"
+    ],
+    "creator": "Henry Frowde M A",
+    "date": "1908-01-01T00:00:00Z",
+    "identifier": "rbanms.imperialgazettee0000henr.vol-XIII",
+    "language": "english",
+    "title": "Imperial Gazetteer Of India Vol-XIII",
+    "year": 1908
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "rbanms.imperialgazettee0000henr.vol-XIII",
+    "sourceUrl": "https://archive.org/details/rbanms.imperialgazettee0000henr.vol-XIII",
+    "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+    "retrievedAt": "2026-12-10T23:59:52.455Z",
+    "license": "Public Domain (Digitized Volume)",
+    "attribution": "Henry Frowde M A. Digitized via Internet Archive (rbanms.imperialgazettee0000henr.vol-XIII).",
+    "entityType": "document",
+    "slug": "ia-rbanms-imperialgazettee0000henr-vol-xiii",
+    "canonicalName": "Imperial Gazetteer Of India Vol-XIII",
+    "summary": "Digitized public-domain source volume preserved on Internet Archive (rbanms.imperialgazettee0000henr.vol-XIII).",
+    "date": {
+      "startYear": 1908,
+      "endYear": 1908,
+      "precision": "year",
+      "certainty": "well_established",
+      "displayLabel": "1908 CE"
+    },
+    "regions": [],
+    "topics": [
+      "Historiography",
+      "Languages and scripts"
+    ],
+    "mediaCandidateUrl": "https://archive.org/services/img/rbanms.imperialgazettee0000henr.vol-XIII",
+    "textContext": "Imperial Gazetteer Of India Vol-XIII  ",
+    "transformationHistory": [
+      "Retrieved via Internet Archive Advanced Search JSON (rbanms.imperialgazettee0000henr.vol-XIII) and normalized as digitized book/document."
+    ]
+  },
+  "transformationHistory": [
+    "Retrieved via Internet Archive Advanced Search JSON (rbanms.imperialgazettee0000henr.vol-XIII) and normalized as digitized book/document.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-10T23:59:52.488Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Subcontinental region assignment"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [
+      "colonial-independence-contemporary"
+    ],
+    "suggestedRegions": [],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

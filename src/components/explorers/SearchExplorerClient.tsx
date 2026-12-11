@@ -27,6 +27,52 @@ interface SearchHitPayload {
   independentlyReviewed?: boolean;
 }
 
+interface SearchExplorerProps {
+  initialResults: { hits: SearchHitPayload[]; groupedCounts: Record<string, number>; parsedHints?: string[] };
+  initialQuery?: string;
+  initialType?: string;
+  initialEra?: string;
+  initialRegion?: string;
+  initialYear?: string;
+  initialTopic?: string;
+  initialLanguage?: string;
+  initialPolity?: string;
+  initialSourceId?: string;
+  initialHasMedia?: boolean;
+  initialTier?: string;
+  availablePolities?: Array<{ slug: string; canonicalName: string }>;
+  availableSources?: Array<{ id: string; label: string }>;
+  matchingStories?: Array<{ slug: string; title: string; summary: string; readTimeMinutes: number }>;
+  matchingSources?: Array<{ id: string; citationFormatted: string; sourceKind: string }>;
+}
+
+const NL_SUGGESTIONS = [
+  "cities around 300 BCE",
+  "inscriptions associated with the Mauryan Empire",
+  "ports on India's western coast",
+  "Chola-era bronze sculptures",
+  "Buddhist monasteries in ancient eastern India",
+  "evidence of Indo-Roman trade",
+];
+
+const GROUP_DISPLAY_LABELS: Record<string, string> = {
+  person: "People",
+  place: "Places",
+  settlement: "Places & Settlements",
+  archaeological_site: "Archaeological Sites",
+  civilization: "Civilizations",
+  empire: "Empires",
+  kingdom: "Kingdoms",
+  polity: "Polities",
+  dynasty: "Dynasties",
+  event: "Events",
+  battle_treaty: "Battles & Treaties",
+  object: "Museum Objects",
+  inscription: "Historical Documents & Inscriptions",
+  manuscript: "Manuscripts",
+  document: "Historical Documents",
+};
+
 export function SearchExplorerClient({
   initialResults,
   initialQuery = "",
@@ -36,20 +82,15 @@ export function SearchExplorerClient({
   initialYear = "",
   initialTopic = "",
   initialLanguage = "",
+  initialPolity = "all",
+  initialSourceId = "all",
   initialHasMedia = false,
   initialTier = "all",
-}: {
-  initialResults: { hits: SearchHitPayload[]; groupedCounts: Record<string, number> };
-  initialQuery?: string;
-  initialType?: string;
-  initialEra?: string;
-  initialRegion?: string;
-  initialYear?: string;
-  initialTopic?: string;
-  initialLanguage?: string;
-  initialHasMedia?: boolean;
-  initialTier?: string;
-}) {
+  availablePolities = [],
+  availableSources = [],
+  matchingStories = [],
+  matchingSources = [],
+}: SearchExplorerProps) {
   const router = useRouter();
   const [query, setQuery] = useState(initialQuery);
   const [entityType, setEntityType] = useState(initialType);
@@ -58,10 +99,13 @@ export function SearchExplorerClient({
   const [yearInput, setYearInput] = useState(initialYear);
   const [topicInput, setTopicInput] = useState(initialTopic);
   const [languageInput, setLanguageInput] = useState(initialLanguage);
+  const [polityFilter, setPolityFilter] = useState(initialPolity);
+  const [sourceFilter, setSourceFilter] = useState(initialSourceId);
   const [hasMediaOnly, setHasMediaOnly] = useState(initialHasMedia);
   const [verificationTier, setVerificationTier] = useState(initialTier);
   const [hits, setHits] = useState<SearchHitPayload[]>(initialResults.hits);
   const [groupedCounts, setGroupedCounts] = useState<Record<string, number>>(initialResults.groupedCounts);
+  const [parsedHints, setParsedHints] = useState<string[]>(initialResults.parsedHints ?? []);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [savedFeedback, setSavedFeedback] = useState<string | null>(null);
@@ -91,6 +135,8 @@ export function SearchExplorerClient({
       topic: string;
       language: string;
       year: string;
+      polity: string;
+      sourceId: string;
       hasMedia: boolean;
       tier: string;
     }>
@@ -102,6 +148,8 @@ export function SearchExplorerClient({
     const effectiveTopic = (overrides?.topic ?? topicInput).trim();
     const effectiveLanguage = (overrides?.language ?? languageInput).trim();
     const effectiveYear = (overrides?.year ?? yearInput).trim();
+    const effectivePolity = overrides?.polity ?? polityFilter;
+    const effectiveSourceId = overrides?.sourceId ?? sourceFilter;
     const effectiveHasMedia = overrides?.hasMedia ?? hasMediaOnly;
     const effectiveTier = overrides?.tier ?? verificationTier;
 
@@ -121,6 +169,8 @@ export function SearchExplorerClient({
       if (effectiveTopic) urlParams.set("topic", effectiveTopic);
       if (effectiveLanguage) urlParams.set("language", effectiveLanguage);
       if (effectiveYear) urlParams.set("year", effectiveYear);
+      if (effectivePolity !== "all") urlParams.set("polity", effectivePolity);
+      if (effectiveSourceId !== "all") urlParams.set("sourceId", effectiveSourceId);
       if (effectiveHasMedia) urlParams.set("hasMedia", "true");
       if (effectiveTier !== "all") urlParams.set("tier", effectiveTier);
 
@@ -141,6 +191,7 @@ export function SearchExplorerClient({
       } else {
         setHits(data.hits ?? []);
         setGroupedCounts(data.groupedCounts ?? {});
+        setParsedHints(data.parsedHints ?? []);
         if (saveQuery && effectiveQ) {
           setSavedFeedback(`Saved query "${effectiveQ}" to local workspace`);
         }
@@ -161,8 +212,11 @@ export function SearchExplorerClient({
     setYearInput("");
     setTopicInput("");
     setLanguageInput("");
+    setPolityFilter("all");
+    setSourceFilter("all");
     setHasMediaOnly(false);
     setVerificationTier("all");
+    setParsedHints([]);
     runSearch(false, {
       q: "",
       entityType: "all",
@@ -171,6 +225,8 @@ export function SearchExplorerClient({
       year: "",
       topic: "",
       language: "",
+      polity: "all",
+      sourceId: "all",
       hasMedia: false,
       tier: "all",
     });
@@ -326,6 +382,69 @@ export function SearchExplorerClient({
           </label>
         </div>
 
+        <div className="grid gap-3 sm:grid-cols-2 text-xs">
+          <label>
+            <span className="mb-1 block uppercase tracking-wider text-[var(--text-ink-muted)]">
+              Associated Polity / Civilization
+            </span>
+            <select
+              value={polityFilter}
+              onChange={(e) => {
+                setPolityFilter(e.target.value);
+                runSearch(false, { polity: e.target.value });
+              }}
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-2"
+            >
+              <option value="all">All Polities &amp; Civilizations</option>
+              {availablePolities.map((p) => (
+                <option key={p.slug} value={p.canonicalName.split(" ")[0]}>
+                  {p.canonicalName}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            <span className="mb-1 block uppercase tracking-wider text-[var(--text-ink-muted)]">
+              Verified Primary / Academic Source
+            </span>
+            <select
+              value={sourceFilter}
+              onChange={(e) => {
+                setSourceFilter(e.target.value);
+                runSearch(false, { sourceId: e.target.value });
+              }}
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-2"
+            >
+              <option value="all">All Bibliographic Sources</option>
+              {availableSources.map((s) => (
+                <option key={s.id} value={s.id}>
+                  {s.label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+          <span className="uppercase tracking-wider text-[var(--text-ink-muted)]">
+            Try research queries:
+          </span>
+          {NL_SUGGESTIONS.map((suggestion) => (
+            <button
+              key={suggestion}
+              type="button"
+              onClick={() => {
+                setQuery(suggestion);
+                runSearch(false, { q: suggestion });
+              }}
+              className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2 py-0.5 hover:border-[var(--accent-terracotta)]"
+            >
+              {suggestion}
+            </button>
+          ))}
+        </div>
+
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-3 text-xs">
           <div className="flex flex-wrap items-center gap-4">
             <label className="flex items-center gap-2 cursor-pointer">
@@ -372,11 +491,18 @@ export function SearchExplorerClient({
           </button>
         </div>
 
-        {(query || entityType !== "all" || eraKey !== "all" || region !== "all" || yearInput || topicInput || languageInput || hasMediaOnly || verificationTier !== "all") ? (
-          <div className="flex items-center justify-between pt-1 text-xs">
-            <span className="text-[var(--text-ink-muted)]">
-              Showing {hits.length} matching record{hits.length === 1 ? "" : "s"}
-            </span>
+        {(query || entityType !== "all" || eraKey !== "all" || region !== "all" || yearInput || topicInput || languageInput || polityFilter !== "all" || sourceFilter !== "all" || hasMediaOnly || verificationTier !== "all") ? (
+          <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+            <div className="flex flex-wrap items-center gap-2 text-[var(--text-ink-muted)]">
+              <span>
+                Showing {hits.length} matching record{hits.length === 1 ? "" : "s"}
+              </span>
+              {parsedHints.length > 0 ? (
+                <span className="border border-[var(--accent-forest)]/40 bg-[var(--bg-parchment)] px-2 py-0.5 text-[11px] text-[var(--accent-forest)]">
+                  Interpreted filters: {parsedHints.join(" · ")}
+                </span>
+              ) : null}
+            </div>
             <button
               type="button"
               onClick={resetAllFilters}
@@ -401,18 +527,64 @@ export function SearchExplorerClient({
       {Object.keys(groupedCounts).length > 0 ? (
         <div className="flex flex-wrap items-center gap-2 text-xs">
           <span className="uppercase tracking-widest text-[var(--text-ink-muted)]">
-            Grouped ({hits.length} total):
+            Grouped Categories ({hits.length} records):
           </span>
           {Object.entries(groupedCounts).map(([typeKey, count]) => (
             <button
               key={typeKey}
               type="button"
               onClick={() => { setEntityType(typeKey); runSearch(false, { entityType: typeKey, eraKey, region }); }}
-              className="border border-[var(--border-hairline)] bg-[var(--bg-ivory)] px-2.5 py-1 capitalize hover:border-[var(--accent-terracotta)]"
+              className="border border-[var(--border-hairline)] bg-[var(--bg-ivory)] px-2.5 py-1 hover:border-[var(--accent-terracotta)]"
             >
-              {typeKey.replaceAll("_", " ")} ({count})
+              {GROUP_DISPLAY_LABELS[typeKey] ?? typeKey.replaceAll("_", " ")} ({count})
             </button>
           ))}
+        </div>
+      ) : null}
+
+      {matchingStories.length > 0 || matchingSources.length > 0 ? (
+        <div className="grid gap-4 md:grid-cols-2">
+          {matchingStories.length > 0 ? (
+            <div className="archival-surface p-4 space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+                Matching Historical Stories ({matchingStories.length})
+              </p>
+              <ul className="space-y-1.5 text-xs">
+                {matchingStories.map((st) => (
+                  <li key={st.slug} className="border-b border-[var(--border-hairline)] pb-1 last:border-none">
+                    <Link href={`/stories/${st.slug}`} className="font-medium hover:text-[var(--accent-terracotta)] hover:underline">
+                      {st.title}
+                    </Link>{" "}
+                    <span className="text-[var(--text-ink-muted)]">· {st.readTimeMinutes} min read</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
+
+          {matchingSources.length > 0 ? (
+            <div className="archival-surface p-4 space-y-2">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-forest)]">
+                Matching Research Sources ({matchingSources.length})
+              </p>
+              <ul className="space-y-1.5 text-xs">
+                {matchingSources.map((src) => (
+                  <li key={src.id} className="border-b border-[var(--border-hairline)] pb-1 last:border-none">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSourceFilter(src.id);
+                        runSearch(false, { sourceId: src.id, q: "" });
+                      }}
+                      className="text-left hover:text-[var(--accent-terracotta)] hover:underline"
+                    >
+                      {src.citationFormatted}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       ) : null}
 

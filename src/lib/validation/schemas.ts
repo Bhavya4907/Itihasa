@@ -78,7 +78,19 @@ export const adminEntityPatchSchema = z.object({
   canonicalName: z.string().trim().min(2).max(200).optional(),
   summary: z.string().trim().min(10).max(1200).optional(),
   verificationStatus: z
-    .enum(["draft", "source_verification", "editorial_review", "published", "archived"])
+    .enum([
+      "imported",
+      "unreviewed",
+      "draft",
+      "source_verification",
+      "editorial_review",
+      "editorially_reviewed",
+      "independently_reviewed",
+      "published",
+      "disputed",
+      "needs_correction",
+      "archived",
+    ])
     .optional(),
   uncertaintyNotes: z.array(z.string().trim().min(3).max(500)).optional(),
   revisionSummary: z.string().trim().min(3).max(300).default("Editorial update"),

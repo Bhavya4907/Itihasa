@@ -1,0 +1,72 @@
+{
+  "connectorId": "internet-archive",
+  "originalIdentifier": "11612759bsb",
+  "sourceUrl": "https://archive.org/details/11612759bsb",
+  "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+  "retrievedAt": "2026-12-10T23:59:52.455Z",
+  "license": "Public Domain (Digitized Volume)",
+  "attribution": "Hunter, William Wilson. Digitized via Internet Archive (11612759bsb).",
+  "rawMetadata": {
+    "collection": [
+      "german-online-libraries",
+      "booksbylanguage_german",
+      "booksbylanguage"
+    ],
+    "creator": "Hunter, William Wilson",
+    "date": "1881-01-01T00:00:00Z",
+    "description": "London : Trübner 1881 Location/Holding institution: München, Bayerische Staatsbibliothek -- H.as. 1825 fm-1",
+    "identifier": "11612759bsb",
+    "language": "English",
+    "title": "The Imperial Gazetteer of India. 1",
+    "year": 1881
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "11612759bsb",
+    "sourceUrl": "https://archive.org/details/11612759bsb",
+    "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+    "retrievedAt": "2026-12-10T23:59:52.455Z",
+    "license": "Public Domain (Digitized Volume)",
+    "attribution": "Hunter, William Wilson. Digitized via Internet Archive (11612759bsb).",
+    "entityType": "document",
+    "slug": "ia-11612759bsb",
+    "canonicalName": "The Imperial Gazetteer of India. 1",
+    "summary": "London : Trübner 1881 Location/Holding institution: München, Bayerische Staatsbibliothek -- H.as. 1825 fm-1",
+    "date": {
+      "startYear": 1881,
+      "endYear": 1881,
+      "precision": "year",
+      "certainty": "well_established",
+      "displayLabel": "1881 CE"
+    },
+    "regions": [],
+    "topics": [
+      "Historiography",
+      "Languages and scripts"
+    ],
+    "mediaCandidateUrl": "https://archive.org/services/img/11612759bsb",
+    "textContext": "The Imperial Gazetteer of India. 1 London : Trübner 1881 Location/Holding institution: München, Bayerische Staatsbibliothek -- H.as. 1825 fm-1 ",
+    "transformationHistory": [
+      "Retrieved via Internet Archive Advanced Search JSON (11612759bsb) and normalized as digitized book/document."
+    ]
+  },
+  "transformationHistory": [
+    "Retrieved via Internet Archive Advanced Search JSON (11612759bsb) and normalized as digitized book/document.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-10T23:59:52.529Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Subcontinental region assignment"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [
+      "colonial-independence-contemporary"
+    ],
+    "suggestedRegions": [],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

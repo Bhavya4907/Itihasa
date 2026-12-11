@@ -356,4 +356,34 @@ export const VERIFIED_SOURCES: SourceRecord[] = [
     citationFormatted:
       "Sen, Surendra Nath. Eighteen Fifty-Seven. New Delhi: Publications Division, Government of India, 1957.",
   },
+  {
+    id: "src-talbot-2001",
+    sourceKind: "secondary",
+    title: "Precolonial India in Practice: Society, Region, and Identity in Medieval Andhra",
+    authors: ["Cynthia Talbot"],
+    publicationYear: 2001,
+    publisher: "Oxford University Press",
+    citationFormatted:
+      "Talbot, Cynthia. Precolonial India in Practice: Society, Region, and Identity in Medieval Andhra. New Delhi / New York: Oxford University Press, 2001.",
+  },
+  {
+    id: "src-slusser-1982",
+    sourceKind: "secondary",
+    title: "Nepal Mandala: A Cultural Study of the Kathmandu Valley",
+    authors: ["Mary Shepherd Slusser"],
+    publicationYear: 1982,
+    publisher: "Princeton University Press",
+    citationFormatted:
+      "Slusser, Mary Shepherd. Nepal Mandala: A Cultural Study of the Kathmandu Valley. 2 vols. Princeton: Princeton University Press, 1982.",
+  },
+  {
+    id: "src-parratt-2005",
+    sourceKind: "primary",
+    title: "The Court Chronicle of the Kings of Manipur: The Cheitharol Kumbaba (Vol. 1: 33–1763 CE)",
+    authors: ["Saroj Nalini Arambam Parratt"],
+    publicationYear: 2005,
+    publisher: "Routledge",
+    citationFormatted:
+      "Parratt, Saroj Nalini Arambam, trans. The Court Chronicle of the Kings of Manipur: The Cheitharol Kumbaba. Vol. 1. London: Routledge, 2005.",
+  },
 ];

@@ -60,6 +60,21 @@ const WIKI_ARTICLE_BY_SLUG = {
   "elephanta-caves": "Elephanta Caves",
   "rakhigarhi-indus-city": "Rakhigarhi",
   "shravanabelagola-gommateshwara": "Gommateshwara statue",
+  "amaravati-dharanikota-stupa": "Amaravati Stupa",
+  "warangal-kakatiya-fortress": "Warangal Fort",
+  "nanaghat-pass-inscription": "Naneghat",
+  "patan-rani-ki-vav": "Rani ki vav",
+  "gondwana-garha-mandla-durgavati": "Rani Durgavati",
+  "dhauli-tosali-rock-edict": "Dhauli",
+  "kochi-indian-ocean-port": "Mattancherry Palace",
+  "lahore-urban-citadel": "Lahore Fort",
+  "bhambore-debal-port": "Banbhore",
+  "mahasthangarh-pundranagara": "Mahasthangarh",
+  "sonargaon-bengal-delta": "Goaldi Mosque",
+  "kathmandu-valley-licchavi-malla": "Changu Narayan",
+  "kangla-manipur-meitei-polity": "Kangla Fort",
+  "lakshadweep-maritime-atolls": "Kavaratti",
+  "kandy-kingdom-sri-lanka": "Temple of the Tooth",
 };
 
 const outDir = path.resolve("data/intake/wikimedia");

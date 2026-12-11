@@ -38,6 +38,7 @@ export const siteConfig = {
     { label: "Dynasties", href: "/dynasties" },
     { label: "People", href: "/people" },
     { label: "Places", href: "/places" },
+    { label: "Cities", href: "/cities" },
     { label: "Events", href: "/events" },
     { label: "Culture", href: "/culture" },
     { label: "India & the World", href: "/world" },

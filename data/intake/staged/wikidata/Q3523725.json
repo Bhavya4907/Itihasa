@@ -1,0 +1,88 @@
+{
+  "connectorId": "wikidata",
+  "originalIdentifier": "Q3523725",
+  "sourceUrl": "https://www.wikidata.org/entity/Q3523725",
+  "institutionName": "Wikidata Historical & Heritage Linked Data",
+  "retrievedAt": "2026-12-11T00:00:46.003Z",
+  "license": "CC0 · Wikidata",
+  "attribution": "Wikidata Contributors (Q3523725).",
+  "rawMetadata": {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3523725"
+    },
+    "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(79.7793548 11.740592647)"
+    },
+    "itemLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Fort St. David"
+    },
+    "itemDescription": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "building in India"
+    }
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "Q3523725",
+    "sourceUrl": "https://www.wikidata.org/entity/Q3523725",
+    "institutionName": "Wikidata Historical & Heritage Linked Data",
+    "retrievedAt": "2026-12-11T00:00:46.003Z",
+    "license": "CC0 · Wikidata",
+    "attribution": "Wikidata Contributors (Q3523725).",
+    "entityType": "archaeological_site",
+    "slug": "wd-q3523725-fort-st-david",
+    "canonicalName": "Fort St. David",
+    "summary": "building in India",
+    "date": {
+      "startYear": null,
+      "endYear": null,
+      "precision": "unknown",
+      "certainty": "approximate",
+      "displayLabel": "Date verification pending"
+    },
+    "regions": [
+      "southern_peninsula"
+    ],
+    "topics": [
+      "Archaeology",
+      "Geography"
+    ],
+    "coordinates": {
+      "lon": 79.7793548,
+      "lat": 11.740592647
+    },
+    "textContext": "Fort St. David building in India",
+    "externalIds": {
+      "wikidata": "Q3523725"
+    },
+    "transformationHistory": [
+      "SPARQL retrieved Wikidata QID Q3523725."
+    ]
+  },
+  "transformationHistory": [
+    "SPARQL retrieved Wikidata QID Q3523725.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-11T00:00:46.058Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Licensed visual media",
+      "Chronological anchor (start/end year unknown)"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [],
+    "suggestedRegions": [
+      "southern_peninsula"
+    ],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

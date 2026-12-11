@@ -20,18 +20,64 @@ export function KnowledgeGraphClient({
 }: KnowledgeGraphClientProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [selectedRoot, setSelectedRoot] = useState<string>(focusSlug ?? "all");
+  const [depthHops, setDepthHops] = useState<1 | 2>(1);
+  const [entityTypeFilter, setEntityTypeFilter] = useState<string>("all");
+  const [relationFilter, setRelationFilter] = useState<string>("all");
   const [selectedEdge, setSelectedEdge] = useState<RelationshipEdge | null>(relationships[0] ?? null);
   const [selectedNode, setSelectedNode] = useState<HistoricalEntity | null>(null);
 
   const entityMap = useMemo(() => new Map(entities.map((e) => [e.slug, e])), [entities]);
   const sourceMap = useMemo(() => new Map(sources.map((s) => [s.id, s])), [sources]);
 
+  const availableRelationTypes = useMemo(() => {
+    const set = new Set<string>();
+    relationships.forEach((r) => set.add(r.relationshipType));
+    return Array.from(set).sort();
+  }, [relationships]);
+
+  const availableEntityTypes = useMemo(() => {
+    const set = new Set<string>();
+    entities.forEach((e) => set.add(e.entityType));
+    return Array.from(set).sort();
+  }, [entities]);
+
   const visibleEdges = useMemo(() => {
-    if (selectedRoot === "all") return relationships;
-    return relationships.filter(
-      (r) => r.sourceSlug === selectedRoot || r.targetSlug === selectedRoot
-    );
-  }, [relationships, selectedRoot]);
+    let base = relationships;
+
+    if (selectedRoot !== "all") {
+      const firstHop = new Set<string>([selectedRoot]);
+      const hop1Edges = relationships.filter(
+        (r) => r.sourceSlug === selectedRoot || r.targetSlug === selectedRoot
+      );
+      if (depthHops === 1) {
+        base = hop1Edges;
+      } else {
+        hop1Edges.forEach((r) => {
+          firstHop.add(r.sourceSlug);
+          firstHop.add(r.targetSlug);
+        });
+        base = relationships.filter(
+          (r) => firstHop.has(r.sourceSlug) || firstHop.has(r.targetSlug)
+        );
+      }
+    }
+
+    if (relationFilter !== "all") {
+      base = base.filter((r) => r.relationshipType === relationFilter);
+    }
+
+    if (entityTypeFilter !== "all") {
+      base = base.filter((r) => {
+        const src = entityMap.get(r.sourceSlug);
+        const tgt = entityMap.get(r.targetSlug);
+        return src?.entityType === entityTypeFilter || tgt?.entityType === entityTypeFilter;
+      });
+    }
+
+    return selectedRoot === "all" && relationFilter === "all" && entityTypeFilter === "all"
+      ? base.slice(0, 95)
+      : base;
+  }, [relationships, selectedRoot, depthHops, relationFilter, entityTypeFilter, entityMap]);
 
   const visibleNodeSlugs = useMemo(() => {
     const slugs = new Set<string>();
@@ -157,33 +203,108 @@ export function KnowledgeGraphClient({
 
   return (
     <div className="space-y-6">
-      <div className="archival-surface flex flex-wrap items-center justify-between gap-4 p-4">
-        <div>
-          <h2 className="font-editorial text-2xl font-semibold">
-            Cited Historical Knowledge Graph
-          </h2>
-          <p className="text-xs text-[var(--text-ink-muted)]">
-            Every edge carries explicit certainty grading and primary/secondary citations. Click nodes or edges to inspect provenance.
-          </p>
+      <div className="archival-surface space-y-4 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="font-editorial text-2xl font-semibold">
+              Cited Historical Knowledge Graph 2.0
+            </h2>
+            <p className="text-xs text-[var(--text-ink-muted)]">
+              Explore 1-hop or 2-hop provenance networks filtered by entity type or historical relation. Dotted lines denote approximate or disputed links.
+            </p>
+          </div>
+          <span className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-1 text-[11px] font-medium text-[var(--text-ink-muted)]">
+            Showing {visibleNodeSlugs.length} nodes · {visibleEdges.length} cited edges
+          </span>
         </div>
 
-        <label className="text-xs">
-          <span className="mr-2 font-semibold uppercase tracking-wider text-[var(--text-ink-muted)]">
-            Focus Entity:
-          </span>
-          <select
-            value={selectedRoot}
-            onChange={(e) => setSelectedRoot(e.target.value)}
-            className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-3 py-1.5 text-xs"
-          >
-            <option value="all">Full Connected Corpus Graph</option>
-            {entities.map((e) => (
-              <option key={e.slug} value={e.slug}>
-                {e.canonicalName}
-              </option>
-            ))}
-          </select>
-        </label>
+        <div className="grid gap-3 border-t border-[var(--border-hairline)] pt-3 sm:grid-cols-2 lg:grid-cols-4 text-xs">
+          <label>
+            <span className="mb-1 block font-semibold uppercase tracking-wider text-[var(--text-ink-muted)]">
+              Focus Entity
+            </span>
+            <select
+              value={selectedRoot}
+              onChange={(e) => setSelectedRoot(e.target.value)}
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-1.5 text-xs"
+            >
+              <option value="all">Overview Network (Core Hub Sample)</option>
+              {entities.map((e) => (
+                <option key={e.slug} value={e.slug}>
+                  {e.canonicalName}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div>
+            <span className="mb-1 block font-semibold uppercase tracking-wider text-[var(--text-ink-muted)]">
+              Traversal Depth
+            </span>
+            <div className="flex border border-[var(--border-hairline)] bg-[var(--bg-parchment)]">
+              <button
+                type="button"
+                disabled={selectedRoot === "all"}
+                onClick={() => setDepthHops(1)}
+                className={`flex-1 py-1.5 font-medium ${
+                  depthHops === 1
+                    ? "bg-[var(--accent-forest)] text-[#FAF8F3]"
+                    : "text-[var(--text-ink)]"
+                } disabled:opacity-50`}
+              >
+                1-Hop Direct
+              </button>
+              <button
+                type="button"
+                disabled={selectedRoot === "all"}
+                onClick={() => setDepthHops(2)}
+                className={`flex-1 py-1.5 font-medium ${
+                  depthHops === 2
+                    ? "bg-[var(--accent-forest)] text-[#FAF8F3]"
+                    : "text-[var(--text-ink)]"
+                } disabled:opacity-50`}
+              >
+                2-Hop Network
+              </button>
+            </div>
+          </div>
+
+          <label>
+            <span className="mb-1 block font-semibold uppercase tracking-wider text-[var(--text-ink-muted)]">
+              Filter Entity Type
+            </span>
+            <select
+              value={entityTypeFilter}
+              onChange={(e) => setEntityTypeFilter(e.target.value)}
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-1.5 text-xs"
+            >
+              <option value="all">All Entity Types</option>
+              {availableEntityTypes.map((t) => (
+                <option key={t} value={t}>
+                  {t.replaceAll("_", " ")}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label>
+            <span className="mb-1 block font-semibold uppercase tracking-wider text-[var(--text-ink-muted)]">
+              Relationship Type
+            </span>
+            <select
+              value={relationFilter}
+              onChange={(e) => setRelationFilter(e.target.value)}
+              className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-1.5 text-xs"
+            >
+              <option value="all">All Relationship Types</option>
+              {availableRelationTypes.map((rt) => (
+                <option key={rt} value={rt}>
+                  {rt.replaceAll("_", " ")}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12">
@@ -208,12 +329,21 @@ export function KnowledgeGraphClient({
                 {selectedNode.date.displayLabel}
               </p>
               <p className="mt-2 text-xs leading-relaxed">{selectedNode.summary}</p>
-              <Link
-                href={`/encyclopedia/${selectedNode.slug}`}
-                className="mt-3 inline-block bg-[var(--accent-forest)] px-3 py-1.5 text-xs font-medium text-[#FAF8F3]"
-              >
-                Open Encyclopedia Page
-              </Link>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => setSelectedRoot(selectedNode.slug)}
+                  className="border border-[var(--accent-terracotta)] bg-[var(--bg-parchment)] px-3 py-1.5 text-xs font-medium text-[var(--accent-terracotta)] hover:bg-[var(--accent-terracotta)] hover:text-[#FAF8F3]"
+                >
+                  Recenter Graph Here
+                </button>
+                <Link
+                  href={`/encyclopedia/${selectedNode.slug}`}
+                  className="inline-block bg-[var(--accent-forest)] px-3 py-1.5 text-xs font-medium text-[#FAF8F3]"
+                >
+                  Open Encyclopedia Page
+                </Link>
+              </div>
             </div>
           ) : null}
 

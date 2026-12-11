@@ -98,6 +98,18 @@ export default async function ArchiveDocumentDetailPage({
           >
             Download TEI-XML
           </a>
+          <a
+            href={`/api/archive/${doc.slug}/citation?format=bibtex`}
+            className="border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium uppercase tracking-wider hover:border-[var(--accent-terracotta)]"
+          >
+            BibTeX
+          </a>
+          <a
+            href={`/api/archive/${doc.slug}/citation?format=csl`}
+            className="border border-[var(--border-strong)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium uppercase tracking-wider hover:border-[var(--accent-terracotta)]"
+          >
+            CSL-JSON
+          </a>
           {localEditorialEnabled && (
             <BookmarkButton
               targetSlug={doc.slug}

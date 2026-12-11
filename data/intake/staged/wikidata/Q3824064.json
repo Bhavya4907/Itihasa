@@ -1,0 +1,85 @@
+{
+  "connectorId": "wikidata",
+  "originalIdentifier": "Q3824064",
+  "sourceUrl": "https://www.wikidata.org/entity/Q3824064",
+  "institutionName": "Wikidata Historical & Heritage Linked Data",
+  "retrievedAt": "2026-12-11T00:00:46.003Z",
+  "license": "CC0 · Wikidata",
+  "attribution": "Wikidata Contributors (Q3824064).",
+  "rawMetadata": {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q3824064"
+    },
+    "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(77.027336111 21.241205561)"
+    },
+    "itemLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Narnala Fort"
+    },
+    "itemDescription": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "fort in India"
+    }
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "Q3824064",
+    "sourceUrl": "https://www.wikidata.org/entity/Q3824064",
+    "institutionName": "Wikidata Historical & Heritage Linked Data",
+    "retrievedAt": "2026-12-11T00:00:46.003Z",
+    "license": "CC0 · Wikidata",
+    "attribution": "Wikidata Contributors (Q3824064).",
+    "entityType": "archaeological_site",
+    "slug": "wd-q3824064-narnala-fort",
+    "canonicalName": "Narnala Fort",
+    "summary": "fort in India",
+    "date": {
+      "startYear": null,
+      "endYear": null,
+      "precision": "unknown",
+      "certainty": "approximate",
+      "displayLabel": "Date verification pending"
+    },
+    "regions": [],
+    "topics": [
+      "Archaeology",
+      "Geography"
+    ],
+    "coordinates": {
+      "lon": 77.027336111,
+      "lat": 21.241205561
+    },
+    "textContext": "Narnala Fort fort in India",
+    "externalIds": {
+      "wikidata": "Q3824064"
+    },
+    "transformationHistory": [
+      "SPARQL retrieved Wikidata QID Q3824064."
+    ]
+  },
+  "transformationHistory": [
+    "SPARQL retrieved Wikidata QID Q3824064.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-11T00:00:46.046Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Licensed visual media",
+      "Chronological anchor (start/end year unknown)",
+      "Subcontinental region assignment"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [],
+    "suggestedRegions": [],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

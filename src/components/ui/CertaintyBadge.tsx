@@ -60,11 +60,22 @@ export function VerificationBadge({
   let label = "Draft record";
   let tone = "border-[var(--border-hairline)] bg-[var(--bg-sandstone-wash)] text-[var(--text-ink-muted)]";
 
-  if (status === "draft" || status === "source_verification") {
+  if (status === "imported" || status === "unreviewed") {
+    label = status === "imported" ? "Imported · pending normalization/review" : "Unreviewed record";
+  } else if (status === "draft" || status === "source_verification") {
     label = status === "draft" ? "Draft · unverified" : "Draft · awaiting source check";
-  } else if (status === "editorial_review") {
-    label = "Source-checked · in review";
+  } else if (status === "editorial_review" || status === "editorially_reviewed") {
+    label =
+      status === "editorially_reviewed"
+        ? "Editorially reviewed · awaiting publish"
+        : "Source-checked · in review";
     tone = "border-[#9C583E]/40 bg-[#9C583E]/10 text-[#9C583E]";
+  } else if (status === "independently_reviewed") {
+    label = "Independently reviewed";
+    tone = "border-[#333F34]/50 bg-[#333F34]/15 text-[#333F34] dark:text-[#88a78c]";
+  } else if (status === "disputed" || status === "needs_correction") {
+    label = status === "disputed" ? "Disputed interpretation" : "Requires correction";
+    tone = "border-[#8B3A2E]/60 bg-[#8B3A2E]/10 text-[#8B3A2E]";
   } else if (status === "published") {
     if (hasIndependentReview) {
       label = "Independently reviewed";

@@ -4,6 +4,8 @@ import { siteConfig } from "@/config/site";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { KnowledgeGraphClient } from "@/components/explorers/KnowledgeGraphClient";
+import { CoverageMatrixPanel } from "@/components/explorers/CoverageMatrixPanel";
+import { computeCoverageMatrix } from "@/lib/coverage";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +24,12 @@ export default async function ResearchPage({
   const sp = await searchParams;
   const entities = await getAllEntities();
   const catalog = getStaticCatalogData();
+  const coverageReport = computeCoverageMatrix(
+    entities,
+    catalog.sources,
+    catalog.territories,
+    catalog.relationships
+  );
 
   return (
     <div className="mx-auto max-w-[1380px] px-4 py-10 sm:px-6 lg:px-8 space-y-12">
@@ -47,6 +55,9 @@ export default async function ResearchPage({
           focusSlug={sp.focus}
         />
       </section>
+
+      {/* Coverage Matrix & Transparency Audit */}
+      <CoverageMatrixPanel report={coverageReport} />
 
       {/* AI Historical Research Assistant (Explicitly Held Offline Until Citation-Verified RAG Exists) */}
       <section id="assistant" className="archival-surface p-6 space-y-4">

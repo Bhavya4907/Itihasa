@@ -1,0 +1,88 @@
+{
+  "connectorId": "wikidata",
+  "originalIdentifier": "Q24032111",
+  "sourceUrl": "https://www.wikidata.org/entity/Q24032111",
+  "institutionName": "Wikidata Historical & Heritage Linked Data",
+  "retrievedAt": "2026-12-11T00:00:46.003Z",
+  "license": "CC0 · Wikidata",
+  "attribution": "Wikidata Contributors (Q24032111).",
+  "rawMetadata": {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q24032111"
+    },
+    "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(76.676 12.425)"
+    },
+    "itemLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Srirangapatna Fort"
+    },
+    "itemDescription": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "historical fort in Srirangapatna, India"
+    }
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "Q24032111",
+    "sourceUrl": "https://www.wikidata.org/entity/Q24032111",
+    "institutionName": "Wikidata Historical & Heritage Linked Data",
+    "retrievedAt": "2026-12-11T00:00:46.003Z",
+    "license": "CC0 · Wikidata",
+    "attribution": "Wikidata Contributors (Q24032111).",
+    "entityType": "archaeological_site",
+    "slug": "wd-q24032111-srirangapatna-fort",
+    "canonicalName": "Srirangapatna Fort",
+    "summary": "historical fort in Srirangapatna, India",
+    "date": {
+      "startYear": null,
+      "endYear": null,
+      "precision": "unknown",
+      "certainty": "approximate",
+      "displayLabel": "Date verification pending"
+    },
+    "regions": [
+      "southern_peninsula"
+    ],
+    "topics": [
+      "Archaeology",
+      "Geography"
+    ],
+    "coordinates": {
+      "lon": 76.676,
+      "lat": 12.425
+    },
+    "textContext": "Srirangapatna Fort historical fort in Srirangapatna, India",
+    "externalIds": {
+      "wikidata": "Q24032111"
+    },
+    "transformationHistory": [
+      "SPARQL retrieved Wikidata QID Q24032111."
+    ]
+  },
+  "transformationHistory": [
+    "SPARQL retrieved Wikidata QID Q24032111.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-11T00:00:46.164Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Licensed visual media",
+      "Chronological anchor (start/end year unknown)"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [],
+    "suggestedRegions": [
+      "southern_peninsula"
+    ],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

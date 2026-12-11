@@ -13,6 +13,8 @@ export async function GET(request: NextRequest) {
   const topic = searchParams.get("topic") ?? "all";
   const language = searchParams.get("language") ?? "all";
   const objectType = searchParams.get("objectType") ?? "all";
+  const polity = searchParams.get("polity") ?? "all";
+  const sourceId = searchParams.get("sourceId") ?? "all";
   const hasMedia = searchParams.get("hasMedia") === "true";
   const rawTier = searchParams.get("tier") ?? "all";
   const verificationTier =
@@ -42,6 +44,8 @@ export async function GET(request: NextRequest) {
     topic,
     language,
     objectType,
+    polity,
+    sourceId,
     year,
     hasMedia,
     verificationTier,

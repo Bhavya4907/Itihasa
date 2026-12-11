@@ -4,6 +4,8 @@ import { notFound } from "next/navigation";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { EntityCard } from "@/components/ui/EntityCard";
+import { WorldCorridorPanel } from "@/components/explorers/WorldCorridorPanel";
+import { WORLD_CORRIDOR_DETAILS } from "@/data/seed/world-connections";
 
 export const dynamic = "force-dynamic";
 
@@ -39,6 +41,8 @@ export default async function WorldRegionDetailPage({
   if (!entry) notFound();
 
   const entities = await getAllEntities();
+  const catalog = getStaticCatalogData();
+  const corridorMeta = WORLD_CORRIDOR_DETAILS[entry.slug];
   const linked = entities.filter((e) => entry.linkedSlugs.includes(e.slug));
 
   return (
@@ -80,6 +84,15 @@ export default async function WorldRegionDetailPage({
         <h2 className="font-editorial text-3xl font-semibold">
           Primary Linked Records ({linked.length})
         </h2>
+        {corridorMeta ? (
+          <WorldCorridorPanel
+            meta={corridorMeta}
+            routes={catalog.routes}
+            allEntities={entities}
+            linkedEntities={linked}
+          />
+        ) : null}
+
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {linked.map((e) => (
             <EntityCard key={e.slug} entity={e} />

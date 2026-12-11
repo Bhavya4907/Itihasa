@@ -1,0 +1,85 @@
+{
+  "connectorId": "wikidata",
+  "originalIdentifier": "Q24952404",
+  "sourceUrl": "https://www.wikidata.org/entity/Q24952404",
+  "institutionName": "Wikidata Historical & Heritage Linked Data",
+  "retrievedAt": "2026-12-11T00:00:46.003Z",
+  "license": "CC0 · Wikidata",
+  "attribution": "Wikidata Contributors (Q24952404).",
+  "rawMetadata": {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q24952404"
+    },
+    "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(76.5 30.43)"
+    },
+    "itemLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Manimajra Fort"
+    },
+    "itemDescription": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "fort situated in Mani Majra town of Chandigarh city"
+    }
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "Q24952404",
+    "sourceUrl": "https://www.wikidata.org/entity/Q24952404",
+    "institutionName": "Wikidata Historical & Heritage Linked Data",
+    "retrievedAt": "2026-12-11T00:00:46.003Z",
+    "license": "CC0 · Wikidata",
+    "attribution": "Wikidata Contributors (Q24952404).",
+    "entityType": "archaeological_site",
+    "slug": "wd-q24952404-manimajra-fort",
+    "canonicalName": "Manimajra Fort",
+    "summary": "fort situated in Mani Majra town of Chandigarh city",
+    "date": {
+      "startYear": null,
+      "endYear": null,
+      "precision": "unknown",
+      "certainty": "approximate",
+      "displayLabel": "Date verification pending"
+    },
+    "regions": [],
+    "topics": [
+      "Archaeology",
+      "Geography"
+    ],
+    "coordinates": {
+      "lon": 76.5,
+      "lat": 30.43
+    },
+    "textContext": "Manimajra Fort fort situated in Mani Majra town of Chandigarh city",
+    "externalIds": {
+      "wikidata": "Q24952404"
+    },
+    "transformationHistory": [
+      "SPARQL retrieved Wikidata QID Q24952404."
+    ]
+  },
+  "transformationHistory": [
+    "SPARQL retrieved Wikidata QID Q24952404.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-11T00:00:46.051Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Licensed visual media",
+      "Chronological anchor (start/end year unknown)",
+      "Subcontinental region assignment"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [],
+    "suggestedRegions": [],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

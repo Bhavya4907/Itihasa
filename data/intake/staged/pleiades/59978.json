@@ -1,0 +1,833 @@
+{
+  "connectorId": "pleiades",
+  "originalIdentifier": "59978",
+  "sourceUrl": "https://pleiades.stoa.org/places/59978",
+  "institutionName": "Pleiades Historical Gazetteer",
+  "retrievedAt": "2026-12-10T23:59:53.832Z",
+  "license": "CC BY 3.0 · Pleiades Gazetteer",
+  "attribution": "Pleiades Historical Gazetteer Contributors (Place 59978).",
+  "rawMetadata": {
+    "features": [
+      {
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            85.13502,
+            25.614443
+          ]
+        },
+        "type": "Feature",
+        "id": "darmc-location-905",
+        "properties": {
+          "snippet": "Unknown; 330 BC - AD 640",
+          "link": "https://pleiades.stoa.org/places/59978/darmc-location-905",
+          "description": "5M scale point location",
+          "location_precision": "precise",
+          "title": "DARMC location 905"
+        }
+      }
+    ],
+    "contributors": [
+      {
+        "username": "bkiesling",
+        "homepage": null,
+        "name": "Brady Kiesling",
+        "uri": "https://pleiades.stoa.org/author/bkiesling"
+      },
+      {
+        "username": "sgillies",
+        "homepage": null,
+        "name": "Sean Gillies",
+        "uri": "https://pleiades.stoa.org/author/sgillies"
+      },
+      {
+        "username": "jbecker",
+        "homepage": null,
+        "name": "Jeffrey Becker",
+        "uri": "https://pleiades.stoa.org/author/jbecker"
+      },
+      {
+        "username": "thomase",
+        "homepage": null,
+        "name": "Tom Elliott",
+        "uri": "https://pleiades.stoa.org/author/thomase"
+      },
+      {
+        "username": null,
+        "name": "DARMC"
+      },
+      {
+        "username": null,
+        "name": "R. Talbert"
+      },
+      {
+        "username": "rssmith",
+        "homepage": null,
+        "name": "R. Scott Smith",
+        "uri": "https://pleiades.stoa.org/author/rssmith"
+      },
+      {
+        "username": "ghawes",
+        "homepage": null,
+        "name": "Greta Hawes",
+        "uri": "https://pleiades.stoa.org/author/ghawes"
+      }
+    ],
+    "locations": [
+      {
+        "contributors": [
+          {
+            "username": null,
+            "name": "DARMC, R. Talbert, T. Elliott, S. Gillies"
+          }
+        ],
+        "associationCertainty": "certain",
+        "attestations": [
+          {
+            "timePeriod": "hellenistic-republican",
+            "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/hellenistic-republican",
+            "confidence": "confident",
+            "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident"
+          },
+          {
+            "timePeriod": "roman",
+            "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/roman",
+            "confidence": "confident",
+            "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident"
+          },
+          {
+            "timePeriod": "late-antique",
+            "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/late-antique",
+            "confidence": "confident",
+            "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident"
+          }
+        ],
+        "references": [
+          {
+            "alternateURI": "",
+            "accessURI": "https://darmc.harvard.edu/",
+            "citationDetail": "905",
+            "citationTypeURI": "http://purl.org/spar/cito/citesAsDataSource",
+            "shortTitle": "DARMC",
+            "bibliographicURI": "https://www.zotero.org/groups/2533/pleiades/items/itemKey/9UD9W75C",
+            "formattedCitation": "Michael McCormick, Giovanni Zambotti, Leland Grigoli, and Kelly Gibson, eds., The Digital Atlas of Roman and Medieval Civilizations (Cambridge (Massachusetts): Harvard University, 2007-), 905.",
+            "otherIdentifier": " ",
+            "type": "citesAsDataSource"
+          }
+        ],
+        "id": "darmc-location-905",
+        "featureTypeURI": [
+          "https://pleiades.stoa.org/vocabularies/place-types/unknown"
+        ],
+        "end": 640,
+        "title": "DARMC location 905",
+        "provenance": "DARMC OBJECTID: 905",
+        "associationCertaintyURI": "https://pleiades.stoa.org/vocabularies/association-certainty/certain",
+        "start": -330,
+        "locationTypeURI": [
+          "https://pleiades.stoa.org/vocabularies/place-types/unknown"
+        ],
+        "archaeologicalRemains": "unknown",
+        "details": "DARMC OBJECTID: 905",
+        "review_state": "published",
+        "accuracy_value": 10,
+        "accuracy": "https://pleiades.stoa.org/features/metadata/darmc-a",
+        "featureType": [
+          "unknown"
+        ],
+        "description": "5M scale point location",
+        "created": "2011-03-09T18:37:23Z",
+        "geometry": {
+          "type": "Point",
+          "coordinates": [
+            85.13502,
+            25.614443
+          ]
+        },
+        "locationType": [
+          "representative"
+        ],
+        "uri": "https://pleiades.stoa.org/places/59978/darmc-location-905",
+        "creators": [
+          {
+            "username": null,
+            "name": "M.U. Erdosy"
+          }
+        ],
+        "@type": "Location",
+        "history": [
+          {
+            "comment": "Global migration and reindexing of citations and provenance, February 2012",
+            "modifiedBy": "admin",
+            "modified": "2012-02-15T07:01:37Z"
+          },
+          {
+            "action": "Publish externally",
+            "modifiedBy": "thomase",
+            "modified": "2011-03-10T04:54:12Z"
+          },
+          {
+            "action": "Submit for review",
+            "modifiedBy": "sgillies",
+            "modified": "2011-03-09T18:37:24Z"
+          },
+          {
+            "comment": "New locations, coordinates, and metadata from Harvard's DARMC project. See http://atlantides.org/trac/pleiades/wiki/PlaceUpgradesAndMigrations",
+            "modifiedBy": "sgillies",
+            "modified": "2011-03-09T18:37:24Z"
+          },
+          {
+            "action": "Create",
+            "modifiedBy": "sgillies",
+            "modified": "2011-03-09T18:37:24Z"
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "end": null,
+        "description": "",
+        "contributors": [],
+        "created": "2026-07-11T23:37:31Z",
+        "associationCertainty": "certain",
+        "title": "Prasii",
+        "start": null,
+        "provenance": "Pleiades",
+        "uri": "https://pleiades.stoa.org/places/59978/prasii",
+        "connectionType": "capital",
+        "id": "prasii",
+        "attestations": [],
+        "history": [
+          {
+            "action": "Publish externally",
+            "modifiedBy": "thomase",
+            "modified": "2026-07-12T11:59:22Z"
+          },
+          {
+            "action": "Submit for review",
+            "modifiedBy": "jbecker",
+            "modified": "2026-07-11T23:37:40Z"
+          },
+          {
+            "comment": "cnxn, reference",
+            "modifiedBy": "jbecker",
+            "modified": "2026-07-11T23:37:35Z"
+          },
+          {
+            "action": "Create",
+            "modifiedBy": "jbecker",
+            "modified": "2026-07-11T23:37:31Z"
+          }
+        ],
+        "connectsTo": "https://pleiades.stoa.org/places/60007",
+        "details": "",
+        "references": [
+          {
+            "alternateURI": "",
+            "accessURI": "http://data.perseus.org/citations/urn:cts:greekLit:tlg0099.tlg001.perseus-grc1:15.1.36",
+            "citationDetail": "15.1.36",
+            "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+            "shortTitle": "Str. (Meineke: Perseus)",
+            "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/FEVTVBA7",
+            "formattedCitation": "<div class=\"csl-entry\">Strabo. <i>Strabonis Geographica: recognovit Augustus Meineke.</i> Edited by August Meineke. 3 in 2 vols. Lipsiae, 1877. http://data.perseus.org/texts/urn:cts:greekLit:tlg0099.tlg001.perseus-grc1.</div>",
+            "otherIdentifier": "",
+            "type": "seeFurther"
+          }
+        ],
+        "review_state": "published",
+        "creators": [
+          {
+            "username": "jbecker",
+            "homepage": null,
+            "name": "Jeffrey Becker",
+            "uri": "https://pleiades.stoa.org/author/jbecker"
+          }
+        ],
+        "@type": "Connection",
+        "connectionTypeURI": "https://pleiades.stoa.org/vocabularies/relationship-types/capital"
+      }
+    ],
+    "references": [
+      {
+        "alternateURI": "",
+        "accessURI": "http://www.worldcat.org/oclc/43970336",
+        "citationDetail": "6 F4 Palibothra",
+        "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+        "shortTitle": "BAtlas",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/MIAGQ5C6",
+        "formattedCitation": "<div class=\"csl-entry\">Talbert, Richard J. A., ed. <i>Barrington Atlas of the Greek and Roman World</i>. Princeton, N.J.: Princeton University Press, 2000. http://www.worldcat.org/oclc/43970336.</div>",
+        "otherIdentifier": " ",
+        "type": "seeFurther"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "",
+        "citationDetail": "85",
+        "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+        "shortTitle": "Ptol. (Renou; IA)",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/8KUG83QQ",
+        "formattedCitation": "Renou 1925, 85",
+        "otherIdentifier": "",
+        "type": "seeFurther"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "http://www.worldcat.org/oclc/21226727",
+        "citationDetail": "Pataliputra",
+        "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+        "shortTitle": "EIA",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/BM9TDIKB",
+        "formattedCitation": "<div class=\"csl-entry\">Ghosh, Amalānanda, ed. <i>An Encyclopaedia of Indian Archaeology</i>. 2 vols. Leiden; New York: E.J. Brill, 1990. http://www.worldcat.org/oclc/21226727.</div>",
+        "otherIdentifier": "",
+        "type": "seeFurther"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://en.wikipedia.org/wiki/Palibothra",
+        "citationDetail": "Palibothra",
+        "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+        "shortTitle": "Wikipedia (English)",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/CI6F6W7W",
+        "formattedCitation": "<div class=\"csl-entry\"><i>Wikipedia: The Free Encyclopedia That Anyone Can Edit</i>. Wikimedia Foundation, 2001. https://en.wikipedia.org.</div>",
+        "otherIdentifier": " ",
+        "type": "seeFurther"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://en.wikipedia.org/wiki/Pataliputra",
+        "citationDetail": "Pataliputra",
+        "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+        "shortTitle": "Wikipedia (English)",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/CI6F6W7W",
+        "formattedCitation": "<div class=\"csl-entry\"><i>Wikipedia: The Free Encyclopedia That Anyone Can Edit</i>. Wikimedia Foundation, 2001. https://en.wikipedia.org.</div>",
+        "otherIdentifier": " ",
+        "type": "seeFurther"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "http://www.cambridge.org/us/talbert/talbertdatabase/TPPlace2756.html",
+        "citationDetail": "11B3 (Talbert 2756)",
+        "citationTypeURI": "http://purl.org/spar/cito/citesAsEvidence",
+        "shortTitle": "TP (Talbert: CUP)",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/QT8GLGGI",
+        "formattedCitation": "<div class=\"csl-entry\">Talbert, Richard. “Database: Peutinger Map Names and Features, with Commentary and User’s Guide.” In <i>Explore the Peutinger Map</i>. Cambridge UP, 2010. http://www.cambridge.org/us/talbert/talbertdatabase/prm.html.</div>",
+        "otherIdentifier": " ",
+        "type": "citesAsEvidence"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "http://www.worldcat.org/oclc/6684340",
+        "citationDetail": "801",
+        "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+        "shortTitle": "ItMiller",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/Q8X83VMV",
+        "formattedCitation": "<div class=\"csl-entry\">Miller, Konrad. <i>Itineraria romana: Römische Reisewege an der Hand der Tabula Peutingeriana</i>. Stuttgart: Strecker und Schröder, 1916. http://www.worldcat.org/oclc/6684340.</div>",
+        "otherIdentifier": "",
+        "type": "seeFurther"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://tp-online.ku.de/trefferanzeige_en.php?id=1900",
+        "citationDetail": "1900: Palibotra",
+        "citationTypeURI": "http://purl.org/spar/cito/citesAsRelated",
+        "shortTitle": "KU TP Database (Rathmann)",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/KDZ6Q72N",
+        "formattedCitation": "<div class=\"csl-entry\">Ingolstadt, Katholische Universität Eichstätt-. “Tabula Peutingeriana.” Datenbank tp-online, 2019. https://www.ku.de/ggf/geschichte/alte-geschichte/forschung/datenbank-tp-online.</div>",
+        "otherIdentifier": "",
+        "type": "citesAsRelated"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://de.wikisource.org/wiki/RE:Prasii",
+        "citationDetail": "Prasii (Hans Treidler)",
+        "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+        "shortTitle": "RE",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/HSGNAEBR",
+        "formattedCitation": "<div class=\"csl-entry\">Pauly, August Friedrich von, Georg Wissowa, Wilhelm Kroll, Kurt Witte, Karl Mittelhaus, and Konrat Ziegler, eds. <i>Real-Encyclopaedie der classischen Altertumswissenschaft</i>. 83 vols. Stuttgart: J. B. Metzler, 1894. https://de.wikisource.org/wiki/Paulys_Realencyclop%C3%A4die_der_classischen_Altertumswissenschaft.</div>",
+        "otherIdentifier": "",
+        "type": "seeFurther"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://vici.org/vici/4007",
+        "citationDetail": "4007: Palibothra",
+        "citationTypeURI": "http://purl.org/spar/cito/citesAsRelated",
+        "shortTitle": "vici.org",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/CQWHNDIM",
+        "formattedCitation": "<div class=\"csl-entry\">Voorburg, René. <i>Vici.Org: Archaeological Atlas of Antiquity</i>, 2012. https://vici.org/.</div>",
+        "otherIdentifier": "",
+        "type": "citesAsRelated"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://resource.manto.unh.edu/11300867",
+        "citationDetail": "11300867: Palibothra (India)",
+        "citationTypeURI": "http://purl.org/spar/cito/citesAsRelated",
+        "shortTitle": "MANTO",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/SLCUI2TB",
+        "formattedCitation": "<div class=\"csl-entry\">Hawes, Greta, and Scott Smith. <i>MANTO</i>. Accessed February 17, 2023. https://www.manto-myth.org/manto.</div>",
+        "otherIdentifier": "",
+        "type": "citesAsRelated"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://topostext.org/place/256851UPal",
+        "citationDetail": "Palibothra, Pataliputra (India)",
+        "citationTypeURI": "http://purl.org/spar/cito/seeFurther",
+        "shortTitle": "ToposText",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/MC9RGDVB",
+        "formattedCitation": "<div class=\"csl-entry\">Kiesling, Brady. <i>ToposText – a Reference Tool for Greek Civilization</i>. Version 2.0. Aikaterini Laskaridis Foundation, 2016. https://topostext.org/.</div>",
+        "otherIdentifier": "",
+        "type": "seeFurther"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://www.wikidata.org/wiki/Q389755",
+        "citationDetail": "Pataliputra (Q389755)",
+        "citationTypeURI": "http://purl.org/spar/cito/citesAsRelated",
+        "shortTitle": "Wikidata",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/BCQIKDKS",
+        "formattedCitation": "<div class=\"csl-entry\"><i>Wikidata: The Free Knowledge Base That Anyone Can Edit</i>. Wikimedia Foundation, 2014. https://www.wikidata.org/.</div>",
+        "otherIdentifier": "",
+        "type": "citesAsRelated"
+      },
+      {
+        "alternateURI": "",
+        "accessURI": "https://www.trismegistos.org/place/41985",
+        "citationDetail": "GEO ID 41985: Palibothra (Patna)",
+        "citationTypeURI": "http://purl.org/spar/cito/citesAsRelated",
+        "shortTitle": "TM",
+        "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/TN3GJAU8",
+        "formattedCitation": "<div class=\"csl-entry\">Depauw, Mark, Tom Gheldof, Herbert Verreth, Nico Dogaer, Willy Clarysse, Yanne Broux, Gert Baetens, and Heinz-Josef Thissen. <i>Trismegistos: An Interdisciplinary Portal of the Ancient World</i>. Leuven, 2006. http://www.trismegistos.org/.</div>",
+        "otherIdentifier": "",
+        "type": "citesAsRelated"
+      }
+    ],
+    "names": [
+      {
+        "nameType": "geographic",
+        "transcriptionAccuracy": "accurate",
+        "associationCertainty": "certain",
+        "romanized": "Palibothra",
+        "attestations": [
+          {
+            "timePeriod": "hellenistic-republican",
+            "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/hellenistic-republican",
+            "confidence": "confident",
+            "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident"
+          },
+          {
+            "timePeriod": "roman",
+            "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/roman",
+            "confidence": "confident",
+            "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident"
+          },
+          {
+            "timePeriod": "late-antique",
+            "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/late-antique",
+            "confidence": "confident",
+            "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident"
+          }
+        ],
+        "references": [
+          {
+            "alternateURI": "",
+            "accessURI": "http://data.perseus.org/citations/urn:cts:greekLit:tlg0099.tlg001.perseus-grc1:15.1.36",
+            "citationDetail": "15.1.36",
+            "citationTypeURI": "http://purl.org/spar/cito/citesAsEvidence",
+            "shortTitle": "Str. (Meineke: Perseus)",
+            "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/FEVTVBA7",
+            "formattedCitation": "<div class=\"csl-entry\">Strabo. <i>Strabonis Geographica: recognovit Augustus Meineke.</i> Edited by August Meineke. 3 in 2 vols. Lipsiae, 1877. http://data.perseus.org/texts/urn:cts:greekLit:tlg0099.tlg001.perseus-grc1.</div>",
+            "otherIdentifier": "",
+            "type": "citesAsEvidence"
+          }
+        ],
+        "id": "palibothra",
+        "end": 640,
+        "contributors": [
+          {
+            "username": null,
+            "name": "R. Talbert"
+          },
+          {
+            "username": "sgillies",
+            "homepage": null,
+            "name": "Sean Gillies",
+            "uri": "https://pleiades.stoa.org/author/sgillies"
+          },
+          {
+            "username": "thomase",
+            "homepage": null,
+            "name": "Tom Elliott",
+            "uri": "https://pleiades.stoa.org/author/thomase"
+          },
+          {
+            "username": "jbecker",
+            "homepage": null,
+            "name": "Jeffrey Becker",
+            "uri": "https://pleiades.stoa.org/author/jbecker"
+          }
+        ],
+        "provenance": "Barrington Atlas: BAtlas 6 F4 Palibothra",
+        "associationCertaintyURI": "https://pleiades.stoa.org/vocabularies/association-certainty/certain",
+        "start": -330,
+        "details": "",
+        "review_state": "published",
+        "description": "",
+        "transcriptionCompleteness": "complete",
+        "language": "grc",
+        "created": "2026-07-11T21:34:07Z",
+        "uri": "https://pleiades.stoa.org/places/59978/palibothra",
+        "creators": [
+          {
+            "username": null,
+            "name": "M.U. Erdosy"
+          }
+        ],
+        "attested": "Παλίβοθρα",
+        "@type": "Name",
+        "history": [
+          {
+            "comment": "add Strabo by @jbecker",
+            "modifiedBy": "thomase",
+            "modified": "2026-07-12T11:59:58Z"
+          },
+          {
+            "comment": "Global migration and reindexing of citations and provenance, February 2012",
+            "modifiedBy": "admin",
+            "modified": "2012-02-15T07:01:37Z"
+          },
+          {
+            "action": "Publish externally",
+            "modifiedBy": "thomase",
+            "modified": "2010-09-23T17:20:52Z"
+          },
+          {
+            "action": "Submit for review",
+            "modifiedBy": "sgillies",
+            "modified": "2010-09-23T04:55:38Z"
+          },
+          {
+            "action": "Create",
+            "modifiedBy": "sgillies",
+            "modified": "2010-09-23T04:38:10Z"
+          }
+        ]
+      },
+      {
+        "nameType": "geographic",
+        "transcriptionAccuracy": "accurate",
+        "associationCertainty": "certain",
+        "romanized": "Palimbothra",
+        "attestations": [
+          {
+            "timePeriod": "hellenistic-republican",
+            "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/hellenistic-republican",
+            "confidence": "confident",
+            "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident"
+          }
+        ],
+        "references": [],
+        "id": "palimbothra",
+        "end": -30,
+        "contributors": [
+          {
+            "username": null,
+            "name": "R. Talbert"
+          },
+          {
+            "username": null,
+            "name": "T. Elliott"
+          },
+          {
+            "username": "sgillies",
+            "homepage": null,
+            "name": "Sean Gillies",
+            "uri": "https://pleiades.stoa.org/author/sgillies"
+          }
+        ],
+        "provenance": "Barrington Atlas: BAtlas 6 F4 Palibothra",
+        "associationCertaintyURI": "https://pleiades.stoa.org/vocabularies/association-certainty/certain",
+        "start": -330,
+        "details": "",
+        "review_state": "published",
+        "description": "",
+        "transcriptionCompleteness": "complete",
+        "language": "",
+        "created": "2010-09-23T04:38:10Z",
+        "uri": "https://pleiades.stoa.org/places/59978/palimbothra",
+        "creators": [
+          {
+            "username": null,
+            "name": "M.U. Erdosy"
+          }
+        ],
+        "attested": "",
+        "@type": "Name",
+        "history": [
+          {
+            "comment": "Global migration and reindexing of citations and provenance, February 2012",
+            "modifiedBy": "admin",
+            "modified": "2012-02-15T07:01:38Z"
+          },
+          {
+            "action": "Publish externally",
+            "modifiedBy": "thomase",
+            "modified": "2010-09-23T17:20:52Z"
+          },
+          {
+            "action": "Submit for review",
+            "modifiedBy": "sgillies",
+            "modified": "2010-09-23T04:55:38Z"
+          },
+          {
+            "action": "Create",
+            "modifiedBy": "sgillies",
+            "modified": "2010-09-23T04:38:10Z"
+          }
+        ]
+      },
+      {
+        "nameType": "geographic",
+        "transcriptionAccuracy": "accurate",
+        "associationCertainty": "certain",
+        "romanized": "Palibotra",
+        "attestations": [
+          {
+            "timePeriod": "late-antique",
+            "timePeriodURI": "https://pleiades.stoa.org/vocabularies/time-periods/late-antique",
+            "confidence": "confident",
+            "confidenceURI": "https://pleiades.stoa.org/vocabularies/attestation-confidence/confident"
+          }
+        ],
+        "references": [
+          {
+            "alternateURI": "",
+            "accessURI": "https://www.cambridge.org/us/talbert/talbertdatabase/TPPlace2756.html",
+            "citationDetail": "11B3 (Talbert 2756)",
+            "citationTypeURI": "http://purl.org/spar/cito/citesAsEvidence",
+            "shortTitle": "TP (Talbert: CUP)",
+            "bibliographicURI": "https://www.zotero.org/groups/pleiades/items/QT8GLGGI",
+            "formattedCitation": "<div class=\"csl-entry\">Talbert, Richard. “Database: Peutinger Map Names and Features, with Commentary and User’s Guide.” In <i>Explore the Peutinger Map</i>. Cambridge UP, 2010. http://www.cambridge.org/us/talbert/talbertdatabase/prm.html.</div>",
+            "otherIdentifier": "",
+            "type": "citesAsEvidence"
+          }
+        ],
+        "id": "palibotra",
+        "end": 640,
+        "contributors": [],
+        "provenance": "Pleiades",
+        "associationCertaintyURI": "https://pleiades.stoa.org/vocabularies/association-certainty/certain",
+        "start": 300,
+        "details": "",
+        "review_state": "published",
+        "description": "",
+        "transcriptionCompleteness": "complete",
+        "language": "la",
+        "created": "2026-07-11T21:38:36Z",
+        "uri": "https://pleiades.stoa.org/places/59978/palibotra",
+        "creators": [
+          {
+            "username": "jbecker",
+            "homepage": null,
+            "name": "Jeffrey Becker",
+            "uri": "https://pleiades.stoa.org/author/jbecker"
+          }
+        ],
+        "attested": "Palibotra",
+        "@type": "Name",
+        "history": [
+          {
+            "action": "Publish externally",
+            "modifiedBy": "thomase",
+            "modified": "2026-07-12T11:59:38Z"
+          },
+          {
+            "action": "Submit for review",
+            "modifiedBy": "jbecker",
+            "modified": "2026-07-11T21:38:41Z"
+          },
+          {
+            "comment": "TP name TP reference",
+            "modifiedBy": "jbecker",
+            "modified": "2026-07-11T21:38:37Z"
+          },
+          {
+            "action": "Create",
+            "modifiedBy": "jbecker",
+            "modified": "2026-07-11T21:38:36Z"
+          }
+        ]
+      }
+    ],
+    "id": "59978",
+    "subject": [
+      "dare:ancient=1",
+      "dare:feature=settlement",
+      "dare:major=0"
+    ],
+    "title": "Palibothra",
+    "provenance": "Barrington Atlas: BAtlas 6 F4 Palibothra",
+    "placeTypeURIs": [
+      "https://pleiades.stoa.org/vocabularies/place-types/settlement"
+    ],
+    "details": "<p>The Barrington Atlas Directory notes: Patna Skt.: Paṭaliputra</p>",
+    "@context": {
+      "snippet": "dcterms:abstract",
+      "rights": "dcterms:rights",
+      "description": "dcterms:description",
+      "title": "dcterms:title",
+      "dcterms": "http://purl.org/dc/terms/",
+      "subject": "dcterms:subject",
+      "uri": "@id",
+      "created": "dcterms:created"
+    },
+    "review_state": "published",
+    "type": "FeatureCollection",
+    "description": "A key ancient city of north central India, Palibothra reached its cultural peak during the third century BCE under Asoka.",
+    "reprPoint": [
+      85.13502,
+      25.614443
+    ],
+    "placeTypes": [
+      "settlement"
+    ],
+    "bbox": [
+      85.13502,
+      25.614443,
+      85.13502,
+      25.614443
+    ],
+    "connectsWith": [
+      "https://pleiades.stoa.org/places/60007"
+    ],
+    "rights": "Copyright © The Contributors. Sharing and remixing permitted under terms of the Creative Commons Attribution 3.0 License (cc-by).",
+    "created": "2010-09-23T04:38:10Z",
+    "uri": "https://pleiades.stoa.org/places/59978",
+    "creators": [
+      {
+        "username": null,
+        "name": "M.U. Erdosy"
+      }
+    ],
+    "@type": "Place",
+    "history": [
+      {
+        "comment": "TM GEO ID 41985: Palibothra (Patna)",
+        "modifiedBy": "jbecker",
+        "modified": "2026-07-11T21:40:53Z"
+      },
+      {
+        "comment": "update references",
+        "modifiedBy": "jbecker",
+        "modified": "2026-07-11T21:23:24Z"
+      },
+      {
+        "comment": "added reference",
+        "modifiedBy": "jbecker",
+        "modified": "2015-02-23T15:44:47Z"
+      },
+      {
+        "comment": "Edited",
+        "modifiedBy": "jbecker",
+        "modified": "2013-05-17T15:47:47Z"
+      },
+      {
+        "comment": "edited description; added references",
+        "modifiedBy": "jbecker",
+        "modified": "2013-02-18T15:03:03Z"
+      },
+      {
+        "comment": "Location updates and tags from Johan Ahlfeldt's (jahlfeldt) Digital Atlas of the Roman Empire in October 2012",
+        "modifiedBy": "sgillies",
+        "modified": "2012-10-20T20:38:07Z"
+      },
+      {
+        "comment": "Global migration and reindexing of citations and provenance, February 2012",
+        "modifiedBy": "admin",
+        "modified": "2012-02-15T07:01:37Z"
+      },
+      {
+        "comment": "New locations, coordinates, and metadata from Harvard's DARMC project. See http://atlantides.org/trac/pleiades/wiki/PlaceUpgradesAndMigrations",
+        "modifiedBy": "sgillies",
+        "modified": "2011-03-09T18:37:25Z"
+      },
+      {
+        "comment": "Detail text updated from former modernLocation. See http://atlantides.org/trac/pleiades/wiki/PlaceDetailsUpgrade",
+        "modifiedBy": "sgillies",
+        "modified": "2011-01-14T20:38:52Z"
+      },
+      {
+        "action": "Publish externally",
+        "modifiedBy": "thomase",
+        "modified": "2010-09-23T17:20:52Z"
+      },
+      {
+        "action": "Submit for review",
+        "modifiedBy": "sgillies",
+        "modified": "2010-09-23T04:55:37Z"
+      },
+      {
+        "action": "Create",
+        "modifiedBy": "sgillies",
+        "modified": "2010-09-23T04:38:10Z"
+      }
+    ]
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "59978",
+    "sourceUrl": "https://pleiades.stoa.org/places/59978",
+    "institutionName": "Pleiades Historical Gazetteer",
+    "retrievedAt": "2026-12-10T23:59:53.832Z",
+    "license": "CC BY 3.0 · Pleiades Gazetteer",
+    "attribution": "Pleiades Historical Gazetteer Contributors (Place 59978).",
+    "entityType": "place",
+    "slug": "pleiades-59978-palibothra",
+    "canonicalName": "Palibothra",
+    "summary": "A key ancient city of north central India, Palibothra reached its cultural peak during the third century BCE under Asoka.",
+    "date": {
+      "startYear": null,
+      "endYear": null,
+      "precision": "unknown",
+      "certainty": "approximate",
+      "displayLabel": "Ancient / Classical Gazetteer Horizon"
+    },
+    "regions": [],
+    "topics": [
+      "Urbanization",
+      "Geography"
+    ],
+    "coordinates": {
+      "lon": 85.13502,
+      "lat": 25.614443
+    },
+    "textContext": "Palibothra A key ancient city of north central India, Palibothra reached its cultural peak during the third century BCE under Asoka. Palibothra Palimbothra Palibotra",
+    "externalIds": {
+      "pleiades": "59978"
+    },
+    "transformationHistory": [
+      "Normalized Pleiades place 59978 JSON."
+    ]
+  },
+  "transformationHistory": [
+    "Normalized Pleiades place 59978 JSON.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-10T23:59:57.866Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Licensed visual media",
+      "Chronological anchor (start/end year unknown)",
+      "Subcontinental region assignment"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [],
+    "suggestedRegions": [],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

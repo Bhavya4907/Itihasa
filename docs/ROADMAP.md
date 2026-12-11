@@ -83,12 +83,22 @@
 - [x] Completed PostgreSQL + PostGIS readiness: public RLS policies and spatial RPCs (`supabase/migrations/0004_public_read_and_postgis_rpcs.sql`), optional runtime Supabase adapter (`src/lib/supabase/client.ts`, `src/lib/data/postgres-repository.ts`, `ITIHASA_DATA_MODE=supabase`), proximity endpoint (`/api/atlas/nearby`), and full transactional SQL export (`scripts/export-seed-sql.ts`)
 - [x] Automated corpus & link integrity test suite (`tests/unit/integrity-audit.test.ts`) checking zero broken slugs, zero missing citations/images/attributions, zero invalid dates, and valid PostGIS ring closures
 
+### Edition 0.5 — Historical Atlas, Data Infrastructure & Discovery
+- [x] Expanded balanced regional & subcontinental coverage to **350 verified entities**, **271 sources**, **223 knowledge-graph edges**, and **52 geo-located places** (Amaravati, Warangal, Patan Rani ki Vav, Kathmandu Licchavi–Malla, Kochi Port, Mandla Gondwana, Naneghat, Dhauli, Banbhore/Debal, Lahore, Mahasthangarh, Sonargaon, Kavaratti/Lakshadweep, Kandy, Kangla Fort/Manipur)
+- [x] Modular institutional ingestion engine & CLI (`scripts/ingest.ts`, `src/lib/ingestion/engine.ts`, `processor.ts`) with 7 adapters (`cma`, `met`, `wikimedia`, `internet-archive`, `pleiades`, `wikidata`, `vam`), strict open-license gating, atomic staging batches under `data/intake/staged/`, non-zero date parser, multi-script detector, and candidate conflict/duplicate auditing
+- [x] Expanded `VerificationStage` workflow (11 stages) and PostgreSQL staging/audit migration (`supabase/migrations/0005_edition05_statuses_and_staging.sql`)
+- [x] Explicit boundary provenance (`boundaryKind`, `reconstructionMethodology`, `supportingEvidence`) across all 14 mapped historical territories + `/api/atlas/geojson` metadata
+- [x] **Interactive Historical Atlas 2.0** (`src/components/explorers/HistoricalAtlasClient.tsx`, `AtlasComparisonPanel.tsx`, `AtlasInspectorCard.tsx`, `src/lib/geo/distance.ts`): time-travel playback (`1x / 2x / 4x`, prev/next era steppers), fine-grained historical/epigraphic layer toggles, MapLibre point clustering, synchronized side-by-side/wipe comparison with period deltas, nearby historical sites, and city explorer links
+- [x] **Historical City Explorer** (`/cities`, `/cities/[slug]`) tracking urban historical names, archaeology, conservation status, overlapping polities across centuries, nearby monuments, and discovered artifacts/inscriptions
+- [x] **Global Trade 2.0** (`/world/[slug]` + `src/data/seed/world-connections.ts`), **Knowledge Graph 2.0** (1-hop/2-hop depth & type/relation filters), and **Dynastic & Genealogical Explorer 2.0** (6 dynasties separating biological/marital alliances from political & disputed succession)
+- [x] **Universal Search 2.0** (`parseNaturalHistoricalQuery` deterministic constraint parser, polity & source filters, categorized groups, story/source cross-matches), **BibTeX & CSL-JSON** citation exports (`/api/archive/[slug]/citation`, `/api/export`), **Centralized Media Registry** (`/api/media`, `src/lib/media/registry.ts`), transparent **Coverage Matrix Dashboard** (`CoverageMatrixPanel.tsx` on `/research` & `/admin`), and staged import review queue in `/admin`
+
 ---
 
 ## Remaining / Future Expansion Items
 
-- [ ] Provision hosted PostgreSQL + PostGIS project with migrations `0001`–`0004`, execute transactional SQL import (`npm run seed:export-sql`), and rehearse fresh backup/restore in staging
-- [ ] Scale from 335 toward 500+ verified records via DHARMA / Epigraphia Indica TEI-XML and regional archive pipelines
+- [ ] Provision hosted PostgreSQL + PostGIS project with migrations `0001`–`0005`, execute transactional SQL import (`npm run seed:export-sql`), and rehearse fresh backup/restore in staging
+- [ ] Scale from 350 toward 500+ verified records via curated editorial review of staged DHARMA / Epigraphia Indica / Internet Archive batches
 - [ ] Engage external subject-matter peer reviewers to populate verified `independentReview` reports
 - [ ] Populate full localized article translations (`entity_translations`) beyond English primary prose and native script excerpts
 - [ ] Enable `NEXT_PUBLIC_ENABLE_AI_ASSISTANT=true` once connected to a deterministic citation-grounded RAG vector store

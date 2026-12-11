@@ -1,0 +1,85 @@
+{
+  "connectorId": "wikidata",
+  "originalIdentifier": "Q5283746",
+  "sourceUrl": "https://www.wikidata.org/entity/Q5283746",
+  "institutionName": "Wikidata Historical & Heritage Linked Data",
+  "retrievedAt": "2026-12-11T00:00:46.003Z",
+  "license": "CC0 · Wikidata",
+  "attribution": "Wikidata Contributors (Q5283746).",
+  "rawMetadata": {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q5283746"
+    },
+    "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(70.996031 20.714789)"
+    },
+    "itemLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Diu Fortress"
+    },
+    "itemDescription": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "fort in India"
+    }
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "Q5283746",
+    "sourceUrl": "https://www.wikidata.org/entity/Q5283746",
+    "institutionName": "Wikidata Historical & Heritage Linked Data",
+    "retrievedAt": "2026-12-11T00:00:46.003Z",
+    "license": "CC0 · Wikidata",
+    "attribution": "Wikidata Contributors (Q5283746).",
+    "entityType": "archaeological_site",
+    "slug": "wd-q5283746-diu-fortress",
+    "canonicalName": "Diu Fortress",
+    "summary": "fort in India",
+    "date": {
+      "startYear": null,
+      "endYear": null,
+      "precision": "unknown",
+      "certainty": "approximate",
+      "displayLabel": "Date verification pending"
+    },
+    "regions": [],
+    "topics": [
+      "Archaeology",
+      "Geography"
+    ],
+    "coordinates": {
+      "lon": 70.996031,
+      "lat": 20.714789
+    },
+    "textContext": "Diu Fortress fort in India",
+    "externalIds": {
+      "wikidata": "Q5283746"
+    },
+    "transformationHistory": [
+      "SPARQL retrieved Wikidata QID Q5283746."
+    ]
+  },
+  "transformationHistory": [
+    "SPARQL retrieved Wikidata QID Q5283746.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-11T00:00:46.157Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Licensed visual media",
+      "Chronological anchor (start/end year unknown)",
+      "Subcontinental region assignment"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [],
+    "suggestedRegions": [],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

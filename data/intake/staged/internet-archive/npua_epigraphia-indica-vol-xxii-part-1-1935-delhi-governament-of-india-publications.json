@@ -1,0 +1,69 @@
+{
+  "connectorId": "internet-archive",
+  "originalIdentifier": "npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications",
+  "sourceUrl": "https://archive.org/details/npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications",
+  "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+  "retrievedAt": "2026-12-10T23:59:52.455Z",
+  "license": "Public Domain (Digitized Volume)",
+  "attribution": "Archive Contributor. Digitized via Internet Archive (npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications).",
+  "rawMetadata": {
+    "collection": [
+      "opensource"
+    ],
+    "description": "Filename: 'Epigraphia Indica Vol XXII Part 1 1935 Delhi - Governament Of India Publications'",
+    "identifier": "npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications",
+    "licenseurl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "title": "Epigraphia Indica Vol XXII Part 1 1935 Delhi Governament Of India Publications"
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications",
+    "sourceUrl": "https://archive.org/details/npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications",
+    "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+    "retrievedAt": "2026-12-10T23:59:52.455Z",
+    "license": "Public Domain (Digitized Volume)",
+    "attribution": "Archive Contributor. Digitized via Internet Archive (npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications).",
+    "entityType": "document",
+    "slug": "ia-npua-epigraphia-indica-vol-xxii-part-1-1935-delhi-go",
+    "canonicalName": "Epigraphia Indica Vol XXII Part 1 1935 Delhi Governament Of India Publications",
+    "summary": "Filename: 'Epigraphia Indica Vol XXII Part 1 1935 Delhi - Governament Of India Publications'",
+    "date": {
+      "startYear": null,
+      "endYear": null,
+      "precision": "unknown",
+      "certainty": "approximate",
+      "displayLabel": "Publication date uncertain"
+    },
+    "regions": [
+      "gangetic_plain"
+    ],
+    "topics": [
+      "Historiography",
+      "Languages and scripts"
+    ],
+    "mediaCandidateUrl": "https://archive.org/services/img/npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications",
+    "textContext": "Epigraphia Indica Vol XXII Part 1 1935 Delhi Governament Of India Publications Filename: 'Epigraphia Indica Vol XXII Part 1 1935 Delhi - Governament Of India Publications' ",
+    "transformationHistory": [
+      "Retrieved via Internet Archive Advanced Search JSON (npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications) and normalized as digitized book/document."
+    ]
+  },
+  "transformationHistory": [
+    "Retrieved via Internet Archive Advanced Search JSON (npua_epigraphia-indica-vol-xxii-part-1-1935-delhi-governament-of-india-publications) and normalized as digitized book/document.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-10T23:59:52.515Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Chronological anchor (start/end year unknown)"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [],
+    "suggestedRegions": [
+      "gangetic_plain"
+    ],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

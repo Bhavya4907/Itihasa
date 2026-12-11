@@ -52,8 +52,11 @@ export default async function AtlasPage({
       </details>
       <HistoricalAtlasClient
         places={places}
+        allEntities={entities}
         territories={catalog.territories}
         routes={catalog.routes}
+        relationships={catalog.relationships}
+        sources={catalog.sources}
         landmassGeoJson={catalog.landmassGeoJson}
         initialYear={initialYear}
         initialPlaceSlug={initialPlaceSlug}

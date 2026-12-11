@@ -34,6 +34,41 @@ export default function ChangelogPage() {
         <article className="archival-surface p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3 text-xs uppercase tracking-widest text-[var(--text-ink-muted)]">
             <span className="font-semibold text-[var(--accent-forest)]">
+              Edition 0.5 · Historical Atlas, Data Infrastructure &amp; Discovery
+            </span>
+            <span>December 2026</span>
+          </div>
+          <h2 className="font-editorial text-3xl font-semibold">
+            350-Record Balanced Atlas, City Stratigraphy, Ingestion Engine &amp; Discovery 2.0
+          </h2>
+          <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed text-[var(--text-ink)]">
+            <li>
+              Launched modular institutional ingestion engine (<code>src/lib/ingestion/engine.ts</code>, <code>processor.ts</code>) with 7 reusable adapters (<strong>Cleveland Museum of Art</strong>, <strong>Met Open Access</strong>, <strong>Wikimedia Commons</strong>, <strong>Internet Archive</strong>, <strong>Pleiades</strong>, <strong>Wikidata</strong>, and <strong>V&amp;A</strong>) preserving raw provenance, strict open-license checks, non-zero BCE/CE normalization, script detection, duplicate checks, and explicit <code>imported</code> staging flags without auto-publishing unreviewed imports.
+            </li>
+            <li>
+              Expanded balanced subcontinental coverage to <strong>350 verified entities</strong>, <strong>271 cited sources</strong>, <strong>223 knowledge-graph edges</strong>, and <strong>52 mapped historical sites</strong> across Amaravati, Warangal, Ranchi/Chotanagpur, Patan (Rani ki Vav), Kathmandu (Licchavi–Malla), Kochi, Mandla (Gondwana), Naneghat, Dhauli, Banbhore (Debal), Lahore, Mahasthangarh, Sonargaon, Kavaratti (Lakshadweep), Kandy, and Kangla Fort (Manipur).
+            </li>
+            <li>
+              Upgraded <strong>Interactive Historical Atlas 2.0</strong> (<code>/atlas</code>) with boundary methodology &amp; supporting evidence on every territory polygon, time-travel playback (<code>1x / 2x / 4x</code> and Previous/Next era stepping without Year Zero), fine-grained historical/epigraphic layer toggles, MapLibre point clustering, synchronized side-by-side / wipe comparison with period delta summaries, and contextual Nearby Place distance lookups.
+            </li>
+            <li>
+              Introduced the dedicated <strong>Historical City Explorer</strong> (<code>/cities</code>, <code>/cities/[slug]</code>) linking historical names across periods, founding/archaeological stratigraphy, overlapping regional polities, nearby monuments, artifacts, and Atlas focus views.
+            </li>
+            <li>
+              Shipped <strong>Trade &amp; Global Connections 2.0</strong> (<code>/world/[slug]</code>), <strong>Knowledge Graph 2.0</strong> (<code>/research</code>: 1-hop vs 2-hop traversal &amp; filters), <strong>Dynastic &amp; Genealogical Explorer 2.0</strong> (<code>/dynasties</code> separating biological/marital alliances from political and disputed succession), <strong>Universal Search 2.0</strong> (deterministic query parser + polity/source filters), <strong>BibTeX &amp; CSL-JSON</strong> citation exports, the <strong>Centralized Media Registry</strong> (<code>/api/media</code>), transparent <strong>Coverage Matrix Dashboard</strong>, and PostgreSQL staging migration <code>0005_edition05_statuses_and_staging.sql</code>.
+            </li>
+          </ul>
+          <div className="flex flex-wrap gap-4 pt-2 text-xs font-semibold uppercase tracking-wider text-[var(--accent-terracotta)]">
+            <Link href="/atlas" className="hover:underline">Open Atlas 2.0 →</Link>
+            <Link href="/cities" className="hover:underline">Explore Historical Cities →</Link>
+            <Link href="/research#coverage" className="hover:underline">Inspect Coverage Matrix →</Link>
+            <Link href="/dynasties" className="hover:underline">Explore Dynastic Lineages →</Link>
+          </div>
+        </article>
+
+        <article className="archival-surface p-6 sm:p-8 space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-3 text-xs uppercase tracking-widest text-[var(--text-ink-muted)]">
+            <span className="font-semibold text-[var(--accent-forest)]">
               Edition 0.4 · Historical Depth &amp; Discovery
             </span>
             <span>December 2026</span>

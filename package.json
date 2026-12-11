@@ -19,6 +19,7 @@
     "import:cma-batch": "node scripts/import-cma-batch.mjs",
     "import:wikimedia": "node scripts/import-wikimedia.mjs",
     "import:pleiades": "node scripts/import-pleiades.mjs",
+    "ingest": "tsx scripts/ingest.ts",
     "verify:corpus": "tsx scripts/verify-corpus.ts",
     "coverage:matrix": "tsx scripts/coverage-matrix.ts",
     "seed:export-sql": "tsx scripts/export-seed-sql.ts"

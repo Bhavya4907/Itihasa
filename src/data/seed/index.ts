@@ -3,6 +3,7 @@ import { CMA_GENERATED_OBJECTS } from "./cma-generated";
 import { DEPTH_INTELLECTUAL_ENTITIES } from "./entities-depth-intellectual";
 import { DEPTH_REGIONAL_ENTITIES } from "./entities-depth-regions";
 import { DEPTH_SITES_AND_ERAS_ENTITIES } from "./entities-depth-sites-and-eras";
+import { EDITION05_REGIONAL_ENTITIES } from "./entities-edition05-regions";
 import { EXPANDED_COVERAGE_ENTITIES } from "./entities-expanded";
 import { HERITAGE_PLACES } from "./heritage-places";
 import { MET_OBJECTS } from "./met-collection";
@@ -41,6 +42,7 @@ export const SEED_ENTITIES: HistoricalEntity[] = attachVerifiedSiteMedia([
   ...DEPTH_INTELLECTUAL_ENTITIES,
   ...DEPTH_REGIONAL_ENTITIES,
   ...DEPTH_SITES_AND_ERAS_ENTITIES,
+  ...EDITION05_REGIONAL_ENTITIES,
   ...MET_OBJECTS,
   ...CMA_OBJECTS,
   ...CMA_GENERATED_OBJECTS,

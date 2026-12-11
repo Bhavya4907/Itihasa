@@ -74,3 +74,50 @@ test("edition 0.4 connected records, search filters, regional archives, and spat
   const nearbyJson = await nearbyRes.json();
   expect(nearbyJson.results.some((r: { slug: string }) => r.slug === "pataliputra")).toBe(true);
 });
+
+test("edition 0.5 atlas comparison, city explorer, search 2.0, bibtex, media API, graph 2.0 & genealogy work", async ({
+  page,
+  request,
+}) => {
+  // 1. Historical City Explorer
+  await page.goto("/cities", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Historical City Explorer/i })).toBeVisible();
+  await page.goto("/cities/kochi-indian-ocean-port", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Kochi/i })).toBeVisible();
+  await expect(page.getByText(/Chronological Strata/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Locate on Interactive Atlas/i })).toBeVisible();
+
+  // 2. Atlas 2.0 playback, comparison panel & boundary metadata
+  await page.goto("/atlas?year=-256&place=pataliputra", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("button", { name: /Play timeline playback/i })).toBeVisible();
+  await page.getByRole("button", { name: /Compare Period/i }).click();
+  await expect(page.getByText(/Synchronized Historical Comparison · Period Delta Analysis/i)).toBeVisible();
+  await expect(page.getByText(/Settlement Activity Change/i)).toBeVisible();
+
+  // 3. Search 2.0 NL query + BibTeX & Media Registry APIs
+  await page.goto("/search?q=cities+around+300+BCE", { waitUntil: "domcontentloaded" });
+  await expect(page.getByText(/Interpreted filters:.*300 BCE/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Pataliputra" }).first()).toBeVisible();
+
+  const bibRes = await request.get("/api/archive/ashoka-major-rock-edict-xiii/citation?format=bibtex");
+  expect(bibRes.status()).toBe(200);
+  expect(await bibRes.text()).toContain("@misc{itihasa_ashoka_major_rock_edict_xiii");
+
+  const mediaRes = await request.get("/api/media?onlyPhotographs=true");
+  expect(mediaRes.status()).toBe(200);
+  const mediaJson = await mediaRes.json();
+  expect(mediaJson.photographsCount).toBeGreaterThan(200);
+
+  // 4. Research Coverage Matrix + Knowledge Graph 2.0 + Dynasties 2.0 + World 2.0
+  await page.goto("/research", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: /Subcontinental Historical Coverage Matrix/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: /2-Hop Network/i })).toBeVisible();
+
+  await page.goto("/dynasties", { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: /Gupta–Vakataka Imperial Alliance/i }).click();
+  await expect(page.getByText("Prabhavatigupta (Vakataka Regent)")).toBeVisible();
+
+  await page.goto("/world/roman-empire", { waitUntil: "domcontentloaded" });
+  await expect(page.getByText(/Documented Trade Commodities/i)).toBeVisible();
+  await expect(page.getByText(/Black pepper/i)).toBeVisible();
+});

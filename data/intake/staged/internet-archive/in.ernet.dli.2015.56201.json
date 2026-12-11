@@ -1,0 +1,77 @@
+{
+  "connectorId": "internet-archive",
+  "originalIdentifier": "in.ernet.dli.2015.56201",
+  "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.56201",
+  "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+  "retrievedAt": "2026-12-10T23:59:52.455Z",
+  "license": "Public Domain (Digitized Volume)",
+  "attribution": "E.hultzsch. Digitized via Internet Archive (in.ernet.dli.2015.56201).",
+  "rawMetadata": {
+    "collection": [
+      "digitallibraryindia",
+      "JaiGyan"
+    ],
+    "creator": "E.hultzsch",
+    "date": "1902-01-01T00:00:00Z",
+    "description": "Book Source: Digital Library of India Item 2015.56201 dc.contributor.author: E.hultzsch dc.date.accessioned: 2015-06-29T18:56:38Z dc.date.available: 2015-06-29T18:56:38Z dc.date.copyrightexpirydate: 0000-00-00 dc.date.digitalpublicationdate: 2010-06-00 dc.date.citation: 1902 dc.identifier.barcode: 99999990270771 dc.identifier.origpath: /data6/upload/0123/573 dc.identifier.copyno: 1 dc.identifier.uri: http://www.new.dli.ernet.in/handle/2015/56201 dc.description.scanningcentre: Banasthali University dc.description.main: 1 dc.description.tagged: 0 dc.description.totalpages: 533 dc.format.mimetype: application/pdf dc.language.iso: English dc.publisher.digitalrepublisher: Digital Library Of India dc.publisher: New Delhi, The Director General Archeological Survey Of India Janpath dc.rights: Copyright Permitted dc.source.library: Prakrit Bharati Academy, Jaipur dc.subject.classification: Epigraphia Indica dc.title: Epigraphia Indica Vol.vii",
+    "identifier": "in.ernet.dli.2015.56201",
+    "language": "eng",
+    "subject": "Banasthali",
+    "title": "Epigraphia Indica Vol.vii",
+    "year": 1902
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "in.ernet.dli.2015.56201",
+    "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.56201",
+    "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+    "retrievedAt": "2026-12-10T23:59:52.455Z",
+    "license": "Public Domain (Digitized Volume)",
+    "attribution": "E.hultzsch. Digitized via Internet Archive (in.ernet.dli.2015.56201).",
+    "entityType": "document",
+    "slug": "ia-in-ernet-dli-2015-56201",
+    "canonicalName": "Epigraphia Indica Vol.vii",
+    "summary": "Book Source: Digital Library of India Item 2015.56201 dc.contributor.author: E.hultzsch dc.date.accessioned: 2015-06-29T18:56:38Z dc.date.available: 2015-06-29T18:56:38Z dc.date.copyrightexpirydate: 0000-00-00 dc.date.digitalpublicationdate: 2010-06-00 dc.date.citation: 1902 dc.identifier.barcode: 99999990270771 dc.identifier.origpath: /d",
+    "date": {
+      "startYear": 1902,
+      "endYear": 1902,
+      "precision": "year",
+      "certainty": "well_established",
+      "displayLabel": "1902 CE"
+    },
+    "regions": [
+      "gangetic_plain",
+      "western_gujarat_rajasthan"
+    ],
+    "topics": [
+      "Historiography",
+      "Languages and scripts"
+    ],
+    "mediaCandidateUrl": "https://archive.org/services/img/in.ernet.dli.2015.56201",
+    "textContext": "Epigraphia Indica Vol.vii Book Source: Digital Library of India Item 2015.56201 dc.contributor.author: E.hultzsch dc.date.accessioned: 2015-06-29T18:56:38Z dc.date.available: 2015-06-29T18:56:38Z dc.date.copyrightexpirydate: 0000-00-00 dc.date.digitalpublicationdate: 2010-06-00 dc.date.citation: 1902 dc.identifier.barcode: 99999990270771 dc.identifier.origpath: /data6/upload/0123/573 dc.identifier.copyno: 1 dc.identifier.uri: http://www.new.dli.ernet.in/handle/2015/56201 dc.description.scanningcentre: Banasthali University dc.description.main: 1 dc.description.tagged: 0 dc.description.totalpages: 533 dc.format.mimetype: application/pdf dc.language.iso: English dc.publisher.digitalrepublisher: Digital Library Of India dc.publisher: New Delhi, The Director General Archeological Survey Of India Janpath dc.rights: Copyright Permitted dc.source.library: Prakrit Bharati Academy, Jaipur dc.subject.classification: Epigraphia Indica dc.title: Epigraphia Indica Vol.vii Banasthali",
+    "transformationHistory": [
+      "Retrieved via Internet Archive Advanced Search JSON (in.ernet.dli.2015.56201) and normalized as digitized book/document."
+    ]
+  },
+  "transformationHistory": [
+    "Retrieved via Internet Archive Advanced Search JSON (in.ernet.dli.2015.56201) and normalized as digitized book/document.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-10T23:59:52.560Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [
+      "colonial-independence-contemporary"
+    ],
+    "suggestedRegions": [
+      "gangetic_plain",
+      "western_gujarat_rajasthan"
+    ],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

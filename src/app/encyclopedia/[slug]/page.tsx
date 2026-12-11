@@ -13,6 +13,7 @@ import {
 } from "@/lib/data/repository";
 import { formatCertaintyLabel } from "@/lib/chronology";
 import { getRelatedEntities } from "@/lib/relations";
+import { isCityExplorerEligible } from "@/lib/geo/distance";
 import { toDublinCoreMetadata, toEntityJsonLd } from "@/lib/interoperability";
 import { BookmarkButton } from "@/components/ui/BookmarkButton";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
@@ -406,6 +407,26 @@ export default async function EncyclopediaEntityPage({
               >
                 Permanent Link
               </Link>
+              <a
+                href={`/api/archive/${entity.slug}/citation?format=bibtex`}
+                className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
+              >
+                BibTeX
+              </a>
+              <a
+                href={`/api/archive/${entity.slug}/citation?format=csl`}
+                className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
+              >
+                CSL-JSON
+              </a>
+              {isCityExplorerEligible(entity) ? (
+                <Link
+                  href={`/cities/${entity.slug}`}
+                  className="border border-[var(--border-strong)] px-3 py-1.5 hover:border-[var(--accent-terracotta)]"
+                >
+                  Open City Explorer
+                </Link>
+              ) : null}
               {entity.objectDetails ? (
                 <Link
                   href={`/museum/${entity.slug}`}

@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
+import { siteConfig } from "@/config/site";
+import { toCorpusBibtex, toCorpusCslJson } from "@/lib/citations/export";
+import { getAllEntities, getSourcesMap, getStaticCatalogData } from "@/lib/data/repository";
 
 function csvEscape(val: string): string {
   if (val.includes(",") || val.includes('"') || val.includes("\n")) {
@@ -12,6 +14,28 @@ export async function GET(request: NextRequest) {
   const format = request.nextUrl.searchParams.get("format") ?? "json";
   const entities = await getAllEntities();
   const catalog = getStaticCatalogData();
+
+  if (format === "bibtex") {
+    const sourcesMap = await getSourcesMap();
+    const bib = toCorpusBibtex(entities, sourcesMap, siteConfig.url);
+    return new NextResponse(bib, {
+      status: 200,
+      headers: {
+        "Content-Type": "application/x-bibtex; charset=utf-8",
+        "Content-Disposition": 'attachment; filename="itihasa-corpus.bib"',
+      },
+    });
+  }
+
+  if (format === "csl" || format === "csl-json") {
+    const sourcesMap = await getSourcesMap();
+    return NextResponse.json(toCorpusCslJson(entities, sourcesMap, siteConfig.url), {
+      headers: {
+        "Content-Type": "application/vnd.citationstyles.csl+json; charset=utf-8",
+        "Content-Disposition": 'attachment; filename="itihasa-corpus.csl.json"',
+      },
+    });
+  }
 
   if (format === "csv") {
     const header = [

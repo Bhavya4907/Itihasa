@@ -28,6 +28,18 @@ const ROADMAP_STAGES = [
     ],
   },
   {
+    phase: "Phase 2B · Completed Milestone (Edition 0.5)",
+    title: "Historical Atlas 2.0, City Explorer, Ingestion Engine & Research Infrastructure",
+    status: "Delivered",
+    summary:
+      "Scaled to 350 verified entities across underrepresented subcontinental regions, launched modular open-access ingestion staging, upgraded Atlas with boundary methodology & comparison deltas, added dedicated /cities dossiers, Knowledge Graph 2.0, Genealogy 2.0, Search 2.0, BibTeX/CSL-JSON exports, and transparent Coverage reporting.",
+    milestones: [
+      "7-connector modular ingestion engine + non-zero date/script/duplicate historical processor and SQL staging schema (0005)",
+      "Interactive Historical Atlas 2.0 with playback controls, clustering, fine-grained layers, side-by-side comparison deltas, and Historical City Explorer (/cities)",
+      "1-hop/2-hop Knowledge Graph filters, 6-lineage Dynastic Genealogy explorer, Media Registry JSON, and transparent Coverage Matrix dashboard on /research",
+    ],
+  },
+  {
     phase: "Phase 2 · Completed Milestone (Edition 0.4)",
     title: "335-Record Corpus, Institutional Pipelines & Connected Discovery",
     status: "Delivered",

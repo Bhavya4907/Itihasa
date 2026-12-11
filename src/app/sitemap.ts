@@ -1,6 +1,7 @@
 import { localEditorialEnabled } from "@/config/release";
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { isCityExplorerEligible } from "@/lib/geo/distance";
 import { getAllEntities, getStaticCatalogData } from "@/lib/data/repository";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -18,6 +19,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/dynasties",
     "/people",
     "/places",
+    "/cities",
     "/events",
     "/museum",
     "/archive",
@@ -49,6 +51,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(a.publishedAt),
   }));
 
+  const cityRoutes = entities
+    .filter((e) => isCityExplorerEligible(e))
+    .map((e) => ({
+      url: `${base}/cities/${e.slug}`,
+      lastModified: new Date(e.recentlyUpdatedAt),
+    }));
   const objectRoutes = entities.filter(e => e.objectDetails || e.documentDetails).map(e => ({ url: base + (e.objectDetails ? "/museum/" : "/archive/") + e.slug, lastModified: new Date(e.recentlyUpdatedAt) }));
-  return [...staticRoutes, ...entityRoutes, ...articleRoutes, ...objectRoutes];
+  return [...staticRoutes, ...entityRoutes, ...cityRoutes, ...articleRoutes, ...objectRoutes];
 }

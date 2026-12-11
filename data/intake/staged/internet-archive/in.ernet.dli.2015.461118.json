@@ -1,0 +1,75 @@
+{
+  "connectorId": "internet-archive",
+  "originalIdentifier": "in.ernet.dli.2015.461118",
+  "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.461118",
+  "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+  "retrievedAt": "2026-12-10T23:59:52.455Z",
+  "license": "Public Domain (Digitized Volume)",
+  "attribution": "Not Available. Digitized via Internet Archive (in.ernet.dli.2015.461118).",
+  "rawMetadata": {
+    "collection": [
+      "digitallibraryindia",
+      "JaiGyan"
+    ],
+    "creator": "Not Available",
+    "date": "1908-01-01T00:00:00Z",
+    "description": "Book Source: Digital Library of India Item 2015.461118 dc.contributor.author: Not Available dc.date.accessioned: 2015-09-22T15:01:24Z dc.date.available: 2015-09-22T15:01:24Z dc.date.digitalpublicationdate: 2014/03/11 dc.date.citation: 1908 dc.identifier.barcode: 07019990357394 dc.identifier.copyno: 1 dc.identifier.uri: http://www.new.dli.ernet.in/handle/2015/461118 dc.description.scannerno: 01 dc.description.scanningcentre: North Eastern States Libraries dc.description.main: 1 dc.description.tagged: 0 dc.description.totalpages: 462 dc.language.iso: English dc.publisher.digitalrepublisher: Digital Library Of India dc.publisher: Clarendon Press, Oxford dc.rights: In Public Domain dc.source.library: Birchandra State Central Library, Tripura dc.subject.classification: Generalities dc.subject.classification: Gazette dc.subject.keywords: Kotdwara dc.subject.keywords: Kudligi dc.subject.keywords: Kumaun dc.subject.keywords: Kurnool District dc.subject.keywords: Kyaukse dc.title: The Imperial Gazetteer Of India Vol. 16 dc.title: Kotchandpur To Mahavinyaka dc.type: Print - Paper dc.type: Gazette dc.description.diskno: NE-DLI-TR-4552",
+    "identifier": "in.ernet.dli.2015.461118",
+    "language": "eng",
+    "subject": "North",
+    "title": "Kotchandpur To Mahavinyaka",
+    "year": 1908
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "in.ernet.dli.2015.461118",
+    "sourceUrl": "https://archive.org/details/in.ernet.dli.2015.461118",
+    "institutionName": "Internet Archive (Digitized South Asian Texts & Epigraphy)",
+    "retrievedAt": "2026-12-10T23:59:52.455Z",
+    "license": "Public Domain (Digitized Volume)",
+    "attribution": "Not Available. Digitized via Internet Archive (in.ernet.dli.2015.461118).",
+    "entityType": "document",
+    "slug": "ia-in-ernet-dli-2015-461118",
+    "canonicalName": "Kotchandpur To Mahavinyaka",
+    "summary": "Book Source: Digital Library of India Item 2015.461118 dc.contributor.author: Not Available dc.date.accessioned: 2015-09-22T15:01:24Z dc.date.available: 2015-09-22T15:01:24Z dc.date.digitalpublicationdate: 2014/03/11 dc.date.citation: 1908 dc.identifier.barcode: 07019990357394 dc.identifier.copyno: 1 dc.identifier.uri: http://www.new.dli.",
+    "date": {
+      "startYear": 1908,
+      "endYear": 1908,
+      "precision": "year",
+      "certainty": "well_established",
+      "displayLabel": "1908 CE"
+    },
+    "regions": [
+      "northeast_india"
+    ],
+    "topics": [
+      "Historiography",
+      "Languages and scripts"
+    ],
+    "mediaCandidateUrl": "https://archive.org/services/img/in.ernet.dli.2015.461118",
+    "textContext": "Kotchandpur To Mahavinyaka Book Source: Digital Library of India Item 2015.461118 dc.contributor.author: Not Available dc.date.accessioned: 2015-09-22T15:01:24Z dc.date.available: 2015-09-22T15:01:24Z dc.date.digitalpublicationdate: 2014/03/11 dc.date.citation: 1908 dc.identifier.barcode: 07019990357394 dc.identifier.copyno: 1 dc.identifier.uri: http://www.new.dli.ernet.in/handle/2015/461118 dc.description.scannerno: 01 dc.description.scanningcentre: North Eastern States Libraries dc.description.main: 1 dc.description.tagged: 0 dc.description.totalpages: 462 dc.language.iso: English dc.publisher.digitalrepublisher: Digital Library Of India dc.publisher: Clarendon Press, Oxford dc.rights: In Public Domain dc.source.library: Birchandra State Central Library, Tripura dc.subject.classification: Generalities dc.subject.classification: Gazette dc.subject.keywords: Kotdwara dc.subject.keywords: Kudligi dc.subject.keywords: Kumaun dc.subject.keywords: Kurnool District dc.subject.keywords: Kyaukse dc.title: The Imperial Gazetteer Of India Vol. 16 dc.title: Kotchandpur To Mahavinyaka dc.type: Print - Paper dc.type: Gazette dc.description.diskno: NE-DLI-TR-4552 North",
+    "transformationHistory": [
+      "Retrieved via Internet Archive Advanced Search JSON (in.ernet.dli.2015.461118) and normalized as digitized book/document."
+    ]
+  },
+  "transformationHistory": [
+    "Retrieved via Internet Archive Advanced Search JSON (in.ernet.dli.2015.461118) and normalized as digitized book/document.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-10T23:59:52.552Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [
+      "colonial-independence-contemporary"
+    ],
+    "suggestedRegions": [
+      "northeast_india"
+    ],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

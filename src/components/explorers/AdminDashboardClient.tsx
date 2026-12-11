@@ -7,11 +7,14 @@ import type { CompletenessAuditItem, DuplicateCandidate } from "@/lib/admin/dupl
 import { HISTORICAL_ERAS } from "@/lib/chronology";
 import type { ContributionSubmission, HistoricalEntity, VerificationStage } from "@/types/historical";
 
+import type { StagedConnectorBatchSummary } from "@/lib/ingestion/staged-reader";
+
 interface AdminDashboardClientProps {
   initialEntities: HistoricalEntity[];
   initialContributions: ContributionSubmission[];
   duplicates: DuplicateCandidate[];
   completenessAudit: CompletenessAuditItem[];
+  stagedBatches?: StagedConnectorBatchSummary[];
 }
 
 interface ExternalCandidate {
@@ -98,6 +101,7 @@ export function AdminDashboardClient({
   initialContributions,
   duplicates,
   completenessAudit,
+  stagedBatches = [],
 }: AdminDashboardClientProps) {
   const [entities, setEntities] = useState(initialEntities);
   const [contributions, setContributions] = useState(initialContributions);
@@ -634,10 +638,16 @@ export function AdminDashboardClient({
                 onChange={(e) => setEditStatus(e.target.value as VerificationStage)}
                 className="w-full border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-3 py-2"
               >
+                <option value="imported">Imported (Awaiting Review)</option>
+                <option value="unreviewed">Unreviewed</option>
                 <option value="draft">Draft</option>
                 <option value="source_verification">Source Verification</option>
                 <option value="editorial_review">Editorial Review</option>
+                <option value="editorially_reviewed">Editorially Reviewed</option>
+                <option value="independently_reviewed">Independently Reviewed</option>
                 <option value="published">Published (Public)</option>
+                <option value="disputed">Disputed</option>
+                <option value="needs_correction">Requires Correction</option>
                 <option value="archived">Archived / Unpublished</option>
               </select>
             </label>
@@ -790,6 +800,62 @@ export function AdminDashboardClient({
             </div>
           ))}
         </div>
+      </section>
+
+      {/* Staged Institutional Intake Batches */}
+      <section className="archival-surface p-6 space-y-4">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--accent-terracotta)]">
+              Connector Staging Queue (data/intake/staged)
+            </p>
+            <h2 className="font-editorial text-2xl font-semibold">
+              Staged Institutional Imports Awaiting Verification ({stagedBatches.length} Connectors)
+            </h2>
+          </div>
+          <span className="text-xs text-[var(--text-ink-muted)]">
+            Imported items stay flagged as &ldquo;imported&rdquo; until reviewed and sourced.
+          </span>
+        </div>
+
+        {stagedBatches.length === 0 ? (
+          <p className="text-xs text-[var(--text-ink-muted)]">
+            No local staged batches currently stored. Run <code>npm run ingest -- --source=cma --limit=4</code> in local CLI mode to inspect staged candidate batches here.
+          </p>
+        ) : (
+          <div className="grid gap-4 md:grid-cols-2">
+            {stagedBatches.map((batch) => (
+              <div
+                key={batch.connectorId}
+                className="border border-[var(--border-hairline)] bg-[var(--bg-parchment)] p-4 space-y-2 text-xs"
+              >
+                <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-1.5">
+                  <strong className="uppercase tracking-wider text-[var(--accent-forest)]">
+                    {batch.connectorId}
+                  </strong>
+                  <span className="font-mono text-[var(--text-ink-muted)]">
+                    {batch.fileCount} staged file{batch.fileCount === 1 ? "" : "s"}
+                  </span>
+                </div>
+                <ul className="max-h-40 space-y-1.5 overflow-y-auto">
+                  {batch.items.map((item) => (
+                    <li
+                      key={item.fileName}
+                      className="flex flex-wrap items-center justify-between gap-1 border-b border-[var(--border-hairline)] pb-1 last:border-none"
+                    >
+                      <span className="font-medium truncate max-w-[220px]">
+                        {item.canonicalName}
+                      </span>
+                      <span className="text-[11px] text-[var(--text-ink-muted)]">
+                        {item.license} · {item.duplicateMatches > 0 ? `${item.duplicateMatches} dup candidate` : `${item.qualityFlags.length} flags`}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Duplicate Detection & Incomplete Records */}

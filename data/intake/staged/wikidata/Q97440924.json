@@ -1,0 +1,83 @@
+{
+  "connectorId": "wikidata",
+  "originalIdentifier": "Q97440924",
+  "sourceUrl": "https://www.wikidata.org/entity/Q97440924",
+  "institutionName": "Wikidata Historical & Heritage Linked Data",
+  "retrievedAt": "2026-12-11T00:00:46.003Z",
+  "license": "CC0 · Wikidata",
+  "attribution": "Wikidata Contributors (Q97440924).",
+  "rawMetadata": {
+    "item": {
+      "type": "uri",
+      "value": "http://www.wikidata.org/entity/Q97440924"
+    },
+    "coord": {
+      "datatype": "http://www.opengis.net/ont/geosparql#wktLiteral",
+      "type": "literal",
+      "value": "Point(76.39591908 14.21584001)"
+    },
+    "itemLabel": {
+      "xml:lang": "en",
+      "type": "literal",
+      "value": "Chitradurga hill fortress & temples"
+    }
+  },
+  "normalizedMetadata": {
+    "originalIdentifier": "Q97440924",
+    "sourceUrl": "https://www.wikidata.org/entity/Q97440924",
+    "institutionName": "Wikidata Historical & Heritage Linked Data",
+    "retrievedAt": "2026-12-11T00:00:46.003Z",
+    "license": "CC0 · Wikidata",
+    "attribution": "Wikidata Contributors (Q97440924).",
+    "entityType": "archaeological_site",
+    "slug": "wd-q97440924-chitradurga-hill-fortress-temples",
+    "canonicalName": "Chitradurga hill fortress & temples",
+    "summary": "Archaeological or heritage location indexed via Wikidata.",
+    "date": {
+      "startYear": null,
+      "endYear": null,
+      "precision": "unknown",
+      "certainty": "approximate",
+      "displayLabel": "Date verification pending"
+    },
+    "regions": [
+      "southern_peninsula"
+    ],
+    "topics": [
+      "Archaeology",
+      "Geography"
+    ],
+    "coordinates": {
+      "lon": 76.39591908,
+      "lat": 14.21584001
+    },
+    "textContext": "Chitradurga hill fortress & temples Archaeological or heritage location indexed via Wikidata.",
+    "externalIds": {
+      "wikidata": "Q97440924"
+    },
+    "transformationHistory": [
+      "SPARQL retrieved Wikidata QID Q97440924."
+    ]
+  },
+  "transformationHistory": [
+    "SPARQL retrieved Wikidata QID Q97440924.",
+    "Processed via ITIHASA Historical Data Processor at 2026-12-11T00:00:46.036Z"
+  ],
+  "analysis": {
+    "missingFields": [
+      "Native name / endonym",
+      "Licensed visual media",
+      "Chronological anchor (start/end year unknown)"
+    ],
+    "conflictingChronologyNotes": [],
+    "duplicateMatches": [],
+    "detectedScripts": [],
+    "suggestedEras": [],
+    "suggestedRegions": [
+      "southern_peninsula"
+    ],
+    "suggestedRelationships": [],
+    "isAutomatedAnalysis": true
+  },
+  "verificationStatus": "imported"
+}

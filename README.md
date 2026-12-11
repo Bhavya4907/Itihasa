@@ -2,16 +2,17 @@
 
 An interconnected, evidence-based digital encyclopedia, interactive historical atlas, digital museum, primary source archive, and research infrastructure documenting the history and cultural heritage of the Indian subcontinent from prehistory to the contemporary era.
 
-**Edition 0.4 — Historical Depth and Discovery** expands the curated public corpus to **335 published entries** backed by **268 verified primary and academic sources**, **275 illustrated entries** (**269** with open-license documentary photography), **204 cited knowledge-graph relationships**, and full **26-category** entity coverage across **12 subcontinental & borderland regions**.
+**Edition 0.5 — Historical Atlas, Data Infrastructure & Discovery** expands the curated public corpus to **350 published entries** backed by **271 verified primary and academic sources**, **289 illustrated entries** (**283** with open-license documentary photography), **223 cited knowledge-graph relationships**, **52 mapped gazetteer places**, full **26-category** entity coverage across **12 subcontinental & borderland regions**, Atlas 2.0 comparison/playback, `/cities` urban dossiers, BibTeX/CSL-JSON exports, a Centralized Media Registry (`/api/media`), and a 7-connector institutional ingestion engine.
 
 ---
 
 ## Core Modules
 
 - **Encyclopedia & Permanent Identifiers:** `/encyclopedia`, `/encyclopedia/[slug]`, `/id/[permanentId]` with JSON-LD, Dublin Core, claim-level citations, scholarly consensus levels, uncertainty notes, and connected records.
-- **Interactive Historical Atlas (`/atlas`):** MapLibre GL JS BCE–CE explorer (with Year Zero prohibited), certainty-coded polity boundaries (established, approximate, reconstructed, disputed), trade routes, river basins, comparison view, verified coordinate authorities (Pleiades, UNESCO, Wikidata), and proximity lookup (`/api/atlas/nearby`).
+- **Interactive Historical Atlas (`/atlas`):** MapLibre GL JS BCE–CE explorer (with Year Zero prohibited), certainty-coded polity boundaries with reconstruction methodology & evidence, time-travel playback (`1x`–`4x`), point clustering, synchronized side-by-side & wipe period comparisons, trade routes, river basins, verified coordinate authorities, and proximity lookup (`/api/atlas/nearby`).
+- **Historical City Explorer (`/cities`, `/cities/[slug]`):** Stratigraphic dossiers tracking urban name shifts, founding traditions, archaeological finds, overlapping regional dynasties across centuries, nearby monuments, and discovered artifacts.
 - **12-Track Master Timeline (`/timeline`):** D3.js parallel chronological tracks comparing subcontinental and global historical events.
-- **Digital Museum (`/museum`) & Primary Source Archive (`/archive`):** OpenSeadragon deep-zoom image inspection, IIIF Presentation v3 manifests (`/api/iiif/[slug]/manifest.json`), multi-script transcriptions paired with transliteration and translation, and TEI-XML export (`/api/archive/[slug]/tei`).
+- **Digital Museum (`/museum`) & Primary Source Archive (`/archive`):** OpenSeadragon deep-zoom image inspection, IIIF Presentation v3 manifests (`/api/iiif/[slug]/manifest.json`), Centralized Media Registry (`/api/media`), multi-script transcriptions paired with transliteration and translation, and TEI-XML / BibTeX / CSL-JSON exports.
 - **Stories, Exhibitions, Culture, World & Historiography:** `/stories`, `/exhibitions`, `/culture`, `/world`, and `/debates` pairing long-form historical storytelling with transparent evidence-gap reporting.
 - **Knowledge Graph & Research (`/research`):** Interactive Cytoscape relationship map connecting rulers, dynasties, sites, inscriptions, manuscripts, and museum holdings with cited provenance.
 - **Universal Search (`/search`, `/api/search`):** Header quick-suggestions dropdown, typo-tolerant fuzzy lookup, ancient/colonial alias matching, era/region/year/script/photo filters, verification-tier filters, and discovery links.

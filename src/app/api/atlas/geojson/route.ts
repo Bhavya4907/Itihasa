@@ -63,7 +63,9 @@ export async function GET(request: NextRequest) {
     properties: {
       kind: "territory",
       sourceId: t.sourceId,
-      geometryBasis: "Editorial reconstruction",
+      geometryBasis: t.reconstructionMethodology || "Editorial reconstruction",
+      boundaryKind: t.boundaryKind ?? (t.certainty === "well_established" ? "documented_boundary" : "approximate_territory"),
+      supportingEvidence: t.supportingEvidence ?? null,
       id: t.id,
       politySlug: t.politySlug,
       name: t.name,

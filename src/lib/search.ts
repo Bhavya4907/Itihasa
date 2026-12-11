@@ -10,9 +10,24 @@ export interface SearchQueryOptions {
   topic?: string;
   language?: string;
   objectType?: string;
+  polity?: string;
+  sourceId?: string;
   certainty?: string;
   hasMedia?: boolean;
   verificationTier?: "all" | "reviewed" | "source_checked";
+  allowPlaceFamily?: boolean;
+}
+
+export interface ParsedNaturalHistoricalQuery {
+  rawQuery: string;
+  effectiveQuery: string;
+  inferredYear: number | null;
+  inferredEntityType: EntityKind | "all" | null;
+  inferredPlaceFamily: boolean;
+  inferredRegion: SubcontinentRegion | null;
+  inferredPolity: string | null;
+  inferredWesternPort: boolean;
+  appliedHints: string[];
 }
 
 export interface SearchResultHit {
@@ -69,27 +84,204 @@ function tokenFuzzyMatch(queryToken: string, candidate: string): number {
   return best;
 }
 
+export function parseNaturalHistoricalQuery(rawQuery: string): ParsedNaturalHistoricalQuery {
+  const original = rawQuery.trim();
+  const lower = original.toLowerCase();
+  const appliedHints: string[] = [];
+
+  let inferredYear: number | null = null;
+  let inferredEntityType: EntityKind | "all" | null = null;
+  let inferredPlaceFamily = false;
+  let inferredRegion: SubcontinentRegion | null = null;
+  let inferredPolity: string | null = null;
+  let inferredWesternPort = false;
+  let working = original;
+
+  // 1. Explicit BCE / CE year phrases e.g. "around 300 BCE", "in 1025 CE"
+  const bceMatch = working.match(/(?:around|circa|c\.?|near|in)?\s*(\d{1,5})\s*bce\b/i);
+  const ceMatch = working.match(/(?:around|circa|c\.?|near|in)?\s*(\d{1,4})\s*ce\b/i);
+  if (bceMatch) {
+    const val = Number.parseInt(bceMatch[1], 10);
+    if (val > 0) {
+      inferredYear = -val;
+      appliedHints.push(`Year ≈ ${val} BCE`);
+      working = working.replace(bceMatch[0], " ");
+    }
+  } else if (ceMatch) {
+    const val = Number.parseInt(ceMatch[1], 10);
+    if (val > 0) {
+      inferredYear = val;
+      appliedHints.push(`Year ≈ ${val} CE`);
+      working = working.replace(ceMatch[0], " ");
+    }
+  }
+
+  // 2. Contemporary anchor phrases e.g. "contemporary with Ashoka"
+  if (/\bcontemporary\s+with\s+ashoka\b/i.test(lower)) {
+    inferredYear = inferredYear ?? -256;
+    appliedHints.push("Contemporary horizon: c. 256 BCE (Ashokan period)");
+    working = working.replace(/\bcontemporary\s+with\s+ashoka\b/i, " ");
+  } else if (/\bcontemporary\s+with\s+akbar\b/i.test(lower)) {
+    inferredYear = inferredYear ?? 1580;
+    appliedHints.push("Contemporary horizon: c. 1580 CE (Akbar reign)");
+    working = working.replace(/\bcontemporary\s+with\s+akbar\b/i, " ");
+  }
+
+  // 3. Entity type cues
+  if (/\b(cities|city|settlements|towns|capitals)\b/i.test(lower)) {
+    inferredEntityType = "place";
+    inferredPlaceFamily = true;
+    appliedHints.push("Places, Cities & Settlements");
+    working = working.replace(/\b(cities|city|settlements|towns)\b/gi, " ");
+  } else if (/\b(ports?|harbours?|emporia)\b/i.test(lower)) {
+    inferredPlaceFamily = true;
+    appliedHints.push("Historical Ports");
+  } else if (/\b(inscriptions?|epigraphs?|edicts?)\b/i.test(lower)) {
+    inferredEntityType = "inscription";
+    appliedHints.push("Inscriptions & Epigraphs");
+    working = working.replace(/\b(inscriptions?)\b/gi, " ");
+  } else if (/\b(figures?|rulers?|kings?|emperors?|queens?|scholars?)\b/i.test(lower)) {
+    inferredEntityType = "person";
+    appliedHints.push("Historical Figures");
+    working = working.replace(/\b(historical\s+figures?|figures?)\b/gi, " ");
+  } else if (/\b(monaster(y|ies)|viharas?)\b/i.test(lower)) {
+    appliedHints.push("Monastic Sites & Records");
+  }
+
+  // 4. Geographic cues
+  if (/\bwestern\s+coast\b/i.test(lower)) {
+    inferredWesternPort = true;
+    inferredPlaceFamily = true;
+    appliedHints.push("Western Subcontinent Littoral");
+    working = working.replace(/\b(?:on|along)?\s*(?:india'?s\s*)?western\s+coast\b/gi, " port ");
+  } else if (/\beastern\s+india\b/i.test(lower)) {
+    inferredRegion = "eastern_bengal_odisha";
+    appliedHints.push("Region: Bengal, Bihar & Odisha");
+    working = working.replace(/\b(?:in\s+)?(?:ancient\s+)?eastern\s+india\b/gi, " ");
+  } else if (/\bnortheast\s+india\b|\bassam\b|\bmanipur\b/i.test(lower)) {
+    inferredRegion = "northeast_india";
+    appliedHints.push("Region: Northeast India");
+  } else if (/\bdeccan\b/i.test(lower)) {
+    inferredRegion = "deccan";
+    appliedHints.push("Region: Deccan");
+  } else if (/\bsouthern\s+india\b|\bsouth\s+india\b/i.test(lower)) {
+    inferredRegion = "southern_peninsula";
+    appliedHints.push("Region: Southern Peninsula");
+  }
+
+  // 5. Polity / Era association cues
+  if (/\bmauryan\b/i.test(lower)) {
+    inferredPolity = "mauryan";
+    appliedHints.push("Polity: Mauryan");
+  } else if (/\bchola\b/i.test(lower)) {
+    inferredPolity = "chola";
+    appliedHints.push("Polity: Chola");
+  } else if (/\bmughal\b/i.test(lower)) {
+    inferredPolity = "mughal";
+    appliedHints.push("Polity: Mughal");
+  } else if (/\bharappan\b|\bindus\b/i.test(lower)) {
+    inferredPolity = "indus";
+    appliedHints.push("Civilization: Indus Valley");
+  }
+
+  // Remove structural NL stop phrases while keeping meaningful query tokens
+  const effectiveQuery = working
+    .replace(
+      /\b(that\s+existed|associated\s+with|evidence\s+of|connected\s+to|located\s+in|era|historical|ancient|the|of|with|and|in|on|from|for|to|by)\b/gi,
+      " "
+    )
+    .replace(/[-–]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return {
+    rawQuery: original,
+    effectiveQuery,
+    inferredYear,
+    inferredEntityType,
+    inferredPlaceFamily,
+    inferredRegion,
+    inferredPolity,
+    inferredWesternPort,
+    appliedHints,
+  };
+}
+
 export function searchEntities(
   entities: HistoricalEntity[],
   options: SearchQueryOptions
 ): SearchResultHit[] {
-  const q = (options.q ?? "").trim();
-  const queryTokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const rawInput = (options.q ?? "").trim();
+  const parsedNl = rawInput ? parseNaturalHistoricalQuery(rawInput) : null;
+
+  const effectiveType =
+    options.entityType && options.entityType !== "all"
+      ? options.entityType
+      : parsedNl?.inferredEntityType ?? "all";
+  const allowPlaceFamily = Boolean(options.allowPlaceFamily || parsedNl?.inferredPlaceFamily);
+
+  const effectiveRegion =
+    options.region && options.region !== "all"
+      ? options.region
+      : parsedNl?.inferredRegion ?? "all";
+
   const parsedYear =
     options.year !== undefined && options.year !== null && options.year !== 0
       ? options.year
-      : null;
+      : parsedNl?.inferredYear ?? null;
+
+  const effectivePolity = (options.polity && options.polity !== "all"
+    ? options.polity
+    : parsedNl?.inferredPolity ?? ""
+  )
+    .trim()
+    .toLowerCase();
+
+  // If the NL parser extracted filters cleanly and left empty keywords, run filter-only match!
+  const effectiveQ = parsedNl
+    ? parsedNl.appliedHints.length > 0
+      ? parsedNl.effectiveQuery
+      : rawInput
+    : rawInput;
+
+  const queryTokens = effectiveQ ? effectiveQ.split(/\s+/).filter(Boolean) : [];
 
   const hits: SearchResultHit[] = [];
 
   for (const entity of entities) {
-    if (options.entityType && options.entityType !== "all" && entity.entityType !== options.entityType) {
-      continue;
+    if (effectiveType && effectiveType !== "all") {
+      if (allowPlaceFamily && effectiveType === "place") {
+        if (!entity.placeDetails) continue;
+      } else if (entity.entityType !== effectiveType) {
+        continue;
+      }
+    }
+    if (parsedNl?.inferredWesternPort) {
+      const westRegions: SubcontinentRegion[] = [
+        "western_gujarat_rajasthan",
+        "deccan",
+        "southern_peninsula",
+        "maritime_islands",
+        "indus_northwest",
+      ];
+      if (
+        !entity.placeDetails ||
+        entity.placeDetails.longitude > 77.6 ||
+        !entity.regions.some((r) => westRegions.includes(r))
+      ) {
+        continue;
+      }
+      if (
+        entity.placeDetails.placeType !== "port" &&
+        !entity.topics.some((t) => /trade|maritime/i.test(t))
+      ) {
+        continue;
+      }
     }
     if (options.eraKey && options.eraKey !== "all" && entity.eraKey !== options.eraKey) {
       continue;
     }
-    if (options.region && options.region !== "all" && !entity.regions.includes(options.region)) {
+    if (effectiveRegion && effectiveRegion !== "all" && !entity.regions.includes(effectiveRegion)) {
       continue;
     }
     if (options.certainty && options.certainty !== "all" && entity.date.certainty !== options.certainty) {
@@ -97,6 +289,20 @@ export function searchEntities(
     }
     if (options.hasMedia && entity.media.length === 0) {
       continue;
+    }
+    if (
+      options.sourceId &&
+      options.sourceId !== "all" &&
+      !entity.citations.some((c) => c.sourceId === options.sourceId) &&
+      !entity.claims.some((cl) => cl.citations.some((c) => c.sourceId === options.sourceId))
+    ) {
+      continue;
+    }
+    if (effectivePolity && effectivePolity !== "all") {
+      const polityHay = `${entity.canonicalName} ${entity.summary} ${entity.personDetails?.dynastySlug ?? ""} ${entity.overview.join(" ")}`.toLowerCase();
+      if (!polityHay.includes(effectivePolity)) {
+        continue;
+      }
     }
     if (options.verificationTier === "source_checked" && !entity.sourceCheck) {
       continue;
@@ -237,9 +443,11 @@ export function groupSearchHits(hits: SearchResultHit[]): Record<string, SearchR
 export function summarizeSearch(hits: SearchResultHit[], q: string, limit?: number) {
   const grouped = groupSearchHits(hits);
   const subset = typeof limit === "number" && limit > 0 ? hits.slice(0, limit) : hits;
+  const parsedQuery = q.trim() ? parseNaturalHistoricalQuery(q) : null;
 
   return {
     query: q,
+    parsedHints: parsedQuery?.appliedHints ?? [],
     total: hits.length,
     hits: subset.map((h) => ({
       slug: h.entity.slug,

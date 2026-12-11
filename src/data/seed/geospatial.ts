@@ -175,6 +175,11 @@ export const PHYSIOGRAPHIC_GRATICULE_GEOJSON = {
 export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   {
     id: "terr-ivc",
+    boundaryKind: "reconstructed_extent",
+    reconstructionMethodology:
+      "Archaeological site-distribution envelope uniting excavated Mature Harappan urban centers, baked-brick drainage settlements, and shared weight/seal assemblage zones across Sindh, Punjab, Gujarat, Haryana, and Makran.",
+    supportingEvidence:
+      "Stratigraphic horizons, standardized steatite stamp seals, cubical chert weights, and ceramic typology synthesized in Possehl (2002).",
     politySlug: "indus-valley-civilization",
     name: "Indus / Harappan Cultural Sphere (Mature Phase)",
     startYear: -2600,
@@ -203,6 +208,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-maurya",
+    boundaryKind: "sphere_of_influence",
+    reconstructionMethodology:
+      "Point-envelope linking verified Ashokan Major/Minor Rock and Pillar Edict findspots; excludes autonomous interior forest polities (atavika) and deep south kingdoms explicitly named as unconquered neighbors.",
+    supportingEvidence:
+      "Provenanced Prakrit, Greek, and Aramaic inscriptions catalogued by Hultzsch (1925, Corpus Inscriptionum Indicarum Vol. I), paired with Edict XIII border references to Cholas, Pandyas, Satiyaputras, and Keralaputras.",
     politySlug: "mauryan-empire",
     name: "Mauryan Imperial Sphere (under Ashoka)",
     startYear: -322,
@@ -235,6 +245,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-satavahana",
+    boundaryKind: "approximate_territory",
+    reconstructionMethodology:
+      "Deccan-wide envelope anchored on Pratishthana (Paithan), Nanaghat pass, Nasik cave charters, Amaravati/Dharanikota, and Satavahana lead/potin coin hoards; coastal Konkan ports contested with Western Kshatrapas.",
+    supportingEvidence:
+      "Nanaghat Queen Naganika sacrificial inscription, Nasik Prasasti of Gautamiputra Satakarni, and excavated Deccan-Andhra coin assemblages reviewed in Singh (2008).",
     politySlug: "satavahana-dynasty",
     name: "Satavahana Realm (Deccan & Coastal Corridors)",
     startYear: -100,
@@ -260,6 +275,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-kushan",
+    boundaryKind: "approximate_territory",
+    reconstructionMethodology:
+      "Transregional corridor connecting Bactrian Rabatak-Surkh Kotal heartlands across Gandhara (Peshawar/Taxila) to Mathura; southern Gangetic limits remain approximate beyond attested epigraphs and numismatic hoards.",
+    supportingEvidence:
+      "Bactrian Rabatak inscription naming cities east to Champa/Pataliputra, Mathura donor epigraphs, and Kanishka gold dinara find distributions (Singh 2008).",
     politySlug: "kushan-empire",
     name: "Kushan Empire (Trans-Himalayan & Gandhara Core)",
     startYear: 30,
@@ -286,6 +306,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-gupta",
+    boundaryKind: "sphere_of_influence",
+    reconstructionMethodology:
+      "Inner Aryavarta crown annexation zone distinguished schematically from tributary forest/frontier polities (Kamarupa, Samatata, western ganas) attested along the Ganga-Yamuna and Malwa corridor.",
+    supportingEvidence:
+      "Harishena's Allahabad Pillar Prasasti (Lines 13-23), Eran and Udayagiri inscriptions, and inscribed gold dinara provenances summarized by Thapar (2002).",
     politySlug: "gupta-empire",
     name: "Gupta Empire (Direct Core & Tributary Sphere)",
     startYear: 320,
@@ -313,6 +338,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-chola",
+    boundaryKind: "sphere_of_influence",
+    reconstructionMethodology:
+      "Core Kaveri delta mandalam bureaucracy paired with peak 11th-century naval tributary projection across Sri Lanka (Jananathamangalam/Polonnaruwa), Vengi littoral, and Bay of Bengal maritime corridors.",
+    supportingEvidence:
+      "Thanjavur Brihadishvara temple revenue inscriptions, Tiruvalangadu copper plates, and Chola stone records analyzed by Nilakanta Sastri (1955).",
     politySlug: "chola-dynasty",
     name: "Imperial Chola Polity (Kaveri Core & Coromandel Sphere)",
     startYear: 850,
@@ -338,6 +368,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-ahom",
+    boundaryKind: "documented_boundary",
+    reconstructionMethodology:
+      "Brahmaputra valley riverine domain bounded around Charaideo and Garhgaon upstream to Sadiya and intermittently westward to the Manas/Hajo frontier after 17th-century Ahoms-Mughal wars.",
+    supportingEvidence:
+      "Tai-Ahom and Assamese Buranji court chronicles, land-grant copper plates, and treaty accounts cited by Baruah (1985).",
     politySlug: "ahom-kingdom",
     name: "Ahom Kingdom (Brahmaputra Valley)",
     startYear: 1228,
@@ -362,6 +397,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-vijayanagara",
+    boundaryKind: "disputed_territory",
+    reconstructionMethodology:
+      "Tungabhadra core around Hampi spanning Vijayanagara rayas and nayaka provinces down to Madurai/Tanjore, with constantly shifting Raichur Doab borderlands contested against the Bahmani and Bijapur Sultanates.",
+    supportingEvidence:
+      "Kannada, Telugu, and Sanskrit temple donative inscriptions, nayaka copper grants, and Persian/Portuguese travel chronicles synthesized by Eaton (2019).",
     politySlug: "vijayanagara-empire",
     name: "Vijayanagara Empire",
     startYear: 1336,
@@ -387,6 +427,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-mughal",
+    boundaryKind: "documented_boundary",
+    reconstructionMethodology:
+      "Subah administrative revenue provinces reconstructed at post-Akbar/17th-century fiscal zenith (Qandahar to Bengal, Kashmir to Bidar), acknowledging semi-autonomous zamindari hills and Rajput/Maratha frontier enclaves.",
+    supportingEvidence:
+      "Abu'l-Fazl's Ain-i-Akbari provincial revenue gazettes, imperial farmans, and cartographic synthesis in Habib (1999) and Eaton (2019).",
     politySlug: "mughal-empire",
     name: "Mughal Empire (Subah Administration c. 1605–1707)",
     startYear: 1526,
@@ -418,6 +463,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-maratha",
+    boundaryKind: "tributary_relation",
+    reconstructionMethodology:
+      "Distinguishes hereditary Sahyadri/Konkan swarajya crown core from confederate Baroda, Indore, Gwalior, Nagpur domains and wider chauth/sardeshmukhi fiscal tributary zones.",
+    supportingEvidence:
+      "Modi Marathi Peshwa daftar revenue accounts, Bajirao-era treatises, and regional confederate records examined in Gordon (1993).",
     politySlug: "maratha-confederacy",
     name: "Maratha Swarajya & Confederacy Sphere",
     startYear: 1674,
@@ -444,6 +494,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-sikh",
+    boundaryKind: "documented_boundary",
+    reconstructionMethodology:
+      "Five-doab Lahore Darbar kingdom bounded legally along the Sutlej River by the 1809 Treaty of Amritsar, expanding north into Kashmir (1819), west to Peshawar, and south into Multan.",
+    supportingEvidence:
+      "Persian court akhbarat (Umdat-ut-Tawarikh), Treaty of Amritsar diplomatic correspondence, and colonial revenue surveys cited by Sarkar (1983).",
     politySlug: "sikh-empire",
     name: "Sikh Empire (Lahore Darbar)",
     startYear: 1799,
@@ -468,6 +523,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-pala",
+    boundaryKind: "reconstructed_extent",
+    reconstructionMethodology:
+      "Middle-eastern Gangetic alluvial polygon linking Magadha monastic centers (Nalanda, Vikramashila, Odantapuri) with Varendra and coastal Samatata shifting against Rashtrakuta and Gurjara-Pratihara campaigns.",
+    supportingEvidence:
+      "Khalimpur, Munger, and Badal inscribed copper plates and pillar charters catalogued in Singh (2008).",
     politySlug: "pala-empire-bengal-bihar",
     name: "Pala Realm (Magadha, Gauda & Varendra)",
     startYear: 750,
@@ -492,6 +552,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-delhi-sultanate",
+    boundaryKind: "approximate_territory",
+    reconstructionMethodology:
+      "Maximum schematic iqta administrative envelope encompassing 14th-century Khalji-Tughluq campaigns; excludes rapid 1340s-1526 secessions in Bengal, Kashmir, Malwa, Gujarat, Jaunpur, and the Deccan.",
+    supportingEvidence:
+      "Ziauddin Barani's Tarikh-i-Firuz Shahi, Ibn Battuta's Rihla itineraries, Tughluq mint town distribution, and Eaton (2019).",
     politySlug: "delhi-sultanate",
     name: "Delhi Sultanate (Peak 14th-Century Reach & Regional Zones)",
     startYear: 1206,
@@ -519,6 +584,11 @@ export const HISTORICAL_TERRITORIES: TerritoryFeature[] = [
   },
   {
     id: "terr-bahmani-deccan",
+    boundaryKind: "disputed_territory",
+    reconstructionMethodology:
+      "Northern Deccan sultanate crescent spanning Bidar, Gulbarga, Bijapur, Ahmadnagar, and Golconda, defined by fluid Narmada-Godavari and Krishna-Tungabhadra conflict frontiers.",
+    supportingEvidence:
+      "Ferishta chronicles, Golconda/Bijapur architectural inscriptions, and Perso-Deccani correspondence analyzed by Eaton (2019).",
     politySlug: "bahmani-deccan-sultanates",
     name: "Bahmani & Five Deccan Sultanates",
     startYear: 1347,

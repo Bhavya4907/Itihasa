@@ -2,21 +2,46 @@
 
 import "maplibre-gl/dist/maplibre-gl.css";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AtlasInspectorCard } from "@/components/explorers/AtlasInspectorCard";
+import { AtlasComparisonPanel } from "@/components/explorers/AtlasComparisonPanel";
+import {
+  ATLAS_ERA_CHECKPOINTS,
+  classifyAtlasPointCategory,
+  stepAtlasEraCheckpoint,
+  stepAtlasYearSkippingZero,
+} from "@/lib/geo/distance";
 import Link from "next/link";
-import { Compass, Expand, Layers, MapPin, Minimize, Search, SplitSquareHorizontal } from "lucide-react";
+import {
+  Compass,
+  Expand,
+  Layers,
+  MapPin,
+  Minimize,
+  Pause,
+  Play,
+  Search,
+  SkipBack,
+  SkipForward,
+  SplitSquareHorizontal,
+} from "lucide-react";
 import { PHYSIOGRAPHIC_GRATICULE_GEOJSON } from "@/data/seed/geospatial";
 import { doesYearFallInRange, formatHistoricalYear } from "@/lib/chronology";
 import { CertaintyBadge } from "@/components/ui/CertaintyBadge";
 import type {
   GeographicRouteFeature,
   HistoricalEntity,
+  RelationshipEdge,
+  SourceRecord,
   TerritoryFeature,
 } from "@/types/historical";
 
 interface HistoricalAtlasClientProps {
   places: HistoricalEntity[];
+  allEntities?: HistoricalEntity[];
   territories: TerritoryFeature[];
   routes: GeographicRouteFeature[];
+  relationships?: RelationshipEdge[];
+  sources?: SourceRecord[];
   landmassGeoJson: unknown;
   initialYear?: number;
   initialPlaceSlug?: string;
@@ -44,12 +69,16 @@ const CAMERA_REGIONS = [
 
 export function HistoricalAtlasClient({
   places,
+  allEntities,
   territories,
   routes,
+  relationships = [],
+  sources = [],
   landmassGeoJson,
   initialYear = -256,
   initialPlaceSlug,
 }: HistoricalAtlasClientProps) {
+  const effectiveEntities = allEntities ?? places;
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const atlasWrapperRef = useRef<HTMLDivElement | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -60,6 +89,8 @@ export function HistoricalAtlasClient({
   const maplibreModuleRef = useRef<any>(null);
 
   const [selectedYear, setSelectedYear] = useState<number>(initialYear === 0 ? -256 : initialYear);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [playbackSpeed, setPlaybackSpeed] = useState<1 | 2 | 4>(1);
   const [compareMode, setCompareMode] = useState(false);
   const [compareYear, setCompareYear] = useState<number>(1025);
   const [searchQuery, setSearchQuery] = useState("");
@@ -71,11 +102,32 @@ export function HistoricalAtlasClient({
   const [layers, setLayers] = useState({
     territories: true,
     places: true,
+    settlements: true,
+    archaeology: true,
+    religionEducation: true,
+    fortsMonuments: true,
+    inscriptions: true,
     rivers: true,
     mountains: true,
     tradeRoutes: true,
     maritime: true,
+    modernOverlay: false,
   });
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const intervalMs = Math.round(900 / playbackSpeed);
+    const timer = window.setInterval(() => {
+      setSelectedYear((prev) => {
+        if (prev >= 2026) {
+          setIsPlaying(false);
+          return 2026;
+        }
+        return stepAtlasYearSkippingZero(prev, 25);
+      });
+    }, intervalMs);
+    return () => window.clearInterval(timer);
+  }, [isPlaying, playbackSpeed]);
 
   const [selectedFeature, setSelectedFeature] = useState<{
     kind: "place" | "territory" | "route";
@@ -120,19 +172,74 @@ export function HistoricalAtlasClient({
     [territories, compareMode, compareYear]
   );
 
-  const activePlaces = useMemo(() => {
+  const allMappablePoints = useMemo(() => {
+    const placeBySlug = new Map(places.filter((p) => p.placeDetails).map((p) => [p.slug, p]));
+    const items: Array<{
+      entity: HistoricalEntity;
+      latitude: number;
+      longitude: number;
+      placeType: string;
+      historicalNames: string[];
+      modernAdminArea: string;
+      modernCountry: string;
+      coordinateSource?: { title: string; url: string };
+      category: ReturnType<typeof classifyAtlasPointCategory>;
+    }> = [];
+
+    for (const p of places) {
+      if (!p.placeDetails) continue;
+      items.push({
+        entity: p,
+        latitude: p.placeDetails.latitude,
+        longitude: p.placeDetails.longitude,
+        placeType: p.placeDetails.placeType,
+        historicalNames: p.placeDetails.historicalNames,
+        modernAdminArea: p.placeDetails.modernAdminArea,
+        modernCountry: p.placeDetails.modernCountry,
+        coordinateSource: p.placeDetails.coordinateSource,
+        category: classifyAtlasPointCategory(p),
+      });
+    }
+
+    for (const e of effectiveEntities) {
+      if (e.placeDetails || !e.documentDetails?.findspotPlaceSlug) continue;
+      const host = placeBySlug.get(e.documentDetails.findspotPlaceSlug);
+      if (!host?.placeDetails) continue;
+      items.push({
+        entity: e,
+        latitude: host.placeDetails.latitude + 0.08,
+        longitude: host.placeDetails.longitude + 0.08,
+        placeType: e.entityType,
+        historicalNames: host.placeDetails.historicalNames,
+        modernAdminArea: host.placeDetails.modernAdminArea,
+        modernCountry: host.placeDetails.modernCountry,
+        coordinateSource: host.placeDetails.coordinateSource,
+        category: "inscription",
+      });
+    }
+
+    return items;
+  }, [places, effectiveEntities]);
+
+  const activePointRecords = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return places.filter((p) => {
-      if (!p.placeDetails) return false;
-      const inYear = doesYearFallInRange(selectedYear, p.date.startYear, p.date.endYear);
+    return allMappablePoints.filter((item) => {
+      if (!layers.places) return false;
+      if (item.category === "settlement" && !layers.settlements) return false;
+      if (item.category === "archaeology" && !layers.archaeology) return false;
+      if (item.category === "religion_education" && !layers.religionEducation) return false;
+      if (item.category === "fort_monument" && !layers.fortsMonuments) return false;
+      if (item.category === "inscription" && !layers.inscriptions) return false;
+
+      const inYear = doesYearFallInRange(selectedYear, item.entity.date.startYear, item.entity.date.endYear);
       if (!q) return inYear;
       return (
-        p.canonicalName.toLowerCase().includes(q) ||
-        p.placeDetails.historicalNames.some((n) => n.toLowerCase().includes(q)) ||
-        p.placeDetails.modernAdminArea.toLowerCase().includes(q)
+        item.entity.canonicalName.toLowerCase().includes(q) ||
+        item.historicalNames.some((n) => n.toLowerCase().includes(q)) ||
+        item.modernAdminArea.toLowerCase().includes(q)
       );
     });
-  }, [places, selectedYear, searchQuery]);
+  }, [allMappablePoints, layers, selectedYear, searchQuery]);
 
   const activeRoutes = useMemo(
     () =>
@@ -214,26 +321,27 @@ export function HistoricalAtlasClient({
     () => ({
       type: "FeatureCollection" as const,
       features: layers.places
-        ? activePlaces.map((p) => ({
+        ? activePointRecords.map((item) => ({
             type: "Feature" as const,
             geometry: {
               type: "Point" as const,
-              coordinates: [p.placeDetails!.longitude, p.placeDetails!.latitude],
+              coordinates: [item.longitude, item.latitude],
             },
             properties: {
-              slug: p.slug,
-              permanentId: p.permanentId,
-              name: p.canonicalName,
-              placeType: p.placeDetails!.placeType,
-              displayDate: p.date.displayLabel,
-              certainty: p.date.certainty,
-              summary: p.summary,
-              historicalNames: p.placeDetails!.historicalNames.join(", "),
+              slug: item.entity.slug,
+              permanentId: item.entity.permanentId,
+              name: item.entity.canonicalName,
+              placeType: item.placeType,
+              category: item.category,
+              displayDate: item.entity.date.displayLabel,
+              certainty: item.entity.date.certainty,
+              summary: item.entity.summary,
+              historicalNames: item.historicalNames.join(", "),
             },
           }))
         : [],
     }),
-    [activePlaces, layers.places]
+    [activePointRecords, layers.places]
   );
 
   // Initialize MapLibre GL JS (clean style without unbacked symbol glyphs)
@@ -281,8 +389,11 @@ export function HistoricalAtlasClient({
               places: {
                 type: "geojson",
                 data: placesGeoJson as GeoJSON.FeatureCollection,
+                cluster: true,
+                clusterMaxZoom: 6,
+                clusterRadius: 42,
               },
-              ...(useExternalBasemap
+              ...(useExternalBasemap || layers.modernOverlay
                 ? {
                     osm: {
                       type: "raster",
@@ -307,7 +418,7 @@ export function HistoricalAtlasClient({
                   "fill-opacity": 1,
                 },
               },
-              ...(useExternalBasemap
+              ...(useExternalBasemap || layers.modernOverlay
                 ? [
                     {
                       id: "osm-raster",
@@ -411,9 +522,23 @@ export function HistoricalAtlasClient({
                 },
               },
               {
+                id: "places-clusters",
+                type: "circle",
+                source: "places",
+                filter: ["has", "point_count"],
+                paint: {
+                  "circle-color": "#333F34",
+                  "circle-radius": ["step", ["get", "point_count"], 13, 8, 17, 20, 21],
+                  "circle-opacity": 0.85,
+                  "circle-stroke-width": 2,
+                  "circle-stroke-color": "#FAF8F3",
+                },
+              },
+              {
                 id: "places-circle",
                 type: "circle",
                 source: "places",
+                filter: ["!", ["has", "point_count"]],
                 paint: {
                   "circle-radius": 5,
                   "circle-color": "#9C583E",
@@ -465,6 +590,59 @@ export function HistoricalAtlasClient({
           hoverPopup.remove();
         });
 
+        map.on("click", "places-clusters", (e: import("maplibre-gl").MapLayerMouseEvent) => {
+          const features = map.queryRenderedFeatures(e.point, { layers: ["places-clusters"] });
+          const feat = features[0];
+          const clusterId = feat?.properties?.cluster_id;
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const src = map.getSource("places") as any;
+          if (src && typeof src.getClusterExpansionZoom === "function" && clusterId !== undefined) {
+            src.getClusterExpansionZoom(clusterId, (err: unknown, zoom: number) => {
+              if (err) return;
+              const geom = feat.geometry as GeoJSON.Point;
+              map.easeTo({ center: geom.coordinates as [number, number], zoom: Math.min(zoom, 8) });
+            });
+          } else {
+            map.easeTo({ center: e.lngLat, zoom: map.getZoom() + 1.5 });
+          }
+        });
+
+        map.on("mousemove", "places-clusters", (e: import("maplibre-gl").MapLayerMouseEvent) => {
+          const count = e.features?.[0]?.properties?.point_count;
+          if (!count) return;
+          map.getCanvas().style.cursor = "pointer";
+          hoverPopup
+            .setLngLat(e.lngLat)
+            .setHTML(`<strong>${String(count)} clustered sites</strong><br/><span>Click to zoom in</span>`)
+            .addTo(map);
+        });
+
+        map.on("mouseleave", "places-clusters", () => {
+          map.getCanvas().style.cursor = "";
+          hoverPopup.remove();
+        });
+
+        map.on("click", "places-circle", (e: import("maplibre-gl").MapLayerMouseEvent) => {
+          const props = e.features?.[0]?.properties;
+          if (!props?.slug) return;
+          const matched = activePointRecords.find((item) => item.entity.slug === String(props.slug));
+          if (!matched) return;
+          setSelectedFeature({
+            kind: "place",
+            title: matched.entity.canonicalName,
+            subtitle: `${matched.placeType.replaceAll("_", " ")} · ${matched.entity.date.displayLabel}`,
+            description: matched.entity.summary,
+            certainty: matched.entity.date.certainty,
+            slug: matched.entity.slug,
+            permanentId: matched.entity.permanentId,
+            note:
+              matched.historicalNames.length > 0
+                ? `Historical names: ${matched.historicalNames.join(", ")}`
+                : undefined,
+            coordinateSource: matched.coordinateSource,
+          });
+        });
+
         map.on("click", "territory-fill", (e: import("maplibre-gl").MapLayerMouseEvent) => {
           const props = e.features?.[0]?.properties;
           if (!props) return;
@@ -498,7 +676,7 @@ export function HistoricalAtlasClient({
       }
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [useExternalBasemap]);
+  }, [useExternalBasemap, layers.modernOverlay]);
 
   // Synchronize GeoJSON sources + crisp HTML Marker labels
   useEffect(() => {
@@ -517,8 +695,9 @@ export function HistoricalAtlasClient({
     markersRef.current = [];
 
     if (layers.places) {
-      activePlaces.forEach((p) => {
-        if (!p.placeDetails) return;
+      const labelLimit = activePointRecords.slice(0, searchQuery.trim() ? 60 : 28);
+      labelLimit.forEach((item) => {
+        const p = item.entity;
         const el = document.createElement("button");
         el.type = "button";
         el.className = "itihasa-map-marker";
@@ -529,26 +708,26 @@ export function HistoricalAtlasClient({
           setSelectedFeature({
             kind: "place",
             title: p.canonicalName,
-            subtitle: `${p.placeDetails!.placeType.replaceAll("_", " ")} · ${p.date.displayLabel}`,
+            subtitle: `${item.placeType.replaceAll("_", " ")} · ${p.date.displayLabel}`,
             description: p.summary,
             certainty: p.date.certainty,
             slug: p.slug,
             permanentId: p.permanentId,
             note:
-              p.placeDetails!.historicalNames.length > 0
-                ? `Historical names: ${p.placeDetails!.historicalNames.join(", ")}`
+              item.historicalNames.length > 0
+                ? `Historical names: ${item.historicalNames.join(", ")}`
                 : undefined,
-            coordinateSource: p.placeDetails!.coordinateSource,
+            coordinateSource: item.coordinateSource,
           });
         });
 
         const marker = new maplibregl.Marker({ element: el, anchor: "top" })
-          .setLngLat([p.placeDetails.longitude, p.placeDetails.latitude])
+          .setLngLat([item.longitude, item.latitude])
           .addTo(map);
         markersRef.current.push(marker);
       });
     }
-  }, [mapReady, territoryGeoJson, routesGeoJson, placesGeoJson, activePlaces, layers.places]);
+  }, [mapReady, territoryGeoJson, routesGeoJson, placesGeoJson, activePointRecords, layers.places, searchQuery]);
 
   const handleYearStep = (val: number) => {
     if (val === 0) {
@@ -601,6 +780,64 @@ export function HistoricalAtlasClient({
               aria-label="Historical Atlas Time Slider"
               className="w-full accent-[#9C583E]"
             />
+
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setSelectedYear(stepAtlasEraCheckpoint(selectedYear, "prev"));
+                }}
+                className="inline-flex items-center gap-1 border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-1 text-[11px] hover:border-[var(--accent-terracotta)]"
+                aria-label="Previous Historical Period"
+              >
+                <SkipBack className="h-3 w-3" /> Prev Period
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsPlaying((playing) => !playing)}
+                className={`inline-flex items-center gap-1 border px-3 py-1 text-[11px] font-medium ${
+                  isPlaying
+                    ? "border-[var(--accent-terracotta)] bg-[var(--accent-terracotta)] text-[#FAF8F3]"
+                    : "border-[var(--border-strong)] bg-[var(--accent-forest)] text-[#FAF8F3]"
+                }`}
+                aria-label={isPlaying ? "Pause timeline playback" : "Play timeline playback"}
+              >
+                {isPlaying ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
+                {isPlaying ? "Pause Time-Travel" : "Play Time-Travel"}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setIsPlaying(false);
+                  setSelectedYear(stepAtlasEraCheckpoint(selectedYear, "next"));
+                }}
+                className="inline-flex items-center gap-1 border border-[var(--border-hairline)] bg-[var(--bg-parchment)] px-2.5 py-1 text-[11px] hover:border-[var(--accent-terracotta)]"
+                aria-label="Next Historical Period"
+              >
+                Next Period <SkipForward className="h-3 w-3" />
+              </button>
+              <div className="inline-flex border border-[var(--border-hairline)] bg-[var(--bg-parchment)] text-[11px]">
+                {([1, 2, 4] as const).map((speed) => (
+                  <button
+                    key={speed}
+                    type="button"
+                    onClick={() => setPlaybackSpeed(speed)}
+                    className={`px-2 py-1 ${
+                      playbackSpeed === speed
+                        ? "bg-[var(--accent-terracotta)] text-[#FAF8F3] font-semibold"
+                        : "text-[var(--text-ink-muted)]"
+                    }`}
+                    aria-label={`Playback speed ${speed}x`}
+                  >
+                    {speed}x
+                  </button>
+                ))}
+              </div>
+              <span className="text-[11px] text-[var(--text-ink-muted)]">
+                · {ATLAS_ERA_CHECKPOINTS.length} chronological horizons
+              </span>
+            </div>
 
             <div className="flex flex-wrap gap-1.5">
               {YEAR_PRESETS.map((preset) => (
@@ -757,8 +994,9 @@ export function HistoricalAtlasClient({
                     strokeWidth="2"
                   />
                 ))}
-                {activePlaces.map((p) => {
-                  const [x, y] = projectSvg(p.placeDetails!.longitude, p.placeDetails!.latitude);
+                {activePointRecords.map((item) => {
+                  const p = item.entity;
+                  const [x, y] = projectSvg(item.longitude, item.latitude);
                   return (
                     <g
                       key={p.slug}
@@ -767,14 +1005,23 @@ export function HistoricalAtlasClient({
                         setSelectedFeature({
                           kind: "place",
                           title: p.canonicalName,
-                          subtitle: `${p.placeDetails!.placeType} · ${p.date.displayLabel}`,
+                          subtitle: `${item.placeType.replaceAll("_", " ")} · ${p.date.displayLabel}`,
                           description: p.summary,
                           certainty: p.date.certainty,
                           slug: p.slug,
+                          permanentId: p.permanentId,
+                          coordinateSource: item.coordinateSource,
                         })
                       }
                     >
-                      <circle cx={x} cy={y} r="5" fill="#9C583E" stroke="#FAF8F3" strokeWidth="1.5" />
+                      <circle
+                        cx={x}
+                        cy={y}
+                        r="5"
+                        fill={item.category === "inscription" ? "#333F34" : "#9C583E"}
+                        stroke="#FAF8F3"
+                        strokeWidth="1.5"
+                      />
                       <text x={x + 8} y={y + 3} fontSize="10" fill="#242321" fontWeight="600">
                         {p.canonicalName}
                       </text>
@@ -795,11 +1042,17 @@ export function HistoricalAtlasClient({
                 {(
                   [
                     ["territories", "Polities"],
-                    ["places", "Sites & Labels"],
+                    ["places", "All Map Points"],
+                    ["settlements", "Cities & Ports"],
+                    ["archaeology", "Archaeology"],
+                    ["religionEducation", "Religion & Learning"],
+                    ["fortsMonuments", "Forts & Monuments"],
+                    ["inscriptions", "Inscriptions"],
                     ["rivers", "Rivers"],
                     ["mountains", "Mountain Arc"],
-                    ["tradeRoutes", "Roads"],
+                    ["tradeRoutes", "Trade Routes"],
                     ["maritime", "Sea Lanes"],
+                    ["modernOverlay", "Modern Reference Overlay"],
                   ] as const
                 ).map(([key, label]) => (
                   <label key={key} className="inline-flex items-center gap-1.5 cursor-pointer">
@@ -814,10 +1067,14 @@ export function HistoricalAtlasClient({
                 <label className="inline-flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="checkbox"
-                    checked={useExternalBasemap}
-                    onChange={() => setUseExternalBasemap((v) => !v)}
+                    checked={useExternalBasemap || layers.modernOverlay}
+                    onChange={() => {
+                      const next = !(useExternalBasemap || layers.modernOverlay);
+                      setUseExternalBasemap(next);
+                      setLayers((prev) => ({ ...prev, modernOverlay: next }));
+                    }}
                   />
-                  <span>External Terrain Overlay</span>
+                  <span>External Terrain Basemap</span>
                 </label>
               </div>
             </div>
@@ -846,49 +1103,60 @@ export function HistoricalAtlasClient({
 
         {/* Right Inspector & Active Entities */}
         <aside className="space-y-4 lg:col-span-4">
-          <div className="archival-surface p-5">
-            <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
-              Atlas Inspector
-            </p>
-            {selectedFeature ? (
-              <div className="mt-3 space-y-3">
-                <CertaintyBadge certainty={selectedFeature.certainty} />
-                <h3 className="font-editorial text-2xl font-semibold">{selectedFeature.title}</h3>
-                <p className="text-xs uppercase tracking-wider text-[var(--text-ink-muted)]">
-                  {selectedFeature.subtitle}
-                </p>
-                <p className="text-sm leading-relaxed">{selectedFeature.description}</p>
-                {selectedFeature.note ? (
-                  <p className="border-l-2 border-[var(--accent-sandstone)] pl-3 text-xs text-[var(--text-ink-muted)]">
-                    {selectedFeature.note}
-                  </p>
-                ) : null}
-                {selectedFeature.coordinateSource ? (
-                  <p className="text-xs text-[var(--text-ink-muted)]">
-                    Coordinate basis:{" "}
-                    <a
-                      href={selectedFeature.coordinateSource.url}
-                      className="underline hover:text-[var(--accent-terracotta)]"
-                    >
-                      {selectedFeature.coordinateSource.title}
-                    </a>
-                  </p>
-                ) : null}
-                {selectedFeature.slug ? (
-                  <Link
-                    href={`/encyclopedia/${selectedFeature.slug}`}
-                    className="inline-block bg-[var(--accent-forest)] px-3 py-1.5 text-xs font-medium uppercase tracking-wider text-[#FAF8F3]"
-                  >
-                    Open Full Encyclopedia Record
-                  </Link>
-                ) : null}
-              </div>
-            ) : (
-              <p className="mt-2 text-sm text-[var(--text-ink-muted)]">
-                Hover or click any historical site pin or polity polygon on the map—or choose from the lists below—to inspect coordinates, aliases, and boundary certainty notes.
+          {selectedFeature ? (
+            <AtlasInspectorCard
+              selectedEntity={
+                selectedFeature.kind === "place"
+                  ? effectiveEntities.find((e) => e.slug === selectedFeature.slug) ?? null
+                  : null
+              }
+              selectedTerritory={
+                selectedFeature.kind === "territory"
+                  ? territories.find(
+                      (t) =>
+                        t.name === selectedFeature.title ||
+                        t.politySlug === selectedFeature.slug
+                    ) ?? null
+                  : null
+              }
+              selectedRoute={
+                selectedFeature.kind === "route"
+                  ? routes.find((r) => r.name === selectedFeature.title) ?? null
+                  : null
+              }
+              allEntities={effectiveEntities}
+              places={places}
+              relationships={relationships}
+              sources={sources}
+              onSelectPlaceSlug={(targetSlug) => {
+                const target = allMappablePoints.find((item) => item.entity.slug === targetSlug);
+                if (!target) return;
+                setSelectedFeature({
+                  kind: "place",
+                  title: target.entity.canonicalName,
+                  subtitle: `${target.placeType.replaceAll("_", " ")} · ${target.entity.date.displayLabel}`,
+                  description: target.entity.summary,
+                  certainty: target.entity.date.certainty,
+                  slug: target.entity.slug,
+                  permanentId: target.entity.permanentId,
+                  coordinateSource: target.coordinateSource,
+                });
+                mapRef.current?.flyTo({
+                  center: [target.longitude, target.latitude],
+                  zoom: 6.2,
+                });
+              }}
+            />
+          ) : (
+            <div className="archival-surface p-5">
+              <p className="text-[11px] font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
+                Atlas Inspector
               </p>
-            )}
-          </div>
+              <p className="mt-2 text-sm text-[var(--text-ink-muted)]">
+                Hover or click any historical site pin, clustered node, inscription findspot, or polity polygon on the map—or choose from the lists below—to inspect coordinates, related entities, nearby places, and boundary methodology.
+              </p>
+            </div>
+          )}
 
           <div className="archival-surface p-5">
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
@@ -929,51 +1197,71 @@ export function HistoricalAtlasClient({
 
           <div className="archival-surface p-5">
             <h3 className="mb-3 text-xs font-semibold uppercase tracking-widest text-[var(--text-ink-muted)]">
-              Active Cities &amp; Sites ({activePlaces.length})
+              Active Cities, Sites &amp; Epigraphs ({activePointRecords.length})
             </h3>
             <ul className="max-h-56 space-y-2 overflow-y-auto pr-1">
-              {activePlaces.map((p) => (
-                <li key={p.slug}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedFeature({
-                        kind: "place",
-                        title: p.canonicalName,
-                        subtitle: `${p.placeDetails!.placeType.replaceAll("_", " ")} · ${p.date.displayLabel}`,
-                        description: p.summary,
-                        certainty: p.date.certainty,
-                        slug: p.slug,
-                        permanentId: p.permanentId,
-                        note:
-                          p.placeDetails!.historicalNames.length > 0
-                            ? `Historical names: ${p.placeDetails!.historicalNames.join(", ")}`
-                            : undefined,
-                        coordinateSource: p.placeDetails!.coordinateSource,
-                      });
-                      mapRef.current?.flyTo({
-                        center: [p.placeDetails!.longitude, p.placeDetails!.latitude],
-                        zoom: 6,
-                      });
-                    }}
-                    className="flex w-full items-start gap-2 text-left text-xs hover:text-[var(--accent-terracotta)]"
-                  >
-                    <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-terracotta)]" />
-                    <span>
-                      <strong className="block font-medium text-[var(--text-ink)]">
-                        {p.canonicalName}
-                      </strong>
-                      <span className="text-[var(--text-ink-muted)]">
-                        {p.placeDetails!.modernAdminArea}, {p.placeDetails!.modernCountry}
+              {activePointRecords.map((item) => {
+                const p = item.entity;
+                return (
+                  <li key={p.slug}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedFeature({
+                          kind: "place",
+                          title: p.canonicalName,
+                          subtitle: `${item.placeType.replaceAll("_", " ")} · ${p.date.displayLabel}`,
+                          description: p.summary,
+                          certainty: p.date.certainty,
+                          slug: p.slug,
+                          permanentId: p.permanentId,
+                          note:
+                            item.historicalNames.length > 0
+                              ? `Historical names: ${item.historicalNames.join(", ")}`
+                              : undefined,
+                          coordinateSource: item.coordinateSource,
+                        });
+                        mapRef.current?.flyTo({
+                          center: [item.longitude, item.latitude],
+                          zoom: 6,
+                        });
+                      }}
+                      className="flex w-full items-start gap-2 text-left text-xs hover:text-[var(--accent-terracotta)]"
+                    >
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--accent-terracotta)]" />
+                      <span>
+                        <strong className="block font-medium text-[var(--text-ink)]">
+                          {p.canonicalName}
+                        </strong>
+                        <span className="text-[var(--text-ink-muted)]">
+                          {item.modernAdminArea}, {item.modernCountry}
+                        </span>
                       </span>
-                    </span>
-                  </button>
-                </li>
-              ))}
+                    </button>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </aside>
       </div>
+
+      {compareMode ? (
+        <AtlasComparisonPanel
+          yearA={selectedYear}
+          yearB={compareYear}
+          territories={territories}
+          places={places}
+          landmassGeoJson={
+            landmassGeoJson as {
+              features: Array<{
+                properties: { name: string };
+                geometry: { coordinates: number[][][] };
+              }>;
+            }
+          }
+        />
+      ) : null}
 
       {/* Accessible Spatial Data Table Alternative */}
       <section className="archival-surface p-6">
@@ -1000,27 +1288,34 @@ export function HistoricalAtlasClient({
               </tr>
             </thead>
             <tbody>
-              {activePlaces.map((p) => (
-                <tr key={p.slug} className="border-b border-[var(--border-hairline)]">
-                  <td className="py-2.5 pr-4 font-medium">{p.canonicalName}</td>
-                  <td className="py-2.5 pr-4 text-[var(--text-ink-muted)]">
-                    {p.placeDetails!.historicalNames.join(", ")}
-                  </td>
-                  <td className="py-2.5 pr-4 font-mono">
-                    {p.placeDetails!.latitude.toFixed(2)}° N, {p.placeDetails!.longitude.toFixed(2)}° E
-                    {p.placeDetails!.coordinateSource && <a className="block text-xs underline" href={p.placeDetails!.coordinateSource.url}>{p.placeDetails!.coordinateSource.title}</a>}
-                  </td>
-                  <td className="py-2.5 pr-4">{p.date.displayLabel}</td>
-                  <td className="py-2.5">
-                    <Link
-                      href={`/encyclopedia/${p.slug}`}
-                      className="text-[var(--accent-terracotta)] underline-offset-4 hover:underline"
-                    >
-                      Inspect
-                    </Link>
-                  </td>
-                </tr>
-              ))}
+              {activePointRecords.map((item) => {
+                const p = item.entity;
+                return (
+                  <tr key={p.slug} className="border-b border-[var(--border-hairline)]">
+                    <td className="py-2.5 pr-4 font-medium">{p.canonicalName}</td>
+                    <td className="py-2.5 pr-4 text-[var(--text-ink-muted)]">
+                      {item.historicalNames.join(", ")}
+                    </td>
+                    <td className="py-2.5 pr-4 font-mono">
+                      {item.latitude.toFixed(2)}° N, {item.longitude.toFixed(2)}° E
+                      {item.coordinateSource && (
+                        <a className="block text-xs underline" href={item.coordinateSource.url}>
+                          {item.coordinateSource.title}
+                        </a>
+                      )}
+                    </td>
+                    <td className="py-2.5 pr-4">{p.date.displayLabel}</td>
+                    <td className="py-2.5">
+                      <Link
+                        href={p.documentDetails ? `/archive/${p.slug}` : `/encyclopedia/${p.slug}`}
+                        className="text-[var(--accent-terracotta)] underline-offset-4 hover:underline"
+                      >
+                        Inspect
+                      </Link>
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </div>
